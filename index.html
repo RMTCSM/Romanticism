@@ -641,7 +641,7 @@ function authed(){ try { const v = Number(localStorage.getItem(AUTH_KEY)||0); re
 function setAuthed(){ try { localStorage.setItem(AUTH_KEY, String(Date.now())); } catch(e){ window.__auth = true; } }
 function showApp(){ $("#gate").hidden = true; $("#app").hidden = false; draw(); }
 function loginScreen(msg){
-  gbox.innerHTML = ( !RESTRICTED_MODE ? '<aside class="stolen-note" aria-label="손글씨 메모"><div class="note-head">FSD Team Lead, Yoon</div><div class="note-row"><span class="note-label">ID</span><span class="note-value">9624665771</span></div><div class="note-row"><span class="note-label">PW</span><span class="note-value">romanticism</span></div></aside>' : '' ) + '<div class="mark">'+LOGO+'</div><h2>SCP FOUNDATION</h2><div class="motto">Secure, Contain, Protect</div><div class="sub">'+(MODE==="med"?"의료부 · 제⌘기지":"통합 단말")+'</div>'+
+  gbox.innerHTML = ( !RESTRICTED_MODE ? '<aside class="stolen-note" aria-label="손글씨 메모"><div class="note-head">FSD Team Lead, Yoon</div><div class="note-row"><span class="note-label">ID</span><span class="note-value">9724665771</span></div><div class="note-row"><span class="note-label">PW</span><span class="note-value">romanticism</span></div></aside>' : '' ) + '<div class="mark">'+LOGO+'</div><h2>SCP FOUNDATION</h2><div class="motto">Secure, Contain, Protect</div><div class="sub">'+(MODE==="med"?"의료부 · 제⌘기지":"통합 단말")+'</div>'+
     '<label>사번</label><input id="gid" readonly placeholder="사번">'+
     '<label>암호</label><input id="gpw" type="password" readonly placeholder="암호">'+
     '<button class="primary go" id="goBtn">로그인</button><div class="gmsg">'+esc(msg||"")+'</div>'+
