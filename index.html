@@ -622,7 +622,7 @@ function pickQuiz(n){
   const order = [0].concat(shuf(QUIZ.map((_, i) => i).slice(1)).slice(0, n));
   return order.map(i => { const it = QUIZ[i]; return {q: it.q, o: shuf(it.o.map((t, k) => ({t, ok: k === it.a})))}; });
 }
-function typeInto(el, text, cb){ let i = 0; const chars = Array.from(text); const t = setInterval(() => { el.value += chars[i++]; if(i >= chars.length){ clearInterval(t); cb(); } }, 70); }
+function typeInto(el, text, cb){ let i = 0; const chars = Array.from(text); const t = setInterval(() => { el.value += chars[i++]; if(i >= chars.length){ clearInterval(t); cb(); } }, 35); }
 function quiz(i, set){
   set = set || pickQuiz(4);
   if(i >= set.length){ setAuthed(); location.hash = "home"; showApp(); return; }
@@ -639,7 +639,7 @@ const gbox = $("#gbox");
 const AUTH_KEY = "auth_"+MODE, AUTH_MS = 3*60*60*1000;
 function authed(){ try { const v = Number(localStorage.getItem(AUTH_KEY)||0); return v && Date.now() - v < AUTH_MS; } catch(e){ return !!window.__auth; } }
 function setAuthed(){ try { localStorage.setItem(AUTH_KEY, String(Date.now())); } catch(e){ window.__auth = true; } }
-function showApp(){ $("#gate").hidden = true; $("#app").hidden = false; draw(); }
+function showApp(){ $("#gate").hidden = true; $("#app").hidden = false; draw(); window.dispatchEvent(new Event("portal-authenticated")); }
 function loginScreen(msg){
   gbox.innerHTML = ( !RESTRICTED_MODE ? '<aside class="stolen-note" aria-label="손글씨 메모"><div class="note-head">FSD Team Lead, Yoon</div><div class="note-row"><span class="note-label">ID</span><span class="note-value">9724665771</span></div><div class="note-row"><span class="note-label">PW</span><span class="note-value">romanticism</span></div></aside>' : '' ) + '<div class="mark">'+LOGO+'</div><h2>SCP FOUNDATION</h2><div class="motto">Secure, Contain, Protect</div><div class="sub">'+(MODE==="med"?"의료부 · 제⌘기지":"통합 단말")+'</div>'+
     '<label>사번</label><input id="gid" readonly placeholder="사번">'+
@@ -748,7 +748,7 @@ personnelForm.onsubmit = e => {
   if(validPersonnelCredentials(id, pw)){
     personnelForm.hidden = true;
     personnelRecord.hidden = false;
-    personnelRecord.innerHTML = '<div class="acc-sec">AUTHENTICATED EMPLOYEE RECORD</div><div class="acc-row"><span>성명</span><b>윤정한(J. Yoon)</b></div><div class="acc-row"><span>소속</span><b>방화부 (Fire Suppression Department)</b></div><div class="acc-row"><span>직위</span><b>연구 팀장</b></div><div class="acc-row"><span>인원 등급</span><b>Class B</b></div><div class="acc-row"><span>사번</span><b>9724665771</b></div><div class="acc-row"><span>내선번호</span><b>12011</b></div><div class="acc-row"><span>이메일</span><b>9724665771@f5.si</b></div><div class="acc-row"><span>계정 상태</span><b>인증됨</b></div><div class="acc-row"><span>보안 인가</span><b>4등급</b></div><div class="acc-note">일반 직원용 인사 기록입니다. 제한 신원 및 별도 변칙성 기록은 이 화면에 표시되지 않습니다.</div><div class="mrow"><button type="button" id="personnelDone">닫기</button></div>';
+    personnelRecord.innerHTML = '<div class="acc-sec">AUTHENTICATED EMPLOYEE RECORD</div><div class="acc-row"><span>Name</span><b>J. Yoon</b></div><div class="acc-row"><span>Division</span><b>Fire Suppression Department</b></div><div class="acc-row"><span>Rank</span><b>Head of Research Team 1</b></div><div class="acc-row"><span>Clearance Level</span><b>Level 4</b></div><div class="acc-row"><span>Personnel Classification</span><b>Class B</b></div><div class="acc-row"><span>Employee ID</span><b>9724665771</b></div><div class="acc-row"><span>Extension No</span><b>12011</b></div><div class="acc-row"><span>Contact</span><b>9724665771@f5.si</b></div><div class="acc-note">Standard personnel record. Restricted identity and anomalous records are not displayed in this view.</div><div class="mrow"><button type="button" id="personnelDone">Close</button></div>';
     $("#personnelDone").onclick = () => { personnelModal.hidden = true; };
   } else {
     $("#personnelMsg").textContent = "인증 실패. 사번 또는 암호를 확인하십시오.";
@@ -815,25 +815,25 @@ if (RESTRICTED_MODE) {
 #crtTransition.hijack-phase .code-sheet{opacity:1}
 #crtTransition .code-line{display:block;min-width:0;width:100%;overflow:hidden;white-space:pre;line-height:1.1;position:relative}
 #crtTransition .code-line span{display:block;width:max-content;max-width:none;opacity:0;clip-path:inset(0 100% 0 0)}
-#crtTransition.hijack-phase .code-line span{animation:writeCode .48s steps(48,end) forwards;animation-delay:calc(var(--line,0) * .078s)}
+#crtTransition.hijack-phase .code-line span{animation:writeCode .16s steps(48,end) forwards;animation-delay:calc(var(--line,0) * .026s)}
 #crtTransition .code-line:nth-child(4n) span{color:#b8ffd0}
 #crtTransition .code-line:nth-child(7n) span{color:#35d976}
 #crtTransition .terminal-feed{display:none!important}
 #crtTransition .status-stamp{position:absolute;z-index:5;right:2vw;bottom:2vh;text-align:right;color:#8cffac;opacity:0;font:600 9px/1.7 ui-monospace,monospace;letter-spacing:.12em;text-shadow:0 0 6px rgba(0,255,90,.5)}
 #crtTransition.hijack-phase .status-stamp{opacity:.65}
 #crtTransition .logo-scene{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3vh,34px);background:#000;opacity:0;visibility:hidden;overflow:hidden}
-#crtTransition.logo-phase .logo-scene{visibility:visible;animation:bootScene .65s ease both;background:#000}
+#crtTransition.logo-phase .logo-scene{visibility:visible;animation:bootScene .217s ease both;background:#000}
 #crtTransition .hijack-lockup{display:block;width:min( min(43vw,520px), 70vh);max-height:72vh;object-fit:contain;opacity:0;mix-blend-mode:screen;filter:drop-shadow(0 0 8px rgba(205,255,220,.85)) drop-shadow(0 0 24px rgba(95,255,145,.55)) drop-shadow(0 0 58px rgba(45,220,105,.28));transform:none}
-#crtTransition.logo-phase .hijack-lockup{animation:logoResolve 1.15s ease .15s both}
+#crtTransition.logo-phase .hijack-lockup{animation:logoResolve .383s ease .05s both}
 #crtTransition .boot-status{width:min(360px,68vw);text-align:center;color:#80ff9f;font:500 10px/1.8 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;opacity:0;text-shadow:0 0 8px #00ff5d}
-#crtTransition.logo-phase .boot-status{animation:statusAppear .55s ease .8s both}
+#crtTransition.logo-phase .boot-status{animation:statusAppear .183s ease .267s both}
 #crtTransition .boot-track{height:2px;margin-top:8px;background:#12351e;overflow:hidden;box-shadow:0 0 10px rgba(0,255,80,.2)}
 #crtTransition .boot-track i{display:block;width:0;height:100%;background:#9affb1;box-shadow:0 0 12px #00ff62}
-#crtTransition.logo-phase .boot-track i{animation:bootProgress 2.5s linear 1.05s forwards}
+#crtTransition.logo-phase .boot-track i{animation:bootProgress .833s linear .35s forwards}
 #crtTransition .logo-noise{display:none!important}
 #crtTransition.blackout .logo-scene{opacity:0!important;visibility:hidden}
 #crtTransition.blackout{background:#000}
-#crtTransition.crt-collapse .logo-scene{animation:finalCollapse .55s ease-in both}
+#crtTransition.crt-collapse .logo-scene{animation:finalCollapse .183s ease-in both}
 @keyframes writeCode{0%{opacity:0;clip-path:inset(0 100% 0 0)}8%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0)}}
 @keyframes bootScene{0%{opacity:0;filter:brightness(0)}100%{opacity:1;filter:brightness(1)}}
 @keyframes logoResolve{0%{opacity:0;filter:brightness(2) blur(8px);transform:scale(.96)}35%{opacity:1;filter:brightness(1.8) blur(0);transform:scale(1.015)}100%{opacity:1;filter:brightness(1) blur(0);transform:scale(1)}}
@@ -904,15 +904,15 @@ window.foundationHijack = function(destination){
   const el=document.getElementById(lines[row][0]), txt=lines[row][1];
   if(el){el.textContent=txt.slice(0,char+1);}
   char++;
-  if(char>=txt.length){row++;char=0;window.setTimeout(typeNext,95);}else window.setTimeout(typeNext,19+Math.random()*30);
+  if(char>=txt.length){row++;char=0;window.setTimeout(typeNext,32);}else window.setTimeout(typeNext,6+Math.random()*10);
  };
  typeNext();
  const bootMsg=document.getElementById('bootMessage'), bootPct=document.getElementById('bootPercent');
- window.setTimeout(()=>{fx.classList.remove('hijack-phase');fx.classList.add('blackout');},4700);
- window.setTimeout(()=>{fx.classList.remove('blackout');fx.classList.add('logo-phase');},5150);
- window.setTimeout(()=>{if(bootMsg)bootMsg.textContent='FOUNDATION SYSTEM ONLINE';if(bootPct)bootPct.textContent='SECURE. CONTAIN. PROTECT.';},7600);
- window.setTimeout(()=>{fx.classList.add('crt-collapse');},8750);
- window.setTimeout(()=>{window.location.href=destination;},9300);
+ window.setTimeout(()=>{fx.classList.remove('hijack-phase');fx.classList.add('blackout');},1567);
+ window.setTimeout(()=>{fx.classList.remove('blackout');fx.classList.add('logo-phase');},1717);
+ window.setTimeout(()=>{if(bootMsg)bootMsg.textContent='FOUNDATION SYSTEM ONLINE';if(bootPct)bootPct.textContent='SECURE. CONTAIN. PROTECT.';},2533);
+ window.setTimeout(()=>{fx.classList.add('crt-collapse');},2917);
+ window.setTimeout(()=>{window.location.href=destination;},3100);
 };
 </script>
 <script>
@@ -935,5 +935,19 @@ window.foundationHijack = function(destination){
 })();
 </script>
 <div class="closed-modal" id="closedFileModal" hidden><div class="closed-modal-card" role="dialog" aria-modal="true" aria-labelledby="closedFileTitle"><div class="closed-modal-mark">▣</div><h3 id="closedFileTitle">열람 권한 제한</h3><p>종결 사건 파일<br>해당 기록은 현재 계정의 보안 인가 등급으로 열람할 수 없습니다.</p><button type="button" class="primary" id="closedFileClose">확인</button></div></div>
+
+<script id="auto-translation-effect">
+(()=>{
+ const translations = {"통합 단말 · 부서 간 열람": "INTEGRATED TERMINAL · INTERDEPARTMENTAL ACCESS", "목록": "DIRECTORY", "열람자: 방화부 연구 팀장 윤정한": "VIEWER: FIRE SUPPRESSION DEPARTMENT · HEAD OF RESEARCH TEAM 1", "보안 인가: Class B · Level 4": "CLEARANCE: CLASS B · LEVEL 4", "직원 인사 정보": "PERSONNEL RECORD", "사번": "EMPLOYEE ID", "암호": "PASSWORD", "취소": "CANCEL", "인증 및 열람": "AUTHENTICATE & ACCESS", "열람 권한 제한": "ACCESS RESTRICTED", "종결 사건 파일": "CLOSED CASE FILE", "해당 기록은 현재 계정의 보안 인가 등급으로 열람할 수 없습니다.": "YOUR CURRENT CLEARANCE LEVEL DOES NOT PERMIT ACCESS TO THIS RECORD.", "확인": "OK", "부서·문서 검색": "SEARCH DEPARTMENTS & DOCUMENTS", "재단 로고": "FOUNDATION LOGO", "O5 평의회": "O5 COUNCIL", "행정관리": "ADMINISTRATION", "윤리위원회": "ETHICS COMMITTEE", "긴급위협전술대응당국": "EMERGENCY THREAT TACTICS AUTHORITY", "기록정보보안행정처": "RECORDS AND INFORMATION SECURITY ADMINISTRATION", "부서": "DEPARTMENTS", "내부 부서": "INTERNAL DEPARTMENTS", "외무부": "EXTERNAL AFFAIRS", "공학기술지원부": "ENGINEERING & TECHNICAL SUPPORT", "정보국": "INTELLIGENCE AGENCY", "내부보안부": "INTERNAL SECURITY", "물류지원부": "LOGISTICS", "생산부": "PRODUCTION", "의료부": "MEDICAL", "과학부": "SCIENCE", "보안부": "SECURITY", "내부재판부": "INTERNAL TRIBUNAL", "내부연구분석부": "INTERNAL RESEARCH & ANALYSIS", "방화부": "FIRE SUPPRESSION DEPARTMENT", "업무 홈": "WORKSPACE", "대시보드": "DASHBOARD", "문서 보관함": "DOCUMENT ARCHIVE", "기록 및 열람 문서": "RECORDS & REFERENCE DOCUMENTS", "업무 목록": "TASKS", "개인 작업": "PERSONAL TASKS", "부서 및 시설": "DEPARTMENTS & FACILITIES", "전체 재단 인덱스": "FOUNDATION INDEX", "제한 인원 기록": "RESTRICTED PERSONNEL RECORDS", "상위 인가": "HIGHER CLEARANCE", "신원 및 소속 이력": "IDENTITY & AFFILIATION HISTORY", "인가 및 접근 권한": "CLEARANCE & ACCESS RIGHTS", "문서 검색 결과": "DOCUMENT SEARCH RESULTS", "부서 검색 결과": "DEPARTMENT SEARCH RESULTS", "검색 결과 없음.": "NO RESULTS FOUND.", "크레딧 및 시스템 정보": "CREDITS & SYSTEM INFORMATION", "크레딧": "CREDITS", "이전 달": "PREVIOUS MONTH", "다음 달": "NEXT MONTH", "근무 시작": "START SHIFT", "출근 기록 없음": "NO CLOCK-IN RECORD", "연결": "CONNECTED", "제한": "RESTRICTED", "기지": "SITE", "재단 내부 업무 포털에 오신 것을 환영합니다.": "WELCOME TO THE FOUNDATION INTERNAL WORK PORTAL.", "내부 업무망 연결됨": "INTERNAL NETWORK CONNECTED", "근태 및 세션": "ATTENDANCE & SESSION", "퇴근 기록": "CLOCK OUT", "출근 기록": "CLOCK IN", "이 브라우저에 로컬로 기록됩니다.": "RECORDED LOCALLY IN THIS BROWSER.", "바로가기": "QUICK ACCESS", "행정 요청": "ADMINISTRATIVE REQUEST", "업무 관련 요청을 작성해 이 브라우저의 요청 목록에 보관합니다.": "SUBMIT WORK-RELATED REQUESTS AND SAVE THEM IN THIS BROWSER.", "요청 유형": "REQUEST TYPE", "휴가 신청": "LEAVE REQUEST", "시설 지원": "FACILITIES SUPPORT", "장비 요청": "EQUIPMENT REQUEST", "일정 조정": "SCHEDULE CHANGE", "기타 행정 요청": "OTHER ADMINISTRATIVE REQUEST", "요청 내용": "REQUEST DETAILS", "요청 내용을 입력하십시오.": "ENTER YOUR REQUEST DETAILS.", "요청 작성": "SUBMIT REQUEST", "내부 공지": "INTERNAL NOTICES", "관련 기록 보기 →": "VIEW RELATED RECORDS →", "업무 포털 이용 안내": "PORTAL USAGE GUIDELINES", "문서 열람은 각 기록에 설정된 인가 및 잠금 규칙을 따릅니다.": "DOCUMENT ACCESS IS SUBJECT TO EACH RECORD’S CLEARANCE AND LOCK SETTINGS.", "시스템 안내": "SYSTEM NOTICE", "기록 열람 유의사항": "RECORD ACCESS NOTICE", "업무상 필요한 범위에서 자료를 열람하고, 열람 기록은 브라우저 세션에 보존됩니다.": "ACCESS MATERIALS ONLY AS REQUIRED FOR YOUR DUTIES. ACCESS LOGS ARE RETAINED FOR THIS BROWSER SESSION.", "기록 관리": "RECORDS MANAGEMENT", "개인 업무 목록": "PERSONAL TASK LIST", "업무 목록에서 항목을 추가하고 완료 상태를 관리할 수 있습니다.": "ADD ITEMS TO YOUR TASK LIST AND TRACK THEIR COMPLETION.", "업무 도구": "WORK TOOLS", "내 업무": "MY WORK", "전체 업무 →": "ALL TASKS →", "진행 중 담당 건": "ACTIVE ASSIGNMENTS", "누적 완료": "COMPLETED TO DATE", "연구팀장 재직 기간 누적 업무 실적 · 개인 할 일 목록은 별도 관리": "CUMULATIVE WORK RECORD AS HEAD OF RESEARCH · PERSONAL TASKS ARE TRACKED SEPARATELY", "개인 할 일 목록에 등록된 항목이 없습니다.": "NO PERSONAL TASKS HAVE BEEN ADDED.", "개인 업무 추가 및 관리 →": "ADD & MANAGE PERSONAL TASKS →", "열람 →": "ACCESS →", "일정": "SCHEDULE", "문서 검색…": "SEARCH DOCUMENTS…", "기록 색인을 불러오는 중…": "LOADING RECORD INDEX…", "요청을 처리하지 못했습니다.": "THE REQUEST COULD NOT BE PROCESSED.", "검색 결과가 없습니다.": "NO SEARCH RESULTS.", "재단 내부 기록 및 열람 문서. 각 항목은 독립된 위키 문서로 관리됩니다.": "INTERNAL FOUNDATION RECORDS AND REFERENCE DOCUMENTS. EACH ENTRY IS MAINTAINED AS AN INDEPENDENT WIKI DOCUMENT.", "왼쪽 색인에서 문서를 선택하거나": "SELECT A DOCUMENT FROM THE INDEX ON THE LEFT OR", "새 문서 작성": "CREATE NEW DOCUMENT", "새 기록을 작성하십시오.": "TO CREATE A NEW RECORD.", "문서는 개별 Markdown 파일로 저장됩니다.": "DOCUMENTS ARE SAVED AS INDIVIDUAL MARKDOWN FILES.", "이 문서는 별도 암호가 설정되어 있습니다. 열람 권한을 확인하십시오.": "THIS DOCUMENT IS PASSWORD-PROTECTED. VERIFY YOUR ACCESS AUTHORIZATION.", "제공된 힌트 없음": "NO HINT PROVIDED", "문서 암호 입력": "ENTER DOCUMENT PASSWORD", "인증 실패. 암호를 확인하십시오.": "AUTHENTICATION FAILED. CHECK THE PASSWORD.", "문서 편집": "EDIT DOCUMENT", "문서 제목": "DOCUMENT TITLE", "# 제목\n\n본문을 작성하십시오.\n\n## 항목\n- 내용": "# Title\n\nWrite the document body here.\n\n## Section\n- Content", "기존 암호 유지하려면 비워두기": "LEAVE BLANK TO KEEP THE EXISTING PASSWORD", "잠금 사용 시 입력": "ENTER WHEN ENABLING THE LOCK", "암호를 떠올릴 수 있는 힌트": "PASSWORD HINT", "이 문서를 삭제할까요?": "DELETE THIS DOCUMENT?", "내보내기는 로컬 위키 서버에서만 가능합니다.": "EXPORT IS ONLY AVAILABLE THROUGH THE LOCAL WIKI SERVER.", "ARCHIVE INDEX": "ARCHIVE INDEX", "DOCUMENT INDEX": "DOCUMENT INDEX", "ADD DOCUMENT": "ADD DOCUMENT", "NEW DOCUMENT": "NEW DOCUMENT", "EXPORT FOR PUBLISHING": "EXPORT FOR PUBLISHING", "알파": "ALPHA", "베타": "BETA", "감마": "GAMMA", "델타": "DELTA", "엡실론": "EPSILON", "제타": "ZETA", "에타": "ETA", "세타": "THETA", "요타": "IOTA", "카파": "KAPPA", "람다": "LAMBDA", "오미크론": "OMICRON", "파이": "PI", "시그마": "SIGMA", "타우": "TAU", "프시": "PSI", "오메가": "OMEGA", "스티그마": "STIGMA", "알파-1 붉은 오른손": "ALPHA-1 “RED RIGHT HAND”", "알파-4 조랑말 속달우편": "ALPHA-4 “PONY EXPRESS”", "알파-9 최후 희망": "ALPHA-9 “LAST HOPE”", "베타-4 조난자들": "BETA-4 “CASTAWAYS”", "감마-5 훈제 청어": "GAMMA-5 “RED HERRINGS”", "감마-6 심해 섭식자": "GAMMA-6 “DEEP FEEDERS”", "엡실론-11 구미호": "EPSILON-11 “NINE-TAILED FOX”", "제타-9 뒤쥐": "ZETA-9 “MOLE RATS”", "카파-10 스카이넷": "KAPPA-10 “SKYNET”", "오메가-7 판도라의 상자": "OMEGA-7 “PANDORA’S BOX”"};
+ const freezeMs=420, englishDuration=2500;
+ const norm=s=>s.replace(/\s+/g,' ').trim();
+ const originals=[];
+ function translateNode(node){ if(node.nodeType===Node.TEXT_NODE){const raw=node.nodeValue, key=norm(raw); if(translations[key]){originals.push([node,raw]); node.nodeValue=raw.replace(key,translations[key]);}} else if(node.nodeType===Node.ELEMENT_NODE){ if(['SCRIPT','STYLE','NOSCRIPT'].includes(node.tagName))return; for(const a of ['placeholder','title','aria-label']){const v=node.getAttribute(a),k=v&&norm(v);if(k&&translations[k]){node.dataset['original'+a]=v;node.setAttribute(a,translations[k]);}} for(const c of node.childNodes)translateNode(c); }}
+ function restore(){for(const [n,v] of originals)if(n.isConnected)n.nodeValue=v;document.querySelectorAll('[data-originalplaceholder],[data-originaltitle],[data-originalaria-label]').forEach(e=>{for(const a of ['placeholder','title','aria-label']){const k='original'+a;if(e.dataset[k]!==undefined){e.setAttribute(a,e.dataset[k]);delete e.dataset[k];}}});document.documentElement.lang='ko';}
+ function run(){translateNode(document.body);document.documentElement.lang='en';const freeze=document.createElement('div');freeze.id='translation-freeze';freeze.innerHTML='<span>TRANSLATING…</span>';Object.assign(freeze.style,{position:'fixed',inset:'0',zIndex:'2147483647',display:'none',alignItems:'center',justifyContent:'center',background:'rgba(0,0,0,.82)',color:'#d8d8d8',font:'600 12px monospace',letterSpacing:'.24em',backdropFilter:'grayscale(1)',pointerEvents:'none'});document.body.appendChild(freeze);setTimeout(()=>{freeze.style.display='flex';document.documentElement.style.filter='grayscale(1)';setTimeout(()=>{restore();document.documentElement.style.filter='';freeze.remove();},freezeMs);},englishDuration);}
+ // Start the English-to-Korean sequence only after successful login reveals the portal.
+ window.addEventListener('portal-authenticated',()=>{ window.setTimeout(run,80); },{once:true});
+})();
+</script>
 </body>
 </html>
