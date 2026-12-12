@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCP FOUNDATION · 제⌘기지</title>
+<meta name="claude:search" content="SCP 재단 세계관 2차 창작 추리 게임 사이트. 재단 단말처럼 로그인하고 현실 인식 점검을 통과한 뒤 사건 보고서, 통신 기록, 메신저 기록을 읽으며 인가 코드로 잠긴 문서를 푼다. 검은 바탕에 버건디 색, 재단 로고가 있는 터미널 화면 스타일.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Noto+Sans+KR:wght@400;500;700&family=Herr+Von+Muellerhoff&family=Mrs+Saint+Delafield&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0909; --panel:#121010; --panel2:#181414; --line:#2b2223; --line2:#3d2f31;
+  --text:#e6dfdc; --muted:#8f8582; --dim:#5f5654;
+  --bur:#7a1c2b; --bur2:#a52a3f; --burbg:#2a1217; --redact:#3b3333;
+  --hv:"Helvetica Neue",Helvetica,Arial,"Noto Sans KR",sans-serif;
+  --fd:"Montserrat","Noto Sans KR",sans-serif;
+  --mono:var(--fd); --sans:var(--fd); --serif:var(--hv);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px}
+a{color:var(--bur2);text-decoration:none;border-bottom:1px dotted var(--bur2)}
+a:hover{color:#d0566a;border-bottom-style:solid}
+a.missing{color:var(--muted);border-bottom-color:var(--dim)}
+button,input,select,textarea{font:inherit;color:var(--text)}
+button{background:transparent;border:1px solid var(--line2);border-radius:4px;padding:6px 12px;cursor:pointer;font-family:var(--mono);font-size:13px}
+button:hover{border-color:var(--bur2);color:#fff}
+button.primary{background:var(--bur);border-color:var(--bur)}
+button.primary:hover{background:var(--bur2);border-color:var(--bur2)}
+button.danger{border-color:var(--bur2);color:#e48090}
+input,select,textarea{background:#0e0c0c;border:1px solid var(--line2);border-radius:4px;padding:7px 9px;font-family:var(--mono);font-size:13px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--bur2)}
+textarea{min-height:420px;line-height:1.7;resize:vertical}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);background:#0d0b0b;position:sticky;top:0;z-index:5;font-family:var(--mono);font-size:12.5px}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.wel{text-align:center;margin:6px 0 20px}
+.wel h1{margin:0 0 6px;font-family:var(--fd);font-size:22px;letter-spacing:.04em;font-weight:600}
+.wel div{color:var(--muted);font-size:12.5px}
+.mark{width:34px;height:34px;color:var(--bur2);--lbg:#0d0b0b;flex:none}
+.mark svg{width:100%;height:100%;display:block}
+.brand b{color:var(--text);font-size:14px;letter-spacing:.08em;font-weight:800}
+.brand span{color:var(--muted)}
+.who{color:var(--muted);text-align:right;line-height:1.6}
+.who em{font-style:normal;color:var(--text)}
+.who .lv{color:var(--bur2)}
+
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 56px)}
+.side{border-right:1px solid var(--line);padding:16px 14px;background:var(--panel)}
+.side input{margin-bottom:14px}
+.grp{margin:0 0 16px}
+.grp h4{margin:0 0 6px;font-family:var(--mono);font-size:11.5px;color:var(--dim);font-weight:400;letter-spacing:.06em}
+.item{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 9px;border-radius:4px;color:var(--text);border:1px solid transparent;font-size:13.5px;cursor:pointer;border-bottom:none}
+.item:hover{background:var(--panel2);color:var(--text);border-bottom:none}
+.item.on{border-color:var(--bur);background:var(--burbg)}
+.subt{font-family:var(--mono);font-size:12px;line-height:1.8;color:var(--muted);border-left:2px solid var(--bur);padding:2px 0 2px 10px;margin:-6px 0 14px}
+.mvs{flex:none;display:inline-flex;gap:2px;margin-left:6px}
+.mvb{font-family:var(--mono);font-size:10px;line-height:1;padding:3px 5px;border:1px solid var(--line2);border-radius:3px;color:var(--muted);cursor:pointer;user-select:none}
+.mvb:hover{border-color:var(--bur2);color:#fff}
+.item.hid{opacity:.5}
+.mvb.hb{font-family:inherit;font-size:10px;padding:3px 6px}
+.item .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{flex:none;font-family:var(--mono);font-size:10.5px;padding:1px 6px;border-radius:3px;border:1px solid var(--line2);color:var(--muted)}
+.tag.lock{border-color:var(--bur);color:#d46a7b}
+.side .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.admlink{background:none;border:0;border-bottom:1px solid var(--dim);border-radius:0;color:var(--dim);font-size:12px;margin-top:16px;padding:0 0 1px;cursor:pointer;font-family:var(--mono)}
+.admlink:hover{color:var(--muted)}
+#expMsg{flex-basis:100%;font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:1.7;word-break:break-all}
+
+.main{padding:28px 36px 60px;max-width:980px}
+.crumb{font-family:var(--mono);font-size:12px;color:var(--dim);margin-bottom:8px}
+h1.title{font-family:var(--sans);font-weight:700;font-size:22px;margin:0 0 6px}
+.meta{font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.meta .lv{color:var(--bur2)}
+.body{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.body.doc{font-family:var(--hv);font-size:13.5px;line-height:1.85;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--bur);padding:22px 24px}
+.body.prose{font-family:var(--hv);font-size:15.5px;line-height:2.05}
+.rd{background:var(--redact);color:transparent;border-radius:2px;user-select:none}
+.ex{color:#d46a7b}
+.body del{color:var(--muted);text-decoration-color:var(--bur2)}
+.backs{margin-top:28px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.backs a{margin-right:12px}
+.pagetools{display:flex;gap:8px;margin-top:22px}
+
+.lockbox{border:1px solid var(--bur);background:var(--burbg);border-radius:6px;padding:26px;font-family:var(--mono);max-width:560px}
+.lockbox .h{color:#e48090;font-size:14px;margin-bottom:10px}
+.lockbox .hint{color:var(--text);word-break:break-all}
+.lockbox p{margin:6px 0;color:var(--muted);font-size:13px;line-height:1.7}
+.lockbox .row{display:flex;gap:8px;margin-top:14px}
+.err{color:#e48090;font-size:12.5px;margin-top:8px;min-height:1em;font-family:var(--mono)}
+
+.term{font-family:var(--mono);font-size:13px;line-height:1.9;color:var(--muted)}
+.term .ok{color:var(--text)}
+.term .b{color:var(--bur2)}
+.recent{margin-top:26px}
+.recent h3{font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400;margin:0 0 8px}
+.recent div{font-family:var(--mono);font-size:13px;padding:6px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px}
+.recent span{color:var(--dim)}
+.added{margin-top:26px}.added .ad-ctl{display:flex;gap:6px;margin-top:10px}.added select{flex:1;font-family:var(--mono);font-size:12px;background:transparent;color:inherit;border:1px solid var(--line2);border-radius:4px;padding:4px}.added .ad-r{display:flex;gap:8px;align-items:center}
+
+.ed{display:grid;gap:12px}
+.ed .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.ed label{font-family:var(--mono);font-size:11.5px;color:var(--muted);display:block;margin-bottom:4px}
+.help{font-family:var(--mono);font-size:11.5px;color:var(--dim);line-height:1.8;border:1px dashed var(--line2);padding:10px 12px;border-radius:4px}
+.help code{color:var(--text)}
+.sp{border:1px solid var(--line2);border-radius:4px;padding:10px 12px;background:var(--panel2)}
+.sp-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sp-sum{font-size:12px;color:var(--muted);margin-left:4px}
+.sp-item{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:13px;line-height:1.7}
+.sp-ctx{color:var(--muted);word-break:break-all}
+.sp-ctx mark{background:var(--burbg);color:var(--text);border-bottom:1px solid var(--bur2);padding:0 2px}
+.sp-fix b{color:#e8b7bf}
+.sp-tag{font-size:11px;color:var(--muted);border:1px solid var(--line2);border-radius:3px;padding:0 5px;margin-left:6px}
+.sp-why{font-size:12px;color:var(--dim)}
+.sp-act{display:flex;gap:8px;align-items:center;margin-top:4px}
+.sp-act button{padding:3px 9px;font-size:12px}
+.sp-act a{font-size:12px;color:var(--bur2)}
+
+.note{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding:10px 0}
+.foot{margin-top:50px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.8}
+mark{background:#5a1a26;color:#fff;padding:0 2px;border-radius:2px}
+.red{color:#d8586d}.big{font-size:1.3em}.small{font-size:.82em;color:var(--muted)}
+.ctr{text-align:center}.rgt{text-align:right}
+.chat{display:flex;flex-direction:column;gap:6px;max-width:580px;font-family:var(--hv);font-size:14.5px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px}
+.bub{max-width:80%;padding:9px 13px;border-radius:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.me{align-self:flex-end;background:var(--bur);color:#fff;border-bottom-right-radius:4px}
+.bub.you{align-self:flex-start;background:#231c1e;border-bottom-left-radius:4px}
+.who2{font-size:11.5px;color:var(--muted);margin:6px 2px 0}
+.sys{align-self:center;font-size:11.5px;color:var(--dim);font-family:var(--hv);margin:8px 0;text-align:center}
+.rcpt{font-size:11px;color:var(--muted);font-family:var(--hv)}
+.tb{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.tb button{padding:4px 9px;font-size:12px}
+.prev{border:1px dashed var(--line2);border-radius:4px;padding:14px;max-height:520px;overflow:auto}
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.gbox{width:100%;max-width:440px;border:1px solid var(--line2);border-top:3px solid var(--bur);background:var(--panel);padding:30px 28px;font-family:var(--mono)}
+
+
+
+.gbox{position:relative}
+.snote{position:absolute;right:-296px;top:70px;width:276px;padding:30px 30px 32px 30px;color:#0c0c10;text-align:left;transform:rotate(4.5deg);z-index:3;pointer-events:none;
+background:linear-gradient(112deg,rgba(255,255,255,.34) 0,rgba(255,255,255,0) 14%,rgba(120,90,0,.10) 15.5%,rgba(255,255,255,0) 19%),linear-gradient(68deg,rgba(255,255,255,0) 52%,rgba(110,80,0,.13) 53.2%,rgba(255,255,255,.30) 55%,rgba(255,255,255,0) 60%),linear-gradient(176deg,rgba(255,255,255,0) 66%,rgba(120,90,0,.12) 67%,rgba(255,255,255,.22) 69%,rgba(255,255,255,0) 74%),radial-gradient(ellipse at 20% 12%,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),radial-gradient(ellipse at 90% 100%,rgba(150,110,0,.22),rgba(150,110,0,0) 60%),#f4dd6c;
+clip-path:polygon(1% 3%,12% 0,29% 2%,47% 0,66% 3%,83% 0,99% 2%,100% 22%,98% 41%,100% 63%,97% 81%,99% 99%,80% 97%,61% 100%,41% 97%,22% 100%,4% 98%,0 79%,2% 58%,0 36%,1% 17%);
+filter:drop-shadow(0 6px 7px rgba(0,0,0,.4));animation:snIn .5s cubic-bezier(.2,.9,.3,1.2) both .25s}
+.snote::before{content:"";position:absolute;left:50%;top:-5px;width:54px;height:17px;margin-left:-27px;background:rgba(255,255,255,.4);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.snote .l{display:block;font-size:33px;line-height:1.25;font-weight:400;letter-spacing:.01em;white-space:nowrap}
+.snote .l:nth-child(1){transform:rotate(-1deg);transform-origin:left center}
+.snote .l:nth-child(2){transform:rotate(-1deg);transform-origin:left center;margin-top:2px;font-size:35px}
+.snote .cm{display:inline-block;font-family:Georgia,serif;font-style:italic;font-size:.5em;font-weight:700;margin:0 .06em 0 -.12em;vertical-align:baseline}
+  .snote .u{display:block;height:5px;margin:-6px 0 0 0;width:92%;border-bottom:1.5px solid #0c0c10;border-radius:50%;transform:rotate(-1.5deg);opacity:.8}
+@keyframes snIn{from{opacity:0;transform:translateY(-14px) rotate(-3deg) scale(.88)}to{opacity:1;transform:rotate(4.5deg)}}
+@media (max-width:1180px){.snote{position:relative;right:auto;top:auto;margin:22px auto 0;transform:rotate(-3deg);width:276px}@keyframes snIn{from{opacity:0;transform:translateY(-10px) rotate(2deg) scale(.9)}to{opacity:1;transform:rotate(-3deg)}}}
+@media (prefers-reduced-motion:reduce){.snote{animation:none}}
+.gbox .mark{margin:0 auto 14px;width:64px;height:64px;--lbg:var(--panel)}
+.gbox h2{font-family:var(--fd);font-size:19px;letter-spacing:.08em;font-weight:800;font-weight:700;text-align:center;margin:0 0 4px}
+.gbox .motto{font-weight:600;text-align:center;color:var(--bur2);font-size:11.5px;letter-spacing:.12em;margin:2px 0 6px}
+.gbox .sub{text-align:center;color:var(--muted);font-size:12px;margin-bottom:24px}
+.gbox label{display:block;font-size:11.5px;color:var(--muted);margin:12px 0 5px}
+.gbox input[readonly]{cursor:default}
+.gbox .go{width:100%;margin-top:22px;padding:10px}
+.gbox .warn{font-size:11.5px;color:var(--dim);line-height:1.7;margin-top:18px;text-align:center}
+.q{font-size:14px;line-height:1.8;margin:6px 0 16px;color:var(--text)}
+.qn{font-size:11.5px;color:var(--bur2);margin-bottom:4px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;font-size:13px;line-height:1.6}
+.gmsg{color:#e48090;font-size:12.5px;text-align:center;min-height:1.2em;margin-top:12px}
+.navbtn,.mlist,.mo{display:none}
+.mlist{margin-top:20px}
+@media (max-width:760px){
+  .navbtn{display:inline-block;position:absolute;right:16px;top:12px}
+  .top{position:relative}
+  .side{display:none}
+  .side.open{display:block}
+  .mlist,.mo{display:block}
+  .mo{display:inline}
+  .pc{display:none}
+  .wrap{grid-template-columns:1fr}
+  .side{border-right:none;border-bottom:1px solid var(--line)}
+  .main{padding:20px 16px 50px}
+  .top{flex-direction:column;align-items:flex-start}
+  .who{text-align:left}
+  .body.doc{padding:16px 14px;font-size:12.5px}
+}
+.who{cursor:pointer}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:20px;z-index:60}
+.modal{width:100%;max-width:430px;max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:24px 24px 20px}
+.modal .mark{--lbg:var(--panel);width:46px;height:46px;margin:0 auto 10px}
+.modal h3{margin:0 0 4px;text-align:center;font-family:var(--fd);font-size:17px;letter-spacing:.04em;font-weight:600}
+.modal .msub{text-align:center;color:var(--muted);font-size:12px;margin-bottom:14px}
+.modal label{display:block;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:10px 0 4px}
+.modal .mmsg{min-height:20px;margin-top:10px;font-size:12.5px;color:#e48090;text-align:center}
+.modal .mrow{display:flex;gap:8px;margin-top:12px}
+.modal .mrow button{flex:1}
+.acc-sec{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em;margin:16px 0 2px}
+.acc-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.acc-row span{color:var(--muted);font-family:var(--mono);font-size:12px;flex:none}
+.acc-row b{font-weight:500;text-align:right;word-break:break-all}
+.acc-note{font-size:11.5px;color:var(--dim);line-height:1.7;margin-top:8px}
+.acc-mail{background:none;border:0;border-bottom:1px dotted var(--bur2);border-radius:0;padding:0;color:var(--bur2);font-family:inherit;font-size:13px;font-weight:500;word-break:break-all;cursor:pointer}
+.acc-mail:hover{color:#d0566a;border-bottom-style:solid}
+.mailbody{min-height:170px;line-height:1.7}
+.mailcard{border:1px solid var(--line2);border-radius:4px;padding:10px 12px;margin-top:10px;background:var(--panel2);font-size:13px;line-height:1.7}
+.mailcard .mh{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-family:var(--mono);font-size:11.5px;margin-bottom:4px;word-break:break-all}
+.mailcard .mb{white-space:pre-wrap;word-break:break-word;margin-top:8px;color:var(--text);font-size:12.5px}
+.mailwait{color:var(--dim);font-family:var(--mono);font-size:12px;margin-top:10px}
+.whobar{display:flex;align-items:center;gap:14px}
+.portalbtn{display:block;margin:0 0 10px;padding:7px 12px;border:1px solid var(--bur);border-radius:4px;color:var(--bur2);font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;text-align:center;text-decoration:none;border-bottom:1px solid var(--bur)}.portalbtn:hover{color:#fff;background:var(--bur)}
+.mailbtn{padding:4px 11px;font-size:12px;border-color:var(--bur);color:var(--bur2);letter-spacing:.04em}
+.mailbtn::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--bur2);margin-left:7px;vertical-align:middle}
+.mailbtn:hover{color:#fff;border-color:var(--bur2)}
+#rtBtn{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--burbg);border:1px solid var(--bur2);color:#e48090;font-family:var(--mono);font-size:12px;padding:7px 14px;border-radius:4px;cursor:pointer;letter-spacing:.04em;box-shadow:0 0 10px rgba(165,42,63,.7),inset 0 0 8px rgba(165,42,63,.45)}
+#rtBtn:hover{color:#e48090;border-color:#e48090;box-shadow:0 0 14px rgba(165,42,63,.9),inset 0 0 10px rgba(165,42,63,.6)}
+#rtPanel{position:fixed;right:16px;bottom:56px;z-index:40;width:min(320px,calc(100vw - 32px));max-height:60vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:5px;padding:12px 14px 10px;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+#rtPanel[hidden]{display:none}
+#rtPanel h5{margin:0 0 2px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--bur2);font-weight:500}
+#rtPanel .rtn{font-size:11.5px;color:var(--dim);margin-bottom:8px;line-height:1.6}
+.rtr{display:flex;gap:9px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:13px}
+.rtr .no{flex:none;width:20px;font-family:var(--mono);font-size:11.5px;color:var(--dim);text-align:right}
+.rtr a{display:block;flex:1;color:var(--text);text-decoration:none;word-break:keep-all}
+.rtr a:hover{color:#fff;text-decoration:underline}
+.rtr .bx{display:block;height:15px;background:#000;border:1px solid #2a2a2a;cursor:help;max-width:100%}
+.rtr.ed a{opacity:.6}
+#rtTip{position:fixed;z-index:70;pointer-events:none;background:#000;border:1px solid var(--bur2);color:var(--text);font-size:12.5px;padding:4px 9px;border-radius:3px;max-width:300px}
+#rtTip[hidden]{display:none}
+.thbtn{padding:4px 11px;font-size:12px;letter-spacing:.04em}
+/* 라이트 화면 */
+html.light{--bg:#ededed;--panel:#f6f6f6;--panel2:#e3e3e7;--line:#d3d3d9;--line2:#bdbdc7;--text:#1b1b26;--muted:#585868;--dim:#8a8a98;--bur:#191970;--bur2:#2b2b9c;--burbg:#dfe0ef;--redact:#2b2b36}
+html.light a:hover,html.light .acc-mail:hover{color:#191970}
+html.light button:hover,html.light .mvb:hover,html.light .mailbtn:hover,html.light .rtr a:hover{color:var(--text)}
+html.light button.primary,html.light button.primary:hover{color:#fff}
+html.light button.danger,html.light .lockbox .h,html.light .err,html.light .gmsg,html.light .modal .mmsg,html.light .tag.lock,html.light .ex,html.light .red{color:#191970}
+html.light input,html.light select,html.light textarea{background:#f8f8fa}
+html.light .top{background:#e3e3e7}
+html.light .mark{--lbg:#e3e3e7}
+html.light .bub.you{background:#dcdce6}
+html.light mark,html.light .sp-ctx mark{background:#c9cbe9;color:var(--text)}
+html.light .sp-fix b{color:#191970}
+html.light .modal-bg{background:rgba(20,20,40,.45)}
+html.light #rtBtn{color:#191970;box-shadow:0 0 10px rgba(25,25,112,.35),inset 0 0 8px rgba(25,25,112,.18)}
+html.light #rtBtn:hover{color:#191970;border-color:#191970;box-shadow:0 0 14px rgba(25,25,112,.5),inset 0 0 10px rgba(25,25,112,.25)}
+html.light #rtPanel{box-shadow:0 6px 24px rgba(20,20,40,.2)}
+html.light #rtTip{background:#f6f6f6;color:var(--text)}
+.item .snip{display:block;font-size:11px;opacity:.7;margin-top:2px;white-space:normal;word-break:keep-all}
+</style>
+<script>try{ if(localStorage.getItem("theme")==="light") document.documentElement.classList.add("light"); }catch(e){}</script>
+</head>
+<body>
+<section class="gate" id="gate"><div class="gbox" id="gbox"></div></section>
+<div id="app" hidden>
+<header class="top">
+  <div class="brand"><div class="mark" id="hdrLogo"></div><div><b>SCP FOUNDATION</b><br><span>초현실학부 · 제⌘기지</span></div></div>
+  <button class="navbtn" id="navBtn">문서 목록</button>
+  <div class="whobar"><button type="button" class="thbtn" id="thBtn">라이트</button><button type="button" class="mailbtn" id="mailBtn" title="메일">메일</button><div class="who">열람자: <em>초현실학부 선임 연구원 윤정한</em><br>보안 인가 <span class="lv">3등급</span> · <span id="mode">열람 모드</span></div></div>
+</header>
+<div class="wrap">
+  <aside class="side">
+    <a class="portalbtn" href="https://claude.ai/artifact/TtCyFtSXR2BeA1xdkuiA1K" target="_blank" rel="noopener">← 통합 단말로 복귀</a>
+    <input id="q" type="search" placeholder="문서 검색 (제목 · 본문)">
+    <div id="nav"><div class="note">문서 목록을 불러오는 중……</div></div>
+    <div class="tools" id="ownerTools" hidden>
+      <button id="newBtn">새 문서</button>
+      <button id="modeBtn">편집 모드</button>
+      <button id="pwChgBtn" hidden>편집 암호 변경</button>
+      <button id="syncBtn" hidden>고정본 → 저장소 반영</button>
+      <button id="expBtn" hidden>저장소 → 고정본 내보내기</button>
+      <div id="expMsg"></div>
+    </div>
+  </aside>
+  <main class="main" id="view"></main>
+</div>
+<button type="button" id="rtBtn">힌트</button>
+<div id="rtPanel" hidden></div>
+<div id="rtTip" hidden></div>
+</div>
+<script>
+(function(){
+const LEVEL = 3;
+const RESERVED = ["settings","sidebar","customize","upgrade","downloads"];
+let cfgHash = null, editUnlocked = false;
+const TB = [["<b>B</b>","[b]","[/b]","굵게"],["<i>I</i>","[i]","[/i]","기울임"],["<u>U</u>","[u]","[/u]","밑줄"],["<del>S</del>","[s]","[/s]","취소선"],["강조","[hl]","[/hl]","형광 강조"],["버건디","[red]","[/red]","버건디 글씨"],["크게","[big]","[/big]",""],["작게","[small]","[/small]",""],["가운데","[center]","[/center]",""],["오른쪽","[right]","[/right]",""],["검열 띠","[r]","[/r]","글자를 검은 띠로 가림"],["█","█",""],["[데이터 말소]","[데이터 말소]",""],["[편집됨]","[편집됨]",""],["문서 링크","[[","|보일 글자]]","[[주소|보일 글자]]"],["외부 링크","[","](https://)","[글자](https://주소)"]];
+const LOGO = '<svg viewBox="0 0 100 100" aria-label="재단 로고"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="50" cy="50" r="17" fill="none" stroke="currentColor" stroke-width="7"/>'+[0,120,240].map(a => '<g transform="rotate('+a+' 50 50)"><rect x="42" y="2" width="16" height="16" fill="var(--lbg)"/><path d="M50 0 V22" stroke="currentColor" stroke-width="7"/><path d="M38 18 L50 31 L62 18 Z" fill="currentColor"/></g>').join("")+'</svg>';
+let pages = {}, loaded = false, db = null, isOwner = false, editMode = false, editing = null, loadErr = "", dbLive = false;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function unlocked(){ try { return JSON.parse(sessionStorage.getItem("unl") || "[]"); } catch(e){ return window.__unl || (window.__unl = []); } }
+function setUnlocked(id){ const u = unlocked(); if(!u.includes(id)) u.push(id); try { sessionStorage.setItem("unl", JSON.stringify(u)); } catch(e){ window.__unl = u; } }
+function isLocked(p){ if(editMode) return false; if(unlocked().includes(p.id)) return false; return !!p.pw || (p.level||3) > LEVEL; }
+function lockTag(p){ if((p.level||3) > LEVEL && !p.pw) return (p.level)+"등급"; if(p.pw) return unlocked().includes(p.id) ? "해제" : "암호"; return ""; }
+
+function fmtDate(ms){ if(!ms) return "-"; const d = new Date(ms); const z = n => String(n).padStart(2,"0"); return d.getFullYear()+". "+z(d.getMonth()+1)+". "+z(d.getDate())+". "+z(d.getHours())+":"+z(d.getMinutes()); }
+
+function render(src){
+  let h = esc(src);
+  h = h.replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (m, id, label) => {
+    const p = pages[id]; const text = label || (p ? p.title : id);
+    return '<a href="#'+id+'"'+(p?'':' class="missing"')+'>'+text+'</a>';
+  });
+  h = h.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, t, u) => '<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>');
+  const TAGS = {b:"<b>$1</b>", i:"<i>$1</i>", u:"<u>$1</u>", s:"<del>$1</del>", hl:"<mark>$1</mark>", red:'<span class="red">$1</span>', big:'<span class="big">$1</span>', small:'<span class="small">$1</span>', center:'<div class="ctr">$1</div>', right:'<div class="rgt">$1</div>', r:'<span class="rd">$1</span>'};
+  for(let pass = 0; pass < 3; pass++) for(const t in TAGS) h = h.replace(new RegExp("\\["+t+"\\]([\\s\\S]*?)\\[\\/"+t+"\\]","g"), TAGS[t]);
+  h = h.replace(/~~([^~\n]+)~~/g, "<del>$1</del>");
+  h = h.replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>");
+  h = h.replace(/█+/g, m => '<span class="rd">'+m+'</span>');
+  h = h.replace(/\[(데이터 말소|편집됨)\]/g, '<span class="ex">[$1]</span>');
+  return h;
+}
+
+function renderChat(src, me){
+  const out = []; let last = null, lastName = null;
+  String(src||"").split("\n").forEach(line => { const t = line.trim(); if(!t) return;
+    if(t.startsWith("#")){ out.push('<div class="sys">'+render(t.replace(/^#\s*/,""))+'</div>'); last = lastName = null; return; }
+    const m = /^\(.*\)$/.test(t) ? null : t.match(/^([^:：\s\[][^:：]{0,19})[:：]\s?(.*)$/);
+    if(m && !/^https?$/i.test(m[1])){ const name = m[1].trim(), mine = name.includes((me||"윤정한").trim());
+      if(!mine && name !== lastName) out.push('<div class="who2">'+esc(name)+'</div>');
+      out.push('<div class="bub '+(mine?"me":"you")+'">'+render(m[2])+'</div>'); last = mine?"me":"you"; lastName = name; return; }
+    if(/^\(.*\)$/.test(t) && last){ out.push('<div class="rcpt" style="align-self:'+(last==="me"?"flex-end":"flex-start")+'">'+render(t.slice(1,-1))+'</div>'); return; }
+    out.push('<div class="sys">'+render(t)+'</div>'); last = lastName = null; });
+  return '<div class="chat">'+out.join("")+'</div>';
+}
+function bodyHtml(p){ return p.fmt === "chat" ? renderChat(p.body, p.me) : '<div class="body '+(p.fmt==="prose"?"prose":"doc")+'">'+render(p.body||"")+'</div>'; }
+function sorted(){ return Object.values(pages).sort((a,b) => (a.order??999)-(b.order??999) || String(a.title).localeCompare(String(b.title),"ko")); }
+
+const CAT_DEFAULT = ["사건 보고서","통신 기록","개인 단말 통신 기록","기록"], CAT_LAST = "기타";
+let catCustom = null;
+let added = [];
+function catOrder(present){
+  const have = new Set(present), out = [];
+  (Array.isArray(catCustom) && catCustom.length ? catCustom : CAT_DEFAULT).forEach(c => { if(c !== CAT_LAST && have.has(c) && !out.includes(c)) out.push(c); });
+  present.filter(c => c !== CAT_LAST && !out.includes(c)).sort((a,b) => String(a).localeCompare(String(b),"ko")).forEach(c => out.push(c));
+  if(have.has(CAT_LAST)) out.push(CAT_LAST);
+  return out;
+}
+function allCats(){ return Array.from(new Set(Object.values(pages).map(p => p.cat || "분류 없음"))); }
+function nextOrder(cat, exceptId){
+  const orders = Object.values(pages).filter(p => (p.cat || "분류 없음") === (cat || "분류 없음") && p.id !== exceptId).map(p => Number(p.order) || 0);
+  return orders.length ? Math.max(...orders) + 1 : 1;
+}
+async function moveCat(name, d){
+  const cur = catOrder(allCats()).filter(c => c !== CAT_LAST), i = cur.indexOf(name), j = i + d;
+  if(i < 0 || j < 0 || j >= cur.length) return;
+  [cur[i], cur[j]] = [cur[j], cur[i]]; catCustom = cur; drawNav();
+  try { if(db) await db.doc("meta/cats").set({order: cur}); } catch(e){}
+}
+async function moveDoc(id, d){
+  const p = pages[id]; if(!p) return; const cat = p.cat || "분류 없음";
+  const list = sorted().filter(x => (x.cat || "분류 없음") === cat), i = list.findIndex(x => x.id === id), j = i + d;
+  if(i < 0 || j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]];
+  const ups = []; list.forEach((x, k) => { if(Number(x.order) !== k + 1){ ups.push([x.id, k + 1]); pages[x.id].order = k + 1; } });
+  drawNav();
+  try { if(db) for(const [xid, o] of ups) await db.collection("pages").doc(xid).update({order: o}); } catch(e){}
+}
+async function toggleHidden(id){
+  const p = pages[id]; if(!p) return; p.hidden = !p.hidden; drawNav();
+  try { if(db) await db.collection("pages").doc(id).update({hidden: p.hidden}); } catch(e){}
+}
+async function saveAdded(){ try { if(db) await db.doc("meta/added").set({list: added}); } catch(e){} }
+function addedBlock(){
+  const items = added.filter(a => pages[a.id] && (editMode || !pages[a.id].hidden));
+  if(!items.length && !editMode) return "";
+  const rows = items.map(a => '<div><a href="#'+a.id+'">'+esc(pages[a.id].title)+'</a><span class="ad-r">'+fmtDate(a.at)+(editMode?'<span class="mvb" data-adup="'+a.id+'">▲</span><span class="mvb" data-addel="'+a.id+'">삭제</span>':'')+'</span></div>').join("");
+  let ctl = "";
+  if(editMode){ const opts = sorted().filter(p => !added.some(a => a.id === p.id)).map(p => '<option value="'+p.id+'">'+esc(p.title)+'</option>').join("");
+    ctl = '<div class="ad-ctl"><select id="adSel"><option value="">문서 선택</option>'+opts+'</select><button id="adBtn">추가</button></div>'; }
+  return '<div class="recent added"><h3>추가된 문서</h3>'+rows+(editMode&&!items.length?'<div><span>비어 있음</span></div>':'')+ctl+'</div>';
+}
+/* 문서 검색: 제목·분류는 항상, 본문은 열람 가능한 문서에서만 정확히 일치하는 문자열로 찾음(오타·유사어 검색 없음) */
+function plainBody(p){
+  return String((p.sub||"")+"\n"+(p.body||""))
+    .replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g, "$1").replace(/\[\[[a-z0-9-]+\]\]/g, "")
+    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, "$1").replace(/\[\/?(?:s|i|b|u)\]/g, "");
+}
+function bodyHit(p, q){
+  const t = plainBody(p), i = t.toLowerCase().indexOf(q);
+  if(i < 0) return "";
+  const a = Math.max(0, i - 14), b = Math.min(t.length, i + q.length + 14);
+  return (a > 0 ? "…" : "") + t.slice(a, b).replace(/\s+/g, " ") + (b < t.length ? "…" : "");
+}
+function drawNav(){
+  const nav = $("#nav");
+  if(!loaded){ nav.innerHTML = '<div class="note">'+(loadErr || "문서 목록을 불러오는 중……")+'</div>'; return; }
+  const q = $("#q").value.trim().toLowerCase();
+  const cur = location.hash.slice(1);
+  const groups = {};
+  sorted().forEach(p => {
+    if(p.hidden && p.id !== cur && !editMode) return;
+    p._snip = "";
+    if(q){
+      const inTitle = (p.title+" "+(p.cat||"")).toLowerCase().includes(q);
+      let snip = "";
+      if(!inTitle && q.length >= 2 && !isLocked(p)) snip = bodyHit(p, q);
+      if(!inTitle && !snip) return;
+      p._snip = snip;
+    }
+    (groups[p.cat||"분류 없음"] ||= []).push(p);
+  });
+  const keys = catOrder(Object.keys(groups));
+  if(!keys.length){ nav.innerHTML = '<div class="note">'+(q?"검색 결과 없음.":"등록된 문서 없음.")+'</div>'; return; }
+  nav.innerHTML = navList(groups, keys, cur, editMode && !q);
+}
+function navList(groups, keys, cur, mv){
+  return keys.map(k => '<div class="grp"><h4>'+esc(k)+(mv && k !== CAT_LAST ? '<span class="mvs"><span class="mvb" data-mvc="'+esc(k)+'" data-d="-1">▲</span><span class="mvb" data-mvc="'+esc(k)+'" data-d="1">▼</span></span>' : '')+'</h4>'+groups[k].map(p => {
+    const t = lockTag(p);
+    return '<a class="item'+(p.id===cur?' on':'')+(mv&&p.hidden?' hid':'')+'" href="#'+p.id+'"><span class="t">'+esc(p.title)+(p._snip?'<span class="snip">'+esc(p._snip)+'</span>':'')+'</span>'+(mv?'<span class="mvs"><span class="mvb hb" data-hid="'+p.id+'" title="'+(p.hidden?'목록에 표시':'목록에서 숨김')+'">'+(p.hidden?'표시':'숨김')+'</span><span class="mvb" data-mvd="'+p.id+'" data-d="-1">▲</span><span class="mvb" data-mvd="'+p.id+'" data-d="1">▼</span></span>':'')+(t?'<span class="tag'+(t!=="해제"?' lock':'')+'">'+t+'</span>':'')+'</a>';
+  }).join("")+'</div>').join("");
+}
+function homeList(){
+  const groups = {}; sorted().forEach(p => { if(p.hidden) return; p._snip = ""; (groups[p.cat||"분류 없음"] ||= []).push(p); });
+  const keys = catOrder(Object.keys(groups)); return keys.length ? '<div class="mlist">'+navList(groups, keys, "", false)+'</div>' : '';
+}
+
+function home(){
+  const vis = Object.values(pages).filter(p => !p.hidden);
+  const rec = vis.slice().sort((a,b)=>(b.updated||0)-(a.updated||0)).slice(0,6);
+  return '<div class="wel"><h1>제⌘기지에 오신 것을 환영합니다</h1><div>SCP 재단 초현실학부 · 인사 단말</div></div><div class="term">'+
+    '<div>&gt; 단말 접속 확인</div><div>&gt; 열람자 인증: <span class="ok">초현실학부 선임 연구원 윤정한</span></div>'+
+    '<div>&gt; 보안 인가 등급: <span class="b">3등급</span></div><div>&gt; 불가지제 복용 상태 확인</div>'+
+    '<div>&gt; 열람 가능 문서 '+vis.filter(p=>!p.pw&&(p.level||3)<=LEVEL).length+'건, 잠긴 문서 '+vis.filter(p=>p.pw||(p.level||3)>LEVEL).length+'건</div>'+
+    '<div>&gt; 잠긴 문서는 인가 코드 입력 후 열람 가능합니다. 인가 코드 힌트는 유니코드로 제공됩니다.</div>'+
+    '<div>&gt; 4등급(Top Secret) 문서는 SCI 구획 정보로 분류되어 있습니다.</div><div>&gt; 해당 문서는 폐쇄된 것이 아니며, 인가 코드를 획득한 인원만이 열람할 수 있습니다.</div><div>&gt; 4등급 인가 코드 힌트는 제공되지 않습니다.</div>'+
+    '<div class="ok" style="margin-top:10px"><span class="pc">왼쪽 목록에서</span><span class="mo">아래 목록에서</span> 열람할 문서를 선택하십시오.</div></div>'+homeList()+addedBlock()+
+    (rec.length?'<div class="recent"><h3>최근 갱신 문서</h3>'+rec.map(p=>'<div><a href="#'+p.id+'">'+esc(p.title)+'</a><span>'+fmtDate(p.updated)+'</span></div>').join("")+'</div>':'')+foot();
+}
+function foot(){ return '<div class="foot">본 단말의 문서는 크리에이티브 커먼즈 저작자표시-동일조건변경허락 3.0에 따라 SCP 재단 세계관(scpwiki.com)에서 파생된 2차 창작입니다. 출처는 [[credits]] 문서 참조.</div>'.replace("[[credits]]", pages.credits ? '<a href="#credits">크레딧</a>' : '크레딧'); }
+
+function lockView(p){
+  const high = (p.level||3) > LEVEL;
+  if(high && !p.pw){
+    return '<div class="lockbox"><div class="h">열람 거부</div><p>본 문서는 '+p.level+'등급 이상 보안 인가 인원에 한하여 열람할 수 있습니다.</p><p>열람자의 보안 인가 등급: 3등급.</p></div>';
+  }
+  return '<div class="lockbox"><div class="h">잠긴 문서</div>'+
+    (high?'<p>본 문서는 '+p.level+'등급 이상 보안 인가 인원에 한하여 열람할 수 있습니다. 인가 코드로 열람을 요청할 수 있습니다.</p>':'<p>본 문서는 인가 코드 입력 후 열람할 수 있습니다.</p>')+
+    (p.hint?'<p>힌트: <span class="hint">'+esc(p.hint)+'</span></p>':'')+
+    '<div class="row"><input id="pw" type="password" placeholder="인가 코드" autocomplete="off"><button class="primary" id="pwBtn">열람</button></div><div class="err" id="pwErr"></div></div>';
+}
+
+function docView(id){
+  const p = pages[id];
+  if(!p){ return '<div class="crumb">문서 '+esc(id)+'</div><h1 class="title">문서를 찾을 수 없습니다</h1><div class="note">해당 문서는 존재하지 않거나 삭제되었습니다.</div>'+(isOwner&&editMode?'<div class="pagetools"><button id="createHere">이 주소로 새 문서 만들기</button></div>':''); }
+  const locked = isLocked(p);
+  const manual = String(p.refs||"").split(/[,\s]+/).filter(Boolean);
+  const backs = manual.length ? manual.map(k => pages[k] || {id:k, title:k, missing:true}) : (p.backHide ? [] : Object.values(pages).filter(x => x.id!==id && !x.hidden && !isLocked(x) && (x.body||"").includes("[["+id)));
+  return '<div class="crumb">'+esc(p.cat||"분류 없음")+' / '+esc(p.id)+'</div><h1 class="title">'+esc(p.title)+'</h1>'+(p.sub?'<div class="subt">'+esc(p.sub).replace(/\n/g,"<br>")+'</div>':'')+
+    '<div class="meta"><span>열람 등급: <span class="lv">'+(p.level||3)+'등급 이상</span></span>'+(p.pw?'<span>인가 코드 잠금</span>':'')+'<span>최종 갱신: '+fmtDate(p.updated)+'</span></div>'+
+    (locked ? lockView(p) : bodyHtml(p)+
+      (backs.length?'<div class="backs">이 문서를 가리키는 문서: '+backs.map(b=>'<a href="#'+b.id+'"'+(b.missing?' class="missing"':'')+'>'+esc(b.title)+'</a>').join("")+'</div>':''))+
+    (isOwner && editMode ? '<div class="pagetools"><button class="primary" id="editBtn">이 문서 편집</button></div>' : '');
+}
+
+/* 맞춤법 검사(규칙 기반): 원칙 표기를 우선하고, 허용 표기는 원칙으로 바꿔 보여 줌 */
+const SP_NORM = "https://korean.go.kr/kornorms/main/main.do";
+const SP_DICT = q => "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=" + encodeURIComponent(q);
+const SP_RULES = [];
+(function(){
+  const add = (re, fix, why, q, ask) => SP_RULES.push({re, fix: typeof fix === "function" ? fix : (m => m[0].replace(new RegExp(re.source, re.flags.replace("g","")), fix)), why, q, ask: !!ask});
+  const word = (wrong, right, why, q) => add(new RegExp(wrong, "g"), right, why, q || right);
+
+  /* 띄어쓰기 */
+  add(/더이상/g, "더 이상", "띄어쓰기: 부사 '더'와 명사 '이상'은 각각 한 단어로 띄어 씀(한글 맞춤법 제2항). 사전에 '더이상'은 올라 있지 않음.", "이상");
+  add(/어느날/g, "어느 날", "띄어쓰기: 관형사 '어느'와 명사 '날'은 각각 한 단어(한글 맞춤법 제2항).", "어느");
+  add(/제발로/g, "제 발로", "띄어쓰기: '제'는 관형사라 뒷말과 띄어 씀(한글 맞춤법 제2항). '제 발로'는 관용구.", "제 발로");
+  add(/(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)자릿수/g, "$1 자릿수", "띄어쓰기: 수 관형사와 명사 '자릿수'는 각각 한 단어(한글 맞춤법 제2항).", "자릿수");
+  add(/한참동안/g, "한참 동안", "띄어쓰기: '동안'은 시간의 길이를 나타내는 명사라 앞말과 띄어 씀(한글 맞춤법 제42항).", "동안");
+  add(/짜증나/g, "짜증 나", "띄어쓰기: '짜증'과 '나다'는 각각 한 단어로 띄어 씀(한글 맞춤법 제2항). 사전에 '짜증나다'는 올라 있지 않음.", "짜증");
+  add(/그래왔/g, "그래 왔", "띄어쓰기: 본용언 뒤의 보조 용언은 띄어 씀이 원칙(한글 맞춤법 제47항). 붙여 쓰는 것은 허용.", "오다");
+  add(/한 마디로/g, "한마디로", "붙여 씀: '한마디로'는 '간단히 말해서'라는 뜻의 부사(표준국어대사전 '한마디'). 숫자 '한 마디'를 셀 때만 띄어 씀.", "한마디");
+  add(/쓸모 없/g, "쓸모없", "붙여 씀: '쓸모없다'는 사전에 한 단어로 올라 있음(표준국어대사전).", "쓸모없다");
+  add(/수 밖에/g, "수밖에", "붙여 씀: '~ㄹ 수밖에 없다'의 '밖에'는 조사라 앞말에 붙임(한글 맞춤법 제41항).", "밖에");
+  add(/(되어|돼|해|하여)(버)(린|렸|리|려|릴)/g, "$1 $2$3", "띄어쓰기: 보조 용언은 띄어 쓰는 것이 원칙이고 붙여 쓰는 것은 허용(한글 맞춤법 제47항). 원칙 표기로 바꿈.", "버리다");
+  add(/(해|하여)(봤|본|보(?=[다고니면는자세십]))/g, "$1 $2", "띄어쓰기: 보조 용언 '보다'는 띄어 쓰는 것이 원칙(한글 맞춤법 제47항).", "보다");
+  add(/(해|하여)(줘|줬|줄|주(?=[다고지는세십며어]))/g, "$1 $2", "띄어쓰기: 보조 용언 '주다'는 띄어 쓰는 것이 원칙(한글 맞춤법 제47항).", "주다");
+  add(/([가-힣])지(?=\s(?:며칠|몇|오래|얼마|벌써|꽤|이틀|사흘|나흘|닷새|열흘|\d))/g, m => ((m[1].charCodeAt(0) - 0xAC00) % 28 === 4) ? m[1] + " 지" : null, "띄어쓰기: 시간의 경과를 나타내는 '지'는 의존 명사라 앞말과 띄어 씀(한글 맞춤법 제42항).", "지");
+  add(/않했/g, "안 했", "'않'은 '아니하다'의 준말 어간이라 이 자리에 쓸 수 없음. 부사 '안'을 띄어 씀(한글 맞춤법 제2항).", "안");
+  add(/안했/g, "안 했", "띄어쓰기: 부사 '안'은 용언과 띄어 씀(한글 맞춤법 제2항).", "안");
+
+  /* 철자·표준어 */
+  word("몇일", "며칠", "표준어: '며칠'이 바른 표기(한글 맞춤법 제27항 [붙임 2]).");
+  add(/몇 일(?=[을를이가은는도만에\s,.])/g, "며칠", "'날짜'의 뜻이면 '며칠'. '몇 가지 일'의 뜻이면 그대로 둠.", "며칠", true);
+  word("웬지", "왠지", "표준어: '왜인지'의 준말이라 '왠지'(표준국어대사전).");
+  word("왠일", "웬일", "표준어: '웬일'(표준국어대사전).");
+  word("왠만", "웬만", "표준어: '웬만하다'(표준국어대사전).", "웬만하다");
+  word("됬", "됐", "준말: '되었'은 '됐'으로 줄여 씀(한글 맞춤법 제35항).");
+  add(/안되요/g, "안 돼요", "준말: '되어요'는 '돼요'(한글 맞춤법 제35항). '안'은 부사라 띄어 씀.", "돼");
+  add(/되요/g, "돼요", "준말: '되어요'는 '돼요'로 줄임(한글 맞춤법 제35항).", "돼");
+  add(/되서/g, "돼서", "준말: '되어서'는 '돼서'로 줄임(한글 맞춤법 제35항).", "돼");
+  add(/안돼/g, "안 돼", "'안 돼'(부사 '안' + '되어')는 띄어 씀. '안되다'(일이 잘 안되다·안됐다)는 한 단어이니 뜻을 확인.", "안되다", true);
+  word("어떻해", "어떡해", "표기: '어떻게 해'의 준말은 '어떡해'(표준국어대사전 '어떡하다').", "어떡하다");
+  add(/([할갈줄볼올될])께(?=요|\s|[.!?,…]|$)/g, "$1게", "어미: 평서형 '-(으)ㄹ게'는 '게'로 적음(한글 맞춤법 제53항).", "ㄹ게");
+  add(/([할갈줄볼올될먹])껄(?=\s|[.!?,…]|$)/g, "$1걸", "어미: '-(으)ㄹ걸'은 '걸'로 적음(한글 맞춤법 제53항).", "ㄹ걸");
+  add(/(있|없|했|였|됐|갔|왔|봤|썼)슴(?!니)/g, "$1음", "어미: 명사형은 '-음'으로 적음. '슴'은 틀린 표기(표준국어대사전).", "음");
+  add(/읍니다/g, "습니다", "표기: '-습니다'가 표준(표준국어대사전). '-읍니다'는 옛 표기.", "습니다");
+  word("갯수", "개수", "사이시옷: 한자어 사이에는 여섯 단어만 적음. '개수'는 해당 없음(한글 맞춤법 제30항).");
+  word("윗층", "위층", "표준어: 위아래 대립이 있고 된소리·거센소리 앞에서는 '위-'(표준어 규정 제12항).");
+  word("희안", "희한", "표준어: '희한하다'(표준국어대사전).", "희한하다");
+  word("역활", "역할", "표준어: '역할'(役割, 표준국어대사전).");
+  add(/바램/g, "바람", "'소망'의 뜻이면 '바람'이 표준어(표준국어대사전). '색이 바램'처럼 '바래다'의 명사형이면 그대로 둠.", "바람", true);
+  word("설레임", "설렘", "표기: '설레다'의 명사형은 '설렘'(표준국어대사전).");
+  word("오랫만", "오랜만", "표준어: '오랜만'(표준국어대사전).");
+  word("금새", "금세", "표준어: '금시에'의 준말 '금세'(표준국어대사전).");
+  word("어의없", "어이없", "표준어: '어이없다'(표준국어대사전).", "어이없다");
+  word("일일히", "일일이", "'-이'로 적는 부사(한글 맞춤법 제51항).");
+  word("깨끗히", "깨끗이", "'-이'로 적는 부사(한글 맞춤법 제51항).");
+  word("번번히", "번번이", "'-이'로 적는 부사(한글 맞춤법 제51항).");
+  word("곰곰히", "곰곰이", "'-이'로 적는 부사(한글 맞춤법 제51항).");
+  word("간간히", "간간이", "'-이'로 적는 부사(한글 맞춤법 제51항).");
+  word("틈틈히", "틈틈이", "'-이'로 적는 부사(한글 맞춤법 제51항).");
+  word("꼼꼼이", "꼼꼼히", "'-히'로 적는 부사(한글 맞춤법 제51항).");
+  word("솔직이", "솔직히", "'-히'로 적는 부사(한글 맞춤법 제51항).");
+  word("나즈막", "나지막", "표준어: '나지막하다'(표준국어대사전).", "나지막하다");
+  word("짜집기", "짜깁기", "표준어: '짜깁기'(표준국어대사전).");
+  word("뵈요", "봬요", "준말: '뵈어요'는 '봬요'(한글 맞춤법 제35항).", "봬요");
+  add(/아니예요/g, "아니에요", "어미: '아니에요'가 바른 표기(표준국어대사전 '-에요').", "아니에요");
+  add(/([가-힣])이예요/g, "$1이에요", "어미: 받침 없는 말 뒤에서만 '예요'. '이'는 '이에요'(표준국어대사전 '-에요').", "이에요");
+
+  /* 외래어 표기법 */
+  [["컨셉","콘셉트"],["로보트","로봇"],["메세지","메시지"],["쥬스","주스"],["써비스","서비스"],["화이팅","파이팅"],["리더쉽","리더십"],["악세사리","액세서리"],["카페트","카펫"],["초콜렛","초콜릿"],["부페","뷔페"],["썬글라스","선글라스"],["비지니스","비즈니스"],["쇼파","소파"],["컨텐츠","콘텐츠"],["라이센스","라이선스"],["스케쥴","스케줄"],["팜플렛","팸플릿"],["플랭카드","플래카드"],["레포트","리포트"],["템플렛","템플릿"]]
+    .forEach(([a,b]) => word(a, b, "외래어 표기법: 표준국어대사전의 표기는 '" + b + "'."));
+
+  /* 문장 부호 */
+  add(/\.{3,}|…+/g, m => (m[0] === "…" || m[0] === "...") ? "……" : null, "줄임표는 가운데에 여섯 점을 찍는 것이 원칙(문장 부호 규정 '줄임표'). '...'·'…'은 허용 표기라 원칙으로 바꿈.", null);
+  add(/……(?=[”’"'」』)\]]*(?:\n|$))/g, m => m[0] + ".", "문장이 줄임표로 끝나면 마침표를 함께 씀(원칙, 『문장 부호 해설』 2014). 문장 끝이 맞는지 확인.", null, true);
+  add(/([가-힣]{2,})\s+\1(?![가-힣])/g, m => null, "같은 말이 붙어서 두 번 나옴. 일부러 반복한 것이면 그대로 둠.", null, true);
+})();
+
+function spCheck(text){
+  const found = [];
+  for(const r of SP_RULES){
+    const re = new RegExp(r.re.source, r.re.flags.includes("g") ? r.re.flags : r.re.flags + "g");
+    let m;
+    while((m = re.exec(text))){
+      if(m[0] === "") { re.lastIndex++; continue; }
+      let fix = r.fix(m);
+      if(r.why.startsWith("같은 말이")) fix = m[1];            /* 반복 제거 제안 */
+      if(fix == null || fix === m[0]) continue;
+      found.push({i: m.index, len: m[0].length, found: m[0], fix, why: r.why, q: r.q, ask: r.ask});
+    }
+  }
+  found.sort((a,b) => a.i - b.i || b.len - a.len);
+  const out = []; let end = -1;
+  for(const f of found){ if(f.i < end) continue; out.push(f); end = f.i + f.len; }
+  return out;
+}
+
+function editorView(p, isNew){
+  const cats = [...new Set(Object.values(pages).map(x=>x.cat).filter(Boolean))];
+  return '<div class="crumb">'+(isNew?"새 문서":"편집 / "+esc(p.id))+'</div><h1 class="title">'+(isNew?"새 문서 작성":esc(p.title))+'</h1>'+
+  '<div class="ed">'+
+   '<div class="g"><div><label>제목</label><input id="f_title" value="'+esc(p.title||"")+'"></div>'+
+   '<div><label>주소(영문 소문자, 숫자, -) · 바꾸면 이 문서를 가리키는 링크도 함께 바뀜</label><input id="f_id" value="'+esc(p.id||"")+'"></div>'+
+   '<div><label>분류</label><input id="f_cat" list="cats" value="'+esc(p.cat||"")+'"><datalist id="cats">'+cats.map(c=>'<option value="'+esc(c)+'">').join("")+'</datalist></div></div>'+
+   '<div><label>부제(소속·직급·보안 인가 등급·인원 등급 등, 줄바꿈 가능)</label><textarea id="f_sub" rows="2">'+esc(p.sub||"")+'</textarea></div>'+
+   '<div class="g"><div><label>형식</label><select id="f_fmt"><option value="doc"'+((!p.fmt||p.fmt==="doc")?" selected":"")+'>문서(고정폭)</option><option value="prose"'+(p.fmt==="prose"?" selected":"")+'>서술(본문체)</option><option value="chat"'+(p.fmt==="chat"?" selected":"")+'>대화(메신저)</option></select></div>'+
+   '<div><label>열람 등급</label><select id="f_level">'+[1,2,3,4,5].map(n=>'<option value="'+n+'"'+((p.level||3)===n?" selected":"")+'>'+n+'등급 이상</option>').join("")+'</select></div>'+
+   '<div><label>이 목차 안에서의 순서(작을수록 위, 비우면 맨 아래)</label><input id="f_order" type="number" value="'+esc(p.order??"")+'" placeholder="맨 아래"></div></div>'+
+   '<div><label>읽는 순서 추천 번호(작을수록 먼저, 비우면 추천 탭에 안 나옴)</label><input id="f_route" type="number" value="'+esc(p.route??"")+'" placeholder="탭에 안 나옴"></div>'+
+   '<div class="g"><div><label>인가 코드(비우면 잠금 없음)</label><input id="f_pw" value="'+esc(p.pw||"")+'" autocomplete="off"></div>'+
+   '<div><label>힌트</label><input id="f_hint" value="'+esc(p.hint||"")+'"></div>'+
+   '<div><label>&nbsp;</label><button id="uniBtn" type="button" style="width:100%">인가 코드 → 유니코드 힌트</button></div></div>'+
+   '<div class="g"><div><label style="display:flex;gap:8px;align-items:center;cursor:pointer;margin-top:18px"><input id="f_backHide" type="checkbox" style="width:auto"'+(p.backHide?" checked":"")+'> 하단 \'이 문서를 가리키는 문서\' 숨김</label></div>'+
+   '<div><label>하단에 직접 붙일 문서 주소(쉼표로 구분, 적으면 자동 목록 대신 표시)</label><input id="f_refs" value="'+esc(p.refs||"")+'" placeholder="ir-report, channel-log"></div></div>'+
+   '<div><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input id="f_hidden" type="checkbox" style="width:auto"'+(p.hidden?" checked":"")+'> 왼쪽 목록에서 숨김(문서 속 링크로만 들어갈 수 있음)</label></div>'+
+   '<div><label>대화 형식일 때 내 이름(오른쪽 말풍선)</label><input id="f_me" value="'+esc(p.me||"윤정한")+'"></div>'+
+   '<div><label>본문</label><div class="tb">'+TB.map((b,k)=>'<button type="button" data-k="'+k+'" title="'+esc(b[3]||"")+'">'+b[0]+'</button>').join("")+'</div><textarea id="f_body">'+esc(p.body||"")+'</textarea></div>'+
+   '<div class="sp"><div class="sp-head"><button type="button" id="spBtn">맞춤법 검사</button><button type="button" id="spAll" hidden>확실한 것 모두 고치기</button><button type="button" id="spExt">바른한글 검사기 열기(본문 복사)</button><span class="sp-sum" id="spSum">원칙 표기 우선 · 규칙 기반 검사</span></div><div id="spOut"></div></div>'+
+   '<div><label>미리 보기</label><div class="prev" id="prev"></div></div>'+
+   '<div class="help">글자를 선택하고 위 버튼을 누르면 서식이 적용됩니다. 단축키: Ctrl+B 굵게, Ctrl+I 기울임, Ctrl+U 밑줄.<br>문서 연결: <code>[[주소|보일 글자]]</code> · 외부 링크: <code>[보일 글자](https://주소)</code> · █ 는 검은 띠, [데이터 말소]·[편집됨]은 버건디색으로 표시됩니다.<br>대화 형식: 한 줄에 <code>이름: 내용</code> · <code># 글자</code>는 가운데 시각·안내 줄 · 말풍선 바로 다음 줄의 <code>(읽지 않음)</code>은 말풍선 아래 작은 글씨로 표시됩니다.<br>4등급 이상으로 두고 인가 코드를 비우면 끝까지 열 수 없는 문서가 됩니다.</div>'+
+   '<div class="pagetools"><button class="primary" id="saveBtn">저장</button><button id="cancelBtn">취소</button>'+(isNew?'':'<button class="danger" id="delBtn">삭제</button>')+'</div><div class="err" id="edErr"></div>'+
+  '</div>';
+}
+
+function seen(){ try { return JSON.parse(localStorage.getItem("seen") || "[]"); } catch(e){ return window.__seen || []; } }
+function markSeen(id){ const u = seen(); if(u.includes(id)) return; u.push(id); try { localStorage.setItem("seen", JSON.stringify(u)); } catch(e){ window.__seen = u; } }
+let rtOpen = false;
+function rtDraw(){
+  const panel = $("#rtPanel"); if(!panel) return;
+  panel.hidden = !rtOpen || !loaded; if(panel.hidden) return;
+  const list = Object.values(pages).filter(p => typeof p.route === "number").sort((a,b) => a.route - b.route);
+  const sn = seen();
+  const n = list.filter(p => sn.includes(p.id) || unlocked().includes(p.id)).length;
+  panel.innerHTML = '<h5>힌트</h5><div class="rtn">'+(editMode ? '편집 모드: 전체 제목 표시 · ' : '')+'해금 '+n+' / '+list.length+'<br>잠긴 문서는 제목이 가려져 있습니다. 가린 곳에 커서를 대면 힌트가 나타납니다. 해금한 문서는 제목을 눌러 바로 이동할 수 있습니다.</div>'+
+    (list.length ? list.map((p,i) => {
+      const open = editMode || sn.includes(p.id) || unlocked().includes(p.id);
+      return '<div class="rtr'+(editMode?' ed':'')+'"><span class="no">'+(i+1)+'</span>'+(open ? '<a href="#'+p.id+'">'+esc(p.title)+'</a>' : '<span class="bx" data-tip="'+esc(p.title)+'" style="width:'+Math.min(100, Math.max(30, p.title.length*5))+'%"></span>')+'</div>';
+    }).join("") : '<div class="rtn">등록된 순서 없음.</div>');
+}
+function draw(){
+  drawNav();
+  const v = $("#view"); const id = location.hash.slice(1);
+  $("#mode").textContent = editMode ? "편집 모드" : "열람 모드";
+  if(editing && editing.gate){ v.innerHTML = gateView(); wireGate(); return; }
+  if(editing){ v.innerHTML = editorView(editing.p, editing.isNew); wireEditor(); return; }
+  if(!loaded){ v.innerHTML = '<div class="term"><div>&gt; 단말 접속 중……</div>'+(loadErr?'<div class="b">&gt; '+esc(loadErr)+'</div>':'')+'</div>'; return; }
+  v.innerHTML = id && id !== "home" ? docView(id) : home();
+  const pwBtn = $("#pwBtn");
+  if(pwBtn){
+    const tryPw = () => { const p = pages[id]; const val = $("#pw").value.trim();
+      if(!val){ $("#pwErr").textContent = "인가 코드를 입력하십시오."; return; }
+      if(val.replace(/\s+/g,"").toLowerCase() === String(p.pw).replace(/\s+/g,"").toLowerCase()){ setUnlocked(id); draw(); } else { $("#pwErr").textContent = "인가 코드가 일치하지 않습니다. 열람 시도가 기록됩니다."; } };
+    pwBtn.onclick = tryPw; $("#pw").onkeydown = e => { if(e.key==="Enter") tryPw(); }; $("#pw").oninput = () => $("#pwErr").textContent = "";
+  }
+  { const as = $("#adBtn"); if(as) as.onclick = () => { const v2 = $("#adSel").value; if(!v2 || added.some(a => a.id === v2)) return; added.unshift({id:v2, at:Date.now()}); saveAdded(); draw(); };
+    v.querySelectorAll("[data-addel]").forEach(b => b.onclick = e => { e.preventDefault(); added = added.filter(a => a.id !== b.dataset.addel); saveAdded(); draw(); });
+    v.querySelectorAll("[data-adup]").forEach(b => b.onclick = e => { e.preventDefault(); const i = added.findIndex(a => a.id === b.dataset.adup); if(i > 0){ [added[i-1], added[i]] = [added[i], added[i-1]]; saveAdded(); draw(); } }); }
+  const eb = $("#editBtn"); if(eb) eb.onclick = () => { editing = {p:{...pages[id]}, isNew:false}; draw(); };
+  const ch = $("#createHere"); if(ch) ch.onclick = () => { editing = {p:{id, level:3, fmt:"doc"}, isNew:true}; draw(); };
+  { const cp = pages[id]; if(id && id !== "home" && cp && !editMode && !isLocked(cp)) markSeen(id); }
+  rtDraw();
+  window.scrollTo(0,0);
+}
+
+function wireEditor(){
+  $("#cancelBtn").onclick = () => { editing = null; draw(); };
+  const ta = $("#f_body");
+  const prev = () => { $("#prev").innerHTML = bodyHtml({fmt: $("#f_fmt").value, body: ta.value, me: $("#f_me").value.trim()}); };
+  ta.addEventListener("input", prev); $("#f_fmt").onchange = prev; $("#f_me").oninput = prev; prev();
+  const wrap = (a, b) => { const s0 = ta.selectionStart, e0 = ta.selectionEnd, sel = ta.value.slice(s0, e0);
+    ta.setRangeText(a + sel + b, s0, e0, "end"); if(!sel) ta.setSelectionRange(s0 + a.length, s0 + a.length); ta.focus(); prev(); };
+  document.querySelectorAll(".tb button").forEach(btn => btn.onclick = () => { const t = TB[Number(btn.dataset.k)]; wrap(t[1], t[2]); });
+  ta.addEventListener("keydown", e => { if(!(e.ctrlKey || e.metaKey)) return; const k = e.key.toLowerCase();
+    if(k === "b"){ e.preventDefault(); wrap("[b]","[/b]"); } else if(k === "i"){ e.preventDefault(); wrap("[i]","[/i]"); } else if(k === "u"){ e.preventDefault(); wrap("[u]","[/u]"); } });
+
+  const spOut = $("#spOut"), spAll = $("#spAll"), spSum = $("#spSum");
+  const spRun = () => {
+    const txt = ta.value, list = spCheck(txt);
+    spAll.hidden = !list.some(x => !x.ask);
+    spSum.textContent = list.length ? "의심 " + list.length + "건 (확인 필요 " + list.filter(x => x.ask).length + "건)" : "걸리는 곳 없음 · 규칙 기반이라 모든 오류를 잡지는 못함";
+    spOut.innerHTML = list.map((x, n) => {
+      const a = txt.slice(Math.max(0, x.i - 12), x.i), b = txt.slice(x.i + x.len, x.i + x.len + 12);
+      return '<div class="sp-item"><div class="sp-ctx">……' + esc(a) + '<mark>' + esc(x.found) + '</mark>' + esc(b) + '……</div>' +
+        '<div class="sp-fix">' + esc(x.found) + ' → <b>' + esc(x.fix) + '</b>' + (x.ask ? '<span class="sp-tag">확인</span>' : '') + '</div>' +
+        '<div class="sp-why">' + esc(x.why) + '</div>' +
+        '<div class="sp-act"><button type="button" data-n="' + n + '">고치기</button>' +
+        (x.q ? '<a href="' + SP_DICT(x.q) + '" target="_blank" rel="noopener">표준국어대사전</a>' : '<a href="' + SP_NORM + '" target="_blank" rel="noopener">어문 규범(국립국어원)</a>') + '</div></div>';
+    }).join("");
+    spOut.querySelectorAll("button[data-n]").forEach(btn => btn.onclick = () => {
+      const x = list[Number(btn.dataset.n)];
+      if(ta.value.slice(x.i, x.i + x.len) !== x.found){ spRun(); return; }
+      ta.setRangeText(x.fix, x.i, x.i + x.len, "end"); ta.dispatchEvent(new Event("input")); spRun(); });
+    spRun.list = list;
+  };
+  $("#spBtn").onclick = spRun;
+  spAll.onclick = () => {
+    const list = spCheck(ta.value).filter(x => !x.ask).sort((p, q) => q.i - p.i); let t = ta.value;
+    for(const x of list){ if(t.slice(x.i, x.i + x.len) === x.found) t = t.slice(0, x.i) + x.fix + t.slice(x.i + x.len); }
+    ta.value = t; ta.dispatchEvent(new Event("input")); spRun(); };
+  $("#spExt").onclick = async () => {
+    try { await navigator.clipboard.writeText(ta.value); spSum.textContent = "본문을 복사했습니다. 열린 검사기 창에 붙여 넣으십시오."; } catch(e){ spSum.textContent = "복사가 막혀 있습니다. 본문을 직접 복사해 붙여 넣으십시오."; }
+    window.open("https://nara-speller.co.kr/speller/", "_blank", "noopener"); };
+  $("#uniBtn").onclick = () => { const v = $("#f_pw").value.replace(/\s+/g,""); if(!v){ $("#edErr").textContent = "인가 코드를 먼저 입력하십시오."; return; }
+    $("#f_hint").value = "(유니코드) " + Array.from(v).map(c => "U+" + c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")).join(" "); $("#edErr").textContent = ""; };
+  $("#saveBtn").onclick = async () => {
+    const err = $("#edErr"); err.textContent = "";
+    const id = $("#f_id").value.trim();
+    const data = { title: $("#f_title").value.trim(), sub: $("#f_sub").value.trim(), cat: $("#f_cat").value.trim(), fmt: $("#f_fmt").value,
+      level: Number($("#f_level").value), order: ($("#f_order").value.trim() === "" ? nextOrder($("#f_cat").value.trim() || "분류 없음", editing.isNew ? null : editing.p.id) : Number($("#f_order").value)), pw: $("#f_pw").value.trim(),
+      hint: $("#f_hint").value.trim(), me: $("#f_me").value.trim() || "윤정한", route: ($("#f_route").value.trim() === "" ? null : Number($("#f_route").value)), hidden: $("#f_hidden").checked, backHide: $("#f_backHide").checked, refs: $("#f_refs").value.trim(), body: $("#f_body").value, updated: Date.now() };
+    if(!data.title){ err.textContent = "제목을 입력하십시오."; return; }
+    if(!/^[a-z0-9][a-z0-9-]{0,59}$/.test(id) || RESERVED.includes(id) || id==="home" || id.startsWith("comment-")){ err.textContent = "주소는 영문 소문자, 숫자, -만 쓸 수 있음(예: ir-0002)."; return; }
+    const oldId = editing.isNew ? null : editing.p.id;
+    if(id !== oldId && pages[id]){ err.textContent = "같은 주소의 문서가 이미 있습니다."; return; }
+    const btn = $("#saveBtn"); btn.disabled = true; btn.textContent = "저장 중……";
+    try {
+      await db.collection("pages").doc(id).set(data); pages[id] = {id, ...data};
+      if(editing.isNew && !added.some(a => a.id === id)){ added.unshift({id, at:Date.now()}); saveAdded(); }
+      if(oldId && oldId !== id){
+        const esc2 = oldId.replace(/[-]/g, "\\-"); const re = new RegExp("\\[\\[" + esc2 + "(?=[|\\]])", "g");
+        for(const p of Object.values(pages)){ if(p.id === id || !re.test(p.body || "")) continue; re.lastIndex = 0;
+          const nb = p.body.replace(re, "[[" + id); await db.collection("pages").doc(p.id).update({body: nb}); p.body = nb; }
+        await db.collection("pages").doc(oldId).delete(); delete pages[oldId];
+        if(added.some(a => a.id === oldId)){ added = added.map(a => a.id === oldId ? {...a, id} : a); saveAdded(); }
+      }
+      editing = null; location.hash = id; draw(); }
+    catch(e){ btn.disabled = false; btn.textContent = "저장"; err.textContent = e && e.code === "quota_exceeded" ? "저장 공간이 가득 참. 문서를 지운 뒤 다시 시도하십시오." : "저장 실패. 잠시 후 다시 시도하십시오."; }
+  };
+  const del = $("#delBtn");
+  if(del){ let armed = false; del.onclick = async () => {
+    if(!armed){ armed = true; del.textContent = "정말 삭제"; return; }
+    const id = editing.p.id;
+    try { await db.collection("pages").doc(id).delete(); delete pages[id]; if(added.some(a => a.id === id)){ added = added.filter(a => a.id !== id); saveAdded(); } editing = null; location.hash = ""; draw(); }
+    catch(e){ $("#edErr").textContent = "삭제 실패. 잠시 후 다시 시도하십시오."; }
+  }; }
+}
+
+$("#q").addEventListener("input", drawNav);
+$("#rtBtn").onclick = () => { rtOpen = !rtOpen; rtDraw(); };
+document.addEventListener("mousemove", e => {
+  const tip = $("#rtTip"), bx = e.target.closest && e.target.closest(".bx");
+  if(!bx || !bx.dataset.tip){ tip.hidden = true; return; }
+  tip.textContent = bx.dataset.tip; tip.hidden = false;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.max(4, Math.min(e.clientX + 14, innerWidth - w - 6)) + "px";
+  tip.style.top = Math.max(4, Math.min(e.clientY + 16, innerHeight - h - 6)) + "px";
+});
+{ const th = $("#thBtn"), syncTh = () => { th.textContent = document.documentElement.classList.contains("light") ? "다크" : "라이트"; };
+  syncTh(); th.onclick = () => { const on = document.documentElement.classList.toggle("light"); try { localStorage.setItem("theme", on ? "light" : "dark"); } catch(e){} syncTh(); }; }
+$("#navBtn").onclick = () => { const sd = $(".side"); sd.classList.toggle("open"); $("#navBtn").textContent = sd.classList.contains("open") ? "목록 닫기" : "문서 목록"; };
+$("#nav").addEventListener("click", e => {
+  const hb = e.target.closest("[data-hid]");
+  if(hb){ e.preventDefault(); e.stopPropagation(); toggleHidden(hb.dataset.hid); return; }
+  const c = e.target.closest("[data-mvc]"), dd = e.target.closest("[data-mvd]");
+  if(c || dd){ e.preventDefault(); e.stopPropagation(); const el = c || dd; if(c) moveCat(c.dataset.mvc, Number(el.dataset.d)); else moveDoc(dd.dataset.mvd, Number(el.dataset.d)); return; }
+  if(e.target.closest(".item")){ $(".side").classList.remove("open"); $("#navBtn").textContent = "문서 목록"; } });
+window.addEventListener("hashchange", () => { editing = null; draw(); });
+function setMode(on){ editMode = on; $("#modeBtn").textContent = on ? "열람 모드" : "편집 모드"; $("#pwChgBtn").hidden = !on; $("#syncBtn").hidden = !on; $("#expBtn").hidden = !on; }
+function requireEdit(action){ if(editUnlocked){ action(); return; } editing = {gate:true, action}; draw(); }
+$("#newBtn").onclick = () => requireEdit(() => { setMode(true); editing = {p:{level:3, fmt:"doc"}, isNew:true}; draw(); });
+$("#modeBtn").onclick = () => { if(editMode){ setMode(false); editing = null; draw(); } else requireEdit(() => { setMode(true); editing = null; draw(); }); };
+let syncArmed = false;
+$("#syncBtn").onclick = async () => {
+  const b = $("#syncBtn");
+  if(!syncArmed){ syncArmed = true; b.textContent = "정말 덮어쓰기(다시 누르기)"; setTimeout(() => { syncArmed = false; b.textContent = "고정본 → 저장소 반영"; }, 5000); return; }
+  syncArmed = false; b.disabled = true; b.textContent = "반영 중……";
+  try {
+    const res = await fetch("snapshot.json", {cache:"no-store"}); const snap = await res.json();
+    for(const k of Object.keys(snap)){ if(k === "__cats"){ await db.doc("meta/cats").set({order: snap[k].order || []}); continue; } if(k === "__added"){ await db.doc("meta/added").set({list: snap[k].list || []}); continue; } await db.collection("pages").doc(k).set({...snap[k], updated: snap[k].updated || Date.now()}); }
+    b.textContent = "반영 완료";
+  } catch(e){ b.textContent = "반영 실패"; }
+  setTimeout(() => { b.disabled = false; b.textContent = "고정본 → 저장소 반영"; }, 3000);
+};
+const SNAP_KEYS = ["title","sub","cat","fmt","level","order","pw","hint","hidden","backHide","refs","me","body","updated","route"];
+const normDoc = d => JSON.stringify([String(d.title ?? ""), String(d.cat ?? ""), String(d.fmt ?? ""), Number(d.level ?? 3), Number(d.order ?? 0), String(d.pw ?? ""), String(d.hint ?? ""), !!d.hidden, !!d.backHide, String(d.refs ?? ""), String(d.me ?? ""), String(d.body ?? ""), String(d.sub ?? "")]);
+$("#expBtn").onclick = async () => {
+  const b = $("#expBtn"), m = $("#expMsg");
+  if(!dbLive){ m.textContent = "저장소의 최신 내용을 아직 받지 못했습니다. 잠시 후 다시 누르십시오."; return; }
+  b.disabled = true; m.textContent = "확인 중……";
+  try {
+    const out = {}; out["__cats"] = {order: catOrder(allCats()).filter(c => c !== CAT_LAST)}; out["__added"] = {list: added}; Object.keys(pages).forEach(k => { const o = {}; SNAP_KEYS.forEach(f => { if(pages[k][f] !== undefined) o[f] = pages[k][f]; }); out[k] = o; });
+    let cur = {}; try { const res = await fetch("snapshot.json", {cache:"no-store"}); if(res.ok) cur = await res.json(); } catch(e){}
+    const ids = Array.from(new Set([...Object.keys(out), ...Object.keys(cur)]));
+    const diff = ids.filter(k => !out[k] || !cur[k] || (k === "__cats" ? JSON.stringify(out[k].order) !== JSON.stringify(cur[k].order) : k === "__added" ? JSON.stringify(out[k].list) !== JSON.stringify(cur[k].list) : normDoc(out[k]) !== normDoc(cur[k])));
+    const text = JSON.stringify(out);
+    let copied = false; try { await navigator.clipboard.writeText(text); copied = true; } catch(e){}
+    let saved = false; try { const dl = await claude.use("downloads"); if(dl){ await dl.save({filename:"snapshot.json", data:text}); saved = true; } } catch(e){}
+    m.textContent = (diff.length ? "고정본과 다른 문서 " + diff.length + "건: " + diff.join(", ") + ". Claude에게 고정본 배포를 요청하십시오. " : "고정본과 저장소가 같습니다. ") + "현재 저장소 전체(snapshot.json)를 " + ((copied || saved) ? [copied ? "클립보드에 복사" : "", saved ? "파일로 저장" : ""].filter(Boolean).join("·") + "했습니다(백업용)." : "복사하지 못했습니다. 브라우저가 복사·저장을 막았을 수 있습니다.");
+  } catch(e){ m.textContent = "내보내기 실패."; }
+  b.disabled = false;
+};
+$("#pwChgBtn").onclick = () => { editing = {gate:true, change:true, action:() => { editing = null; draw(); }}; draw(); };
+async function sha(t){ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2,"0")).join(""); }
+function gateView(){
+  const setting = editing.change || !cfgHash;
+  return '<div class="crumb">편집 권한 확인</div><h1 class="title">'+(setting?"편집 암호 설정":"편집 암호 입력")+'</h1>'+
+    '<div class="lockbox">'+(setting?'<p>편집 모드에 들어갈 때 쓸 암호를 정하십시오.</p><div class="row"><input id="ep1" type="password" placeholder="새 암호" autocomplete="new-password"></div><div class="row"><input id="ep2" type="password" placeholder="새 암호 확인" autocomplete="new-password"></div>'
+      :'<div class="row"><input id="ep1" type="password" placeholder="편집 암호" autocomplete="off"></div>')+
+    '<div class="row"><button class="primary" id="epBtn">확인</button><button id="epCancel">취소</button></div><div class="err" id="epErr"></div></div>';
+}
+function wireGate(){
+  const setting = editing.change || !cfgHash;
+  const go = async () => {
+    const a = $("#ep1").value; const err = $("#epErr");
+    if(!a){ err.textContent = "암호를 입력하십시오."; return; }
+    if(setting){
+      if(a.length < 4){ err.textContent = "암호는 네 글자 이상이어야 합니다."; return; }
+      if(a !== $("#ep2").value){ err.textContent = "두 암호가 일치하지 않습니다."; return; }
+      try { const h = await sha(a); await db.doc("config/edit").set({hash:h}); cfgHash = h; }
+      catch(e){ err.textContent = "저장 실패. 잠시 후 다시 시도하십시오."; return; }
+    } else {
+      if(await sha(a) !== cfgHash){ err.textContent = "암호가 일치하지 않습니다."; return; }
+    }
+    editUnlocked = true; const act = editing.action; editing = null; act();
+  };
+  $("#epBtn").onclick = go; $("#ep1").onkeydown = e => { if(e.key==="Enter") go(); };
+  $("#epCancel").onclick = () => { editing = null; draw(); };
+}
+
+const QUIZ = [
+  {q:"금일 처방받은 불가지제를 복용하였습니까?", o:["복용함.","복용하지 않음.","불가지제가 나를 복용함."], a:0},
+  {q:"눈을 깜빡이는 동안 방 안의 조각상이 위치를 바꾸었습니까?", o:["깜빡이는 동안만 바꿈.","조각상은 스스로 움직이지 않음.","목을 조심하라고 함."], a:1},
+  {q:"계단을 끝까지 내려가면 무엇이 있습니까?", o:["계단. 그다음에도 계단.","아직 보지 못한 얼굴.","아래층."], a:2},
+  {q:"지금 이 화면을 읽고 있는 것은 누구입니까?", o:["나.","화면이 나를 읽고 있음.","아무도 없음. 이 문항은 존재하지 않음."], a:0},
+  {q:"현재 귀하의 체온은 몇 도입니까?", o:["초록색.","36.5도 안팎.","아직 측정되지 않은 쪽."], a:1},
+  {q:"하루는 몇 시간입니까?", o:["24시간.","23시간. 남은 한 시간은 보관 중임.","25시간. 마지막 한 시간은 기록에 없음."], a:0},
+  {q:"책상 위에 흰 도자기 가면이 놓여 있습니다. 이유 없이 써 보고 싶어집니다. 귀하의 조치는 무엇입니까?", o:["잠깐이니 한 번 써 봄.","만지지 않고 거리를 둔 채 보고함.","가면이 나를 대신 써 줌."], a:1},
+  {q:"그림자는 어느 쪽에 생깁니까?", o:["광원 쪽. 먼저 도착해 있음.","그림자는 주인을 고름. 생기지 않을 수도 있음.","광원의 반대쪽."], a:2},
+  {q:"밤하늘에 달은 몇 개 떠 있습니까?", o:["둘. 하나는 이쪽을 보고 있음.","하나.","세어 보지 마십시오."], a:1},
+  {q:"1기압에서 물은 대략 몇 도에 끓습니까?", o:["불리는 이름에 따라 다름.","물이 알아서 정함.","약 100도."], a:2},
+  {q:"엘리베이터에서 1층 버튼을 누르면 어디에 도착합니까?", o:["1층.","없는 층.","내리기 전까지는 정해지지 않음."], a:0},
+  {q:"손목시계의 초침은 어느 방향으로 돕니까?", o:["반대 방향. 시간을 되감는 중임.","시계 방향.","도는 것은 초침이 아니라 방임."], a:1},
+  {q:"복도 끝에 얼굴을 두 손으로 가린 채 웅크린 키 큰 인물이 있습니다. 귀하의 조치는 무엇입니까?", o:["괜찮은지 얼굴을 보며 물어봄.","같이 얼굴을 가리고 웅크림.","얼굴을 확인하지 않고 거리를 둔 채 보고함."], a:2},
+  {q:"부리 달린 가면에 검은 가운 차림의 의사가 “병이 보입니다”라며 다가옵니다. 귀하의 조치는 무엇입니까?", o:["진료를 받음.","나에게 병이 있다고 인정함.","진료를 거절하고 즉시 이탈하여 보고함."], a:2},
+  {q:"설치한 적 없는 앱이 사진을 문자로 보내옵니다. 사진마다 구석에 개의 두개골을 닮은 얼굴의 형체가 서 있습니다. 귀하의 조치는 무엇입니까?", o:["다음 사진이 올 때까지 계속 봄.","열람을 중단하고 보고함.","형체에게 답장함."], a:1},
+  {q:"문을 열면 문 반대편에는 무엇이 있습니까?", o:["열린 쪽에 있던 문.","문이 없는 벽.","문 반대편의 공간."], a:2},
+  {q:"동료가 \u201c괜찮다\u201d고 말하면서 부자연스러운 자세로 서 있습니다. 귀하의 조치는 무엇입니까?", o:["즉시 이탈하여 보고함.","괜찮다고 판단함.","같은 자세로 섬."], a:0},
+  {q:"전화기 너머에서 귀하의 목소리가 들립니다. 귀하의 조치는 무엇입니까?", o:["이어서 대화함.","통화를 끊고 보고함.","내 목소리에게 용건을 물음."], a:1},
+  {q:"냉장고 문을 열면 안에서 켜지는 것은 무엇입니까?", o:["눈.","대답.","조명."], a:2},
+  {q:"사람의 심장은 몇 개입니까?", o:["둘. 하나는 뒤에서 뜀.","하나.","셋. 하나는 남의 것."], a:1}
+];
+function pickQuiz(n){
+  const shuf = arr => { for(let i = arr.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+  const order = [0].concat(shuf(QUIZ.map((_, i) => i).slice(1)).slice(0, n));
+  return order.map(i => { const it = QUIZ[i]; return {q: it.q, o: shuf(it.o.map((t, k) => ({t, ok: k === it.a})))}; });
+}
+const gbox = $("#gbox");
+function authed(){ try { return sessionStorage.getItem("auth") === "1"; } catch(e){ return !!window.__auth; } }
+function setAuthed(){ try { sessionStorage.setItem("auth","1"); } catch(e){ window.__auth = true; } }
+function showApp(){ $("#gate").hidden = true; $("#app").hidden = false; draw(); }
+function loginScreen(msg){
+  gbox.innerHTML = '<div class="mark">'+LOGO+'</div><h2>SCP FOUNDATION</h2><div class="motto">Secure, Contain, Protect</div><div class="sub">초현실학부 · 제⌘기지</div>'+
+    '<label>사번</label><input id="gid" readonly placeholder="사번">'+
+    '<label>암호</label><input id="gpw" type="password" readonly placeholder="암호">'+
+    '<button class="primary go" id="goBtn">로그인</button><div class="gmsg">'+esc(msg||"")+'</div>'+
+    '<div class="warn">본 단말은 인가된 재단 인원에 한하여 사용할 수 있습니다.<br>모든 접속 및 열람 기록은 보존됩니다.</div>'+
+    '<div style="text-align:center"><button type="button" class="admlink" id="admBtn" hidden>관리자</button></div>'+
+    '<div class="snote" aria-hidden="true"><span class="l" aria-label="Senior J. Yoon"><svg class="" viewBox="0 0 5888 1484" height="1.44em" style="width:auto;vertical-align:-0.33em;overflow:visible" aria-hidden="true"><path fill="currentColor" d="M104 1115Q105 1109 132.5 1100.0Q160 1091 201.0 1078.5Q242 1066 292.0 1049.5Q342 1033 388.5 1012.0Q435 991 472.0 965.5Q509 940 526 909Q526 893 504.0 884.0Q482 875 446.0 869.0Q410 863 364.0 859.0Q318 855 269.5 848.0Q221 841 175.0 830.0Q129 819 93.0 799.5Q57 780 35.0 750.5Q13 721 13 677Q13 634 32.5 589.5Q52 545 84.0 503.0Q116 461 157.5 424.0Q199 387 244.0 359.0Q289 331 333.0 315.0Q377 299 415 299Q425 299 436.0 298.5Q447 298 455.5 300.0Q464 302 469.5 308.5Q475 315 475 328Q475 360 454.0 374.0Q433 388 403 388L360 374Q335 374 303.5 388.5Q272 403 240.0 427.5Q208 452 177.5 483.5Q147 515 123.5 548.5Q100 582 85.5 615.5Q71 649 71 676Q71 710 93.0 731.5Q115 753 151.0 766.0Q187 779 233.5 785.5Q280 792 328.0 797.0Q376 802 422.5 808.0Q469 814 505.0 824.5Q541 835 563.0 853.5Q585 872 585 903Q585 933 561.0 963.0Q537 993 498.0 1020.5Q459 1048 408.5 1071.5Q358 1095 307.0 1111.5Q256 1128 207.5 1137.0Q159 1146 124 1145Q114 1145 107.0 1138.0Q100 1131 104 1115Z M667 878Q660 884 642.5 882.5Q625 881 610.5 875.0Q596 869 591.0 858.5Q586 848 603 834Q610 828 618.5 825.5Q627 823 635.5 820.5Q644 818 649.5 813.0Q655 808 656 797Q657 752 663.5 705.0Q670 658 688.0 621.0Q706 584 739.5 562.0Q773 540 828 545Q848 545 873.0 554.5Q898 564 921.0 579.5Q944 595 961.0 616.5Q978 638 982 663Q989 673 974.0 688.0Q959 703 932.0 721.5Q905 740 871.0 759.0Q837 778 805.5 795.0Q774 812 750.0 825.0Q726 838 719 843Q725 882 732.0 925.0Q739 968 752.0 1004.0Q765 1040 784.5 1063.5Q804 1087 834 1087Q878 1090 909.5 1074.0Q941 1058 962.0 1032.0Q983 1006 995.5 975.0Q1008 944 1014.5 916.0Q1021 888 1023.5 868.5Q1026 849 1028 847Q1039 841 1053.0 846.5Q1067 852 1069 876Q1070 915 1052.0 965.0Q1034 1015 1002.5 1057.0Q971 1099 927.5 1124.5Q884 1150 835 1142Q784 1141 754.0 1112.5Q724 1084 706.5 1043.5Q689 1003 681.0 958.0Q673 913 667 878ZM929 663Q897 619 864.0 607.0Q831 595 796 600Q775 603 759.0 619.5Q743 636 733.0 661.5Q723 687 719.0 718.5Q715 750 718 783Z M1099 549Q1100 539 1107.0 533.0Q1114 527 1123.0 525.5Q1132 524 1141.0 527.5Q1150 531 1156 538L1153 938Q1172 866 1187.5 795.5Q1203 725 1226.0 667.5Q1249 610 1284.0 572.5Q1319 535 1377 530Q1408 527 1431.0 548.5Q1454 570 1470.5 607.0Q1487 644 1498.0 693.5Q1509 743 1515.5 796.5Q1522 850 1525.0 904.0Q1528 958 1529.0 1004.0Q1530 1050 1529.5 1085.0Q1529 1120 1528 1136Q1521 1153 1503.5 1158.5Q1486 1164 1472 1144Q1471 1125 1471.0 1078.5Q1471 1032 1469.5 972.0Q1468 912 1463.5 846.5Q1459 781 1448.5 725.5Q1438 670 1419.5 632.5Q1401 595 1372 590Q1347 586 1323.5 617.0Q1300 648 1278.5 699.0Q1257 750 1238.5 814.0Q1220 878 1205.5 940.0Q1191 1002 1181.0 1054.0Q1171 1106 1168 1134Q1165 1142 1156.0 1147.0Q1147 1152 1136.5 1152.5Q1126 1153 1115.5 1149.0Q1105 1145 1100 1134Z M1579 531Q1585 528 1593.0 526.0Q1601 524 1608.5 524.0Q1616 524 1623.0 527.0Q1630 530 1634 538Q1634 603 1635.5 678.5Q1637 754 1639.5 831.5Q1642 909 1644.0 984.0Q1646 1059 1648 1123Q1649 1138 1640.0 1146.0Q1631 1154 1620.5 1154.0Q1610 1154 1601.0 1146.5Q1592 1139 1592 1123ZM1567 327Q1567 314 1576.0 309.5Q1585 305 1596 305Q1618 305 1623.5 319.5Q1629 334 1629 353Q1623 365 1613.0 370.0Q1603 375 1592.5 372.0Q1582 369 1574.5 358.0Q1567 347 1567 327Z M1817 1141Q1777 1136 1751.5 1109.0Q1726 1082 1711.0 1043.0Q1696 1004 1691.5 957.5Q1687 911 1689 866Q1692 797 1714.5 734.0Q1737 671 1770.5 624.5Q1804 578 1844.5 552.5Q1885 527 1924 533Q1965 539 1990.5 572.0Q2016 605 2030.0 653.0Q2044 701 2047.0 757.5Q2050 814 2046 866Q2041 925 2020.0 976.0Q1999 1027 1967.5 1064.0Q1936 1101 1896.5 1121.5Q1857 1142 1817 1141ZM1914 590Q1881 586 1852.5 610.5Q1824 635 1801.5 675.5Q1779 716 1764.0 767.5Q1749 819 1744 869Q1740 905 1741.0 943.0Q1742 981 1750.5 1012.0Q1759 1043 1777.5 1062.5Q1796 1082 1827 1082Q1852 1083 1879.5 1065.0Q1907 1047 1931.0 1016.5Q1955 986 1973.5 947.0Q1992 908 1998 867Q2005 824 2001.5 778.5Q1998 733 1986.5 694.0Q1975 655 1956.5 626.5Q1938 598 1914 590Z M2094 1126Q2091 988 2089.0 892.0Q2087 796 2086.0 733.0Q2085 670 2084.5 634.5Q2084 599 2083.5 582.0Q2083 565 2083.0 561.5Q2083 558 2083 557Q2084 548 2092.0 542.0Q2100 536 2109.5 534.5Q2119 533 2128.0 537.0Q2137 541 2141 550L2144 780Q2159 711 2192.5 665.0Q2226 619 2268.0 592.5Q2310 566 2355.5 558.0Q2401 550 2440 557Q2453 560 2459.5 568.0Q2466 576 2466.5 585.5Q2467 595 2461.5 603.5Q2456 612 2447 616Q2402 613 2362.5 623.5Q2323 634 2290.5 654.5Q2258 675 2233.5 703.0Q2209 731 2195 762Q2174 807 2166.5 856.5Q2159 906 2157.5 955.0Q2156 1004 2157.5 1048.0Q2159 1092 2158 1125Q2157 1136 2148.5 1141.5Q2140 1147 2129.5 1147.5Q2119 1148 2108.5 1142.5Q2098 1137 2094 1126Z M3001 952Q3005 932 3012.0 923.0Q3019 914 3026.0 913.5Q3033 913 3038.0 919.0Q3043 925 3042 934Q3040 961 3054.5 993.0Q3069 1025 3094.5 1055.0Q3120 1085 3154.0 1109.0Q3188 1133 3224.0 1143.5Q3260 1154 3295.5 1147.5Q3331 1141 3360 1110Q3372 1090 3376.0 1049.0Q3380 1008 3377.5 953.5Q3375 899 3367.5 835.5Q3360 772 3350.5 707.5Q3341 643 3331.0 581.5Q3321 520 3312.5 470.0Q3304 420 3298.5 385.5Q3293 351 3294 340Q3289 330 3294.0 318.5Q3299 307 3308.5 300.0Q3318 293 3329.5 294.0Q3341 295 3350 310Q3364 391 3379.0 480.0Q3394 569 3407.0 660.0Q3420 751 3428.0 840.5Q3436 930 3436 1012Q3436 1056 3428.5 1093.5Q3421 1131 3402.0 1159.0Q3383 1187 3350.5 1203.0Q3318 1219 3269 1219Q3241 1219 3208.5 1205.5Q3176 1192 3144.0 1170.0Q3112 1148 3083.0 1119.5Q3054 1091 3033.5 1061.5Q3013 1032 3003.5 1003.5Q2994 975 3001 952Z M3527 1145Q3504 1145 3494.5 1130.5Q3485 1116 3487.0 1099.0Q3489 1082 3502.0 1068.5Q3515 1055 3538 1056Q3557 1057 3563.5 1072.5Q3570 1088 3567.0 1105.5Q3564 1123 3553.5 1136.0Q3543 1149 3527 1145Z M4419 808 4110 402Q4110 389 4124.0 381.5Q4138 374 4149 374L4442 732Q4446 724 4456.5 696.0Q4467 668 4481.0 629.0Q4495 590 4511.0 543.5Q4527 497 4541.5 451.0Q4556 405 4567.0 364.5Q4578 324 4583 296Q4590 289 4598.5 291.0Q4607 293 4614.5 299.0Q4622 305 4627.0 313.5Q4632 322 4632 328Q4597 433 4573.0 506.0Q4549 579 4533.0 629.5Q4517 680 4507.5 711.0Q4498 742 4492.5 763.0Q4487 784 4483.0 798.5Q4479 813 4474.5 829.0Q4470 845 4463.5 867.0Q4457 889 4445.0 925.0Q4433 961 4414.0 1015.5Q4395 1070 4367 1151Q4352 1151 4336.5 1151.0Q4321 1151 4321 1136Z M4785 1141Q4745 1136 4719.5 1109.0Q4694 1082 4679.0 1043.0Q4664 1004 4659.5 957.5Q4655 911 4657 866Q4660 797 4682.5 734.0Q4705 671 4738.5 624.5Q4772 578 4812.5 552.5Q4853 527 4892 533Q4933 539 4958.5 572.0Q4984 605 4998.0 653.0Q5012 701 5015.0 757.5Q5018 814 5014 866Q5009 925 4988.0 976.0Q4967 1027 4935.5 1064.0Q4904 1101 4864.5 1121.5Q4825 1142 4785 1141ZM4882 590Q4849 586 4820.5 610.5Q4792 635 4769.5 675.5Q4747 716 4732.0 767.5Q4717 819 4712 869Q4708 905 4709.0 943.0Q4710 981 4718.5 1012.0Q4727 1043 4745.5 1062.5Q4764 1082 4795 1082Q4820 1083 4847.5 1065.0Q4875 1047 4899.0 1016.5Q4923 986 4941.5 947.0Q4960 908 4966 867Q4973 824 4969.5 778.5Q4966 733 4954.5 694.0Q4943 655 4924.5 626.5Q4906 598 4882 590Z M5176 1141Q5136 1136 5110.5 1109.0Q5085 1082 5070.0 1043.0Q5055 1004 5050.5 957.5Q5046 911 5048 866Q5051 797 5073.5 734.0Q5096 671 5129.5 624.5Q5163 578 5203.5 552.5Q5244 527 5283 533Q5324 539 5349.5 572.0Q5375 605 5389.0 653.0Q5403 701 5406.0 757.5Q5409 814 5405 866Q5400 925 5379.0 976.0Q5358 1027 5326.5 1064.0Q5295 1101 5255.5 1121.5Q5216 1142 5176 1141ZM5273 590Q5240 586 5211.5 610.5Q5183 635 5160.5 675.5Q5138 716 5123.0 767.5Q5108 819 5103 869Q5099 905 5100.0 943.0Q5101 981 5109.5 1012.0Q5118 1043 5136.5 1062.5Q5155 1082 5186 1082Q5211 1083 5238.5 1065.0Q5266 1047 5290.0 1016.5Q5314 986 5332.5 947.0Q5351 908 5357 867Q5364 824 5360.5 778.5Q5357 733 5345.5 694.0Q5334 655 5315.5 626.5Q5297 598 5273 590Z M5442 549Q5443 539 5450.0 533.0Q5457 527 5466.0 525.5Q5475 524 5484.0 527.5Q5493 531 5499 538L5496 938Q5515 866 5530.5 795.5Q5546 725 5569.0 667.5Q5592 610 5627.0 572.5Q5662 535 5720 530Q5751 527 5774.0 548.5Q5797 570 5813.5 607.0Q5830 644 5841.0 693.5Q5852 743 5858.5 796.5Q5865 850 5868.0 904.0Q5871 958 5872.0 1004.0Q5873 1050 5872.5 1085.0Q5872 1120 5871 1136Q5864 1153 5846.5 1158.5Q5829 1164 5815 1144Q5814 1125 5814.0 1078.5Q5814 1032 5812.5 972.0Q5811 912 5806.5 846.5Q5802 781 5791.5 725.5Q5781 670 5762.5 632.5Q5744 595 5715 590Q5690 586 5666.5 617.0Q5643 648 5621.5 699.0Q5600 750 5581.5 814.0Q5563 878 5548.5 940.0Q5534 1002 5524.0 1054.0Q5514 1106 5511 1134Q5508 1142 5499.0 1147.0Q5490 1152 5479.5 1152.5Q5469 1153 5458.5 1149.0Q5448 1145 5443 1134Z"/></svg></span><span class="u"></span><span class="l" aria-label="70626, Romantic"><svg class="" viewBox="0 0 6208 1484" height="1.44em" style="width:auto;vertical-align:-0.33em;overflow:visible" aria-hidden="true"><path fill="currentColor" d="M380 1139Q373 1117 371.5 1059.5Q370 1002 372.5 926.0Q375 850 379.5 764.5Q384 679 390.0 600.5Q396 522 402.0 459.5Q408 397 412 367Q367 363 319.0 370.0Q271 377 223.5 390.0Q176 403 131.5 418.0Q87 433 49 446Q27 442 17.0 428.5Q7 415 13 399Q13 392 41.5 382.0Q70 372 114.5 361.5Q159 351 212.0 341.0Q265 331 314.5 323.0Q364 315 402.5 310.0Q441 305 456 305Q473 305 480.5 318.5Q488 332 483 348Q475 360 468.0 398.5Q461 437 455.5 492.0Q450 547 445.5 613.5Q441 680 438.5 747.5Q436 815 434.5 879.5Q433 944 433.5 995.0Q434 1046 436.5 1078.5Q439 1111 443 1116Q453 1127 446.0 1137.0Q439 1147 426.5 1152.5Q414 1158 399.5 1155.5Q385 1153 380 1139Z M748 297Q788 292 818.0 325.0Q848 358 867.5 415.5Q887 473 896.5 548.5Q906 624 905.0 704.5Q904 785 892.5 862.5Q881 940 858.5 1001.5Q836 1063 802.5 1101.5Q769 1140 725 1142Q693 1154 662.0 1124.5Q631 1095 606.5 1038.0Q582 981 564.5 904.0Q547 827 541.0 745.0Q535 663 542.0 583.0Q549 503 573.0 439.5Q597 376 640.0 337.0Q683 298 748 297ZM748 351Q700 352 668.0 384.5Q636 417 617.5 469.5Q599 522 592.5 588.5Q586 655 589.5 724.0Q593 793 605.5 858.5Q618 924 637.5 975.5Q657 1027 681.0 1057.5Q705 1088 733 1087Q762 1075 785.0 1036.5Q808 998 824.0 944.0Q840 890 849.5 824.5Q859 759 861.0 693.0Q863 627 857.5 565.0Q852 503 838.0 455.0Q824 407 801.5 378.5Q779 350 748 351Z M1089 1146Q964 1123 949.5 915.0Q935 707 1041 317Q1042 311 1052.0 305.5Q1062 300 1072.5 301.0Q1083 302 1091.0 311.5Q1099 321 1098 345Q1066 431 1045.5 520.5Q1025 610 1015.5 696.0Q1006 782 1007.0 859.5Q1008 937 1019 998Q1023 964 1045.0 919.0Q1067 874 1098.0 830.0Q1129 786 1166.5 749.5Q1204 713 1240.0 696.0Q1276 679 1306.5 688.0Q1337 697 1356 744Q1363 773 1354.0 813.5Q1345 854 1324.5 899.0Q1304 944 1275.5 988.0Q1247 1032 1215.0 1067.0Q1183 1102 1150.0 1124.0Q1117 1146 1089 1146ZM1073 1085Q1089 1098 1114.5 1083.0Q1140 1068 1167.5 1037.5Q1195 1007 1222.0 966.0Q1249 925 1269.0 884.5Q1289 844 1298.5 810.0Q1308 776 1301 760Q1293 733 1269.5 742.0Q1246 751 1215.5 781.5Q1185 812 1154.0 857.0Q1123 902 1100.0 947.0Q1077 992 1068.0 1030.5Q1059 1069 1073 1085Z M1388 1106Q1410 1069 1439.0 1017.0Q1468 965 1499.0 904.5Q1530 844 1559.5 779.0Q1589 714 1613.0 652.0Q1637 590 1652.0 534.5Q1667 479 1668 436Q1662 397 1651.0 377.5Q1640 358 1616.5 364.5Q1593 371 1552.0 407.5Q1511 444 1445 517Q1435 510 1425.5 502.0Q1416 494 1416 482Q1416 481 1416.5 478.5Q1417 476 1417 475Q1439 451 1466.0 421.0Q1493 391 1525.0 364.5Q1557 338 1592.5 320.5Q1628 303 1667 303Q1696 317 1707.5 351.0Q1719 385 1716.5 432.5Q1714 480 1700.0 538.0Q1686 596 1665.0 657.0Q1644 718 1618.0 779.5Q1592 841 1566.0 895.5Q1540 950 1516.0 995.0Q1492 1040 1474 1068L1770 1012Q1782 1012 1792.0 1025.5Q1802 1039 1804 1059L1423 1137Q1408 1137 1398.0 1133.0Q1388 1129 1388 1106Z M1995 1146Q1870 1123 1855.5 915.0Q1841 707 1947 317Q1948 311 1958.0 305.5Q1968 300 1978.5 301.0Q1989 302 1997.0 311.5Q2005 321 2004 345Q1972 431 1951.5 520.5Q1931 610 1921.5 696.0Q1912 782 1913.0 859.5Q1914 937 1925 998Q1929 964 1951.0 919.0Q1973 874 2004.0 830.0Q2035 786 2072.5 749.5Q2110 713 2146.0 696.0Q2182 679 2212.5 688.0Q2243 697 2262 744Q2269 773 2260.0 813.5Q2251 854 2230.5 899.0Q2210 944 2181.5 988.0Q2153 1032 2121.0 1067.0Q2089 1102 2056.0 1124.0Q2023 1146 1995 1146ZM1979 1085Q1995 1098 2020.5 1083.0Q2046 1068 2073.5 1037.5Q2101 1007 2128.0 966.0Q2155 925 2175.0 884.5Q2195 844 2204.5 810.0Q2214 776 2207 760Q2199 733 2175.5 742.0Q2152 751 2121.5 781.5Q2091 812 2060.0 857.0Q2029 902 2006.0 947.0Q1983 992 1974.0 1030.5Q1965 1069 1979 1085Z M2361 1266Q2338 1277 2325.5 1272.5Q2313 1268 2304 1251Q2308 1234 2313.5 1210.0Q2319 1186 2322.0 1160.5Q2325 1135 2323.5 1110.5Q2322 1086 2313 1067Q2313 1051 2314.5 1041.5Q2316 1032 2320.5 1027.0Q2325 1022 2334.5 1020.0Q2344 1018 2359 1018Q2369 1033 2376.5 1052.5Q2384 1072 2386.0 1100.5Q2388 1129 2382.5 1169.0Q2377 1209 2361 1266Z M2945 308Q2948 301 2957.5 297.0Q2967 293 2977.5 293.0Q2988 293 2996.0 298.5Q3004 304 3006 316L3012 371Q3031 367 3057.0 354.5Q3083 342 3117.5 330.0Q3152 318 3195.0 310.0Q3238 302 3291 308Q3373 324 3410.0 346.0Q3447 368 3449.5 394.5Q3452 421 3427.5 451.5Q3403 482 3362.0 513.0Q3321 544 3270.0 576.0Q3219 608 3170.5 637.5Q3122 667 3080.5 693.5Q3039 720 3018 742L3487 1024Q3487 1040 3474.0 1054.5Q3461 1069 3444 1067L3003 813V1145Q2991 1155 2982.5 1158.0Q2974 1161 2969.0 1160.0Q2964 1159 2960.0 1154.5Q2956 1150 2953 1145ZM3012 446Q3010 466 3009.0 494.0Q3008 522 3008.0 553.5Q3008 585 3008.0 615.5Q3008 646 3008 670Q3013 665 3039.5 651.5Q3066 638 3104.0 618.0Q3142 598 3185.5 573.5Q3229 549 3268.0 523.0Q3307 497 3336.5 471.5Q3366 446 3374.5 424.0Q3383 402 3365.5 384.5Q3348 367 3294 357Q3264 355 3223.5 359.0Q3183 363 3142.5 373.5Q3102 384 3067.0 402.0Q3032 420 3012 446Z M3635 1141Q3595 1136 3569.5 1109.0Q3544 1082 3529.0 1043.0Q3514 1004 3509.5 957.5Q3505 911 3507 866Q3510 797 3532.5 734.0Q3555 671 3588.5 624.5Q3622 578 3662.5 552.5Q3703 527 3742 533Q3783 539 3808.5 572.0Q3834 605 3848.0 653.0Q3862 701 3865.0 757.5Q3868 814 3864 866Q3859 925 3838.0 976.0Q3817 1027 3785.5 1064.0Q3754 1101 3714.5 1121.5Q3675 1142 3635 1141ZM3732 590Q3699 586 3670.5 610.5Q3642 635 3619.5 675.5Q3597 716 3582.0 767.5Q3567 819 3562 869Q3558 905 3559.0 943.0Q3560 981 3568.5 1012.0Q3577 1043 3595.5 1062.5Q3614 1082 3645 1082Q3670 1083 3697.5 1065.0Q3725 1047 3749.0 1016.5Q3773 986 3791.5 947.0Q3810 908 3816 867Q3823 824 3819.5 778.5Q3816 733 3804.5 694.0Q3793 655 3774.5 626.5Q3756 598 3732 590Z M3917 1136Q3915 1116 3913.5 1071.5Q3912 1027 3910.5 969.5Q3909 912 3908.0 847.0Q3907 782 3904.5 721.5Q3902 661 3897.5 609.0Q3893 557 3887 526Q3887 501 3902.5 497.5Q3918 494 3938 498Q3947 573 3950.5 634.0Q3954 695 3955.5 742.5Q3957 790 3958.5 824.5Q3960 859 3965 880Q3977 787 3990.0 722.0Q4003 657 4017.5 615.5Q4032 574 4049.0 554.5Q4066 535 4086 532Q4104 530 4120.0 560.5Q4136 591 4149.5 638.0Q4163 685 4173.5 739.5Q4184 794 4190 840Q4224 739 4246.5 680.0Q4269 621 4286.0 590.5Q4303 560 4317.5 552.0Q4332 544 4350 545Q4374 546 4388.5 565.5Q4403 585 4411.0 617.5Q4419 650 4422.5 692.5Q4426 735 4428.5 782.0Q4431 829 4435.5 877.5Q4440 926 4449.0 970.0Q4458 1014 4474.0 1051.5Q4490 1089 4517 1113Q4508 1131 4496.0 1143.5Q4484 1156 4471 1148Q4442 1129 4424.5 1083.5Q4407 1038 4396.0 980.0Q4385 922 4380.0 859.5Q4375 797 4371.0 745.0Q4367 693 4362.5 659.0Q4358 625 4350 624Q4321 620 4290.5 715.0Q4260 810 4211 997Q4206 1010 4199.0 1015.5Q4192 1021 4185.0 1021.0Q4178 1021 4171.0 1016.5Q4164 1012 4159 1005Q4145 929 4135.5 859.0Q4126 789 4118.0 735.0Q4110 681 4101.5 648.0Q4093 615 4083 613Q4074 611 4065.5 632.5Q4057 654 4049.0 691.5Q4041 729 4032.5 780.5Q4024 832 4015.0 891.0Q4006 950 3996.0 1012.5Q3986 1075 3974 1136Q3970 1144 3962.0 1148.5Q3954 1153 3945.5 1153.0Q3937 1153 3929.0 1149.0Q3921 1145 3917 1136Z M4885 1135Q4871 1114 4867.5 1080.0Q4864 1046 4863.5 1008.5Q4863 971 4863.5 934.5Q4864 898 4858 872Q4811 975 4769.5 1032.5Q4728 1090 4693.5 1114.5Q4659 1139 4631.0 1136.5Q4603 1134 4583.5 1116.5Q4564 1099 4553.0 1073.5Q4542 1048 4541 1025Q4534 987 4540.5 933.5Q4547 880 4563.5 823.0Q4580 766 4605.5 711.5Q4631 657 4663.5 617.0Q4696 577 4733.0 557.5Q4770 538 4810 551Q4830 549 4843.5 552.5Q4857 556 4866.0 567.0Q4875 578 4879.0 597.5Q4883 617 4885 647Q4883 744 4890.5 812.0Q4898 880 4908.0 932.0Q4918 984 4927.5 1026.0Q4937 1068 4939 1113Q4939 1129 4931.0 1137.5Q4923 1146 4913.0 1148.5Q4903 1151 4894.5 1147.0Q4886 1143 4885 1135ZM4827 630Q4803 598 4775.0 603.0Q4747 608 4719.5 637.5Q4692 667 4667.0 714.5Q4642 762 4624.0 816.0Q4606 870 4597.5 923.5Q4589 977 4594 1018Q4608 1063 4628.0 1072.0Q4648 1081 4671.0 1065.5Q4694 1050 4718.0 1016.0Q4742 982 4764.0 942.5Q4786 903 4803.5 863.5Q4821 824 4832 797Z M4979 549Q4980 539 4987.0 533.0Q4994 527 5003.0 525.5Q5012 524 5021.0 527.5Q5030 531 5036 538L5033 938Q5052 866 5067.5 795.5Q5083 725 5106.0 667.5Q5129 610 5164.0 572.5Q5199 535 5257 530Q5288 527 5311.0 548.5Q5334 570 5350.5 607.0Q5367 644 5378.0 693.5Q5389 743 5395.5 796.5Q5402 850 5405.0 904.0Q5408 958 5409.0 1004.0Q5410 1050 5409.5 1085.0Q5409 1120 5408 1136Q5401 1153 5383.5 1158.5Q5366 1164 5352 1144Q5351 1125 5351.0 1078.5Q5351 1032 5349.5 972.0Q5348 912 5343.5 846.5Q5339 781 5328.5 725.5Q5318 670 5299.5 632.5Q5281 595 5252 590Q5227 586 5203.5 617.0Q5180 648 5158.5 699.0Q5137 750 5118.5 814.0Q5100 878 5085.5 940.0Q5071 1002 5061.0 1054.0Q5051 1106 5048 1134Q5045 1142 5036.0 1147.0Q5027 1152 5016.5 1152.5Q5006 1153 4995.5 1149.0Q4985 1145 4980 1134Z M5497 670 5405 701Q5394 698 5386.5 690.0Q5379 682 5376.0 673.0Q5373 664 5374.5 656.0Q5376 648 5383 644L5497 601L5495 318Q5498 305 5508.0 299.0Q5518 293 5528.5 293.5Q5539 294 5548.0 300.5Q5557 307 5560 317Q5558 348 5557.0 382.5Q5556 417 5555.5 451.5Q5555 486 5556.0 518.5Q5557 551 5560 578L5715 515Q5729 511 5737.0 517.5Q5745 524 5747.5 534.5Q5750 545 5746.0 555.0Q5742 565 5732 569L5560 647Q5560 657 5561.0 694.5Q5562 732 5563.0 783.0Q5564 834 5565.0 892.0Q5566 950 5566.5 1001.0Q5567 1052 5567.5 1089.5Q5568 1127 5568 1137Q5566 1170 5549.0 1170.0Q5532 1170 5512 1154Z M5695 531Q5701 528 5709.0 526.0Q5717 524 5724.5 524.0Q5732 524 5739.0 527.0Q5746 530 5750 538Q5750 603 5751.5 678.5Q5753 754 5755.5 831.5Q5758 909 5760.0 984.0Q5762 1059 5764 1123Q5765 1138 5756.0 1146.0Q5747 1154 5736.5 1154.0Q5726 1154 5717.0 1146.5Q5708 1139 5708 1123ZM5683 327Q5683 314 5692.0 309.5Q5701 305 5712 305Q5734 305 5739.5 319.5Q5745 334 5745 353Q5739 365 5729.0 370.0Q5719 375 5708.5 372.0Q5698 369 5690.5 358.0Q5683 347 5683 327Z M5817 889Q5820 848 5824.0 806.0Q5828 764 5836.0 724.5Q5844 685 5857.0 650.0Q5870 615 5890.5 589.0Q5911 563 5940.5 548.0Q5970 533 6011 534Q6039 534 6054.0 557.5Q6069 581 6075.5 614.0Q6082 647 6082.5 682.0Q6083 717 6083 739Q6068 745 6057.5 739.0Q6047 733 6040.5 719.5Q6034 706 6029.0 688.0Q6024 670 6020.5 652.0Q6017 634 6012.5 618.0Q6008 602 6002 592Q5984 584 5967.0 597.0Q5950 610 5936.0 634.5Q5922 659 5910.5 693.0Q5899 727 5891.0 761.5Q5883 796 5878.0 828.0Q5873 860 5873 882Q5874 912 5879.0 946.5Q5884 981 5895.0 1011.0Q5906 1041 5924.0 1062.5Q5942 1084 5970 1090Q6008 1090 6034.5 1077.5Q6061 1065 6078.5 1045.5Q6096 1026 6106.0 1002.0Q6116 978 6122.0 953.5Q6128 929 6131.5 907.5Q6135 886 6139 872Q6165 865 6179.5 873.0Q6194 881 6194 892Q6194 938 6178.0 983.5Q6162 1029 6132.5 1065.0Q6103 1101 6061.0 1123.0Q6019 1145 5966 1145Q5921 1145 5892.0 1116.5Q5863 1088 5846.5 1048.0Q5830 1008 5823.5 964.0Q5817 920 5817 889Z"/></svg></span></div>';
+  $("#goBtn").onclick = autofill;
+  $("#admBtn").hidden = !isOwner; $("#admBtn").onclick = () => adminEntry();
+}
+function adminEntry(msg){
+  gbox.innerHTML = '<div class="mark">'+LOGO+'</div><h2>관리자 모드</h2><div class="sub">편집 암호를 입력하십시오.</div>'+
+    '<label>편집 암호</label><input id="admPw" type="password" autocomplete="off" placeholder="편집 암호">'+
+    '<button class="primary go" id="admGo">진입</button><div class="gmsg" id="admMsg">'+esc(msg||"")+'</div>'+
+    '<div style="text-align:center"><button type="button" class="admlink" id="admBack">돌아가기</button></div>';
+  const pw = $("#admPw"), m = $("#admMsg"); pw.focus();
+  const go = async () => {
+    const v = pw.value; if(!v){ m.textContent = "암호를 입력하십시오."; return; }
+    try {
+      if(!isOwner){ m.textContent = "관리자 권한이 확인되지 않습니다."; return; }
+      if(!db){ m.textContent = "저장소에 연결하는 중입니다. 잠시 후 다시 시도하십시오."; return; }
+      if(!cfgHash){ const c = await db.doc("config/edit").get(); cfgHash = c.exists ? (c.data().hash || null) : null; }
+      if(!cfgHash){ m.textContent = "편집 암호가 아직 설정되지 않았습니다. 로그인 후 편집 모드에서 먼저 설정하십시오."; return; }
+      if(await sha(v) !== cfgHash){ m.textContent = "암호가 일치하지 않습니다."; pw.value = ""; return; }
+    } catch(e){ m.textContent = "확인에 실패했습니다. 잠시 후 다시 시도하십시오."; return; }
+    editUnlocked = true; setAuthed(); location.hash = "home"; showApp(); setMode(true); editing = null; draw();
+  };
+  $("#admGo").onclick = go; pw.onkeydown = e => { if(e.key === "Enter") go(); };
+  $("#admBack").onclick = () => loginScreen();
+}
+function typeInto(el, text, cb){ let i = 0; const chars = Array.from(text); const t = setInterval(() => { el.value += chars[i++]; if(i >= chars.length){ clearInterval(t); cb(); } }, 70); }
+function autofill(){
+  const btn = $("#goBtn"); btn.disabled = true; btn.textContent = "인증 정보 입력 중……"; $(".gmsg").textContent = "";
+  typeInto($("#gid"), "70626", () => typeInto($("#gpw"), "romantic", () => {
+    btn.textContent = "인증 확인 중……";
+    setTimeout(() => quiz(0, pickQuiz(4)), 700);
+  }));
+}
+function quiz(i, set){
+  set = set || pickQuiz(4);
+  if(i >= set.length){ setAuthed(); location.hash = "home"; showApp(); return; }
+  const it = set[i];
+  gbox.innerHTML = '<div class="mark">'+LOGO+'</div><h2>현실 인식 점검</h2><div class="sub">정신오염 여부 확인 절차 · 모든 문항에 응답하십시오.</div>'+
+    '<div class="qn">문항 '+(i+1)+' / '+set.length+'</div><div class="q">'+esc(it.q)+'</div>'+
+    it.o.map((o,k) => '<button class="opt" data-k="'+k+'">'+(k+1)+'. '+esc(o.t)+'</button>').join("");
+  gbox.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    if(it.o[Number(b.dataset.k)].ok) quiz(i+1, set);
+    else loginScreen("현실 인식 점검 실패. 접속이 차단되었습니다. 불가지제 복용 상태를 확인한 뒤 다시 로그인하십시오.");
+  });
+}
+/* 계정 정보 창(이스터에그): 열람자 표시를 누르면 사번·암호 인증 후 계정 정보를 보여 줌 */
+const ACCOUNT_ID = "70626";
+const ACCOUNT_PW = ["romantic","romanticism"];
+const ACCOUNT = [
+  ["성명","윤정한"],["영문 표기","J. Yoon"],["사번","70626"],["코드명","Romanticism"],
+  ["소속","초현실학부 · 제⌘기지"],["직급","선임 연구원"],["인원 등급","B"],["보안 인가 등급","3등급(Secret)"],
+  ["이메일","dos-romanticism@f5.si"],["입사일자","████. 01. 01. (근속 5년 차)"]
+];
+const ACCOUNT_MAIL = "dos-romanticism@f5.si";
+const MAIL_FROM = "선임 연구원 Romanticism <"+ACCOUNT_MAIL+">";
+const MAIL_VIEWER = "연구원 ███ <█████@████.██>";
+const rdMask = t => esc(t).replace(/█+/g, m => '<span class="rd">'+m+'</span>');
+const ACCOUNT_SET = [
+  ["계정 상태","활성 · 송신 권한 있음"],["불가지제 처방","복용 중"],["열람·접속 기록 보존","항상 켜짐(변경 불가)"]
+];
+function whoOk(){ try { return sessionStorage.getItem("whoOk") === "1"; } catch(e){ return !!window.__whoOk; } }
+function setWhoOk(){ try { sessionStorage.setItem("whoOk","1"); } catch(e){ window.__whoOk = true; } }
+function openWho(startMail){
+  if($("#whoModal")) return;
+  const direct = startMail === true;
+  const bg = document.createElement("div"); bg.className = "modal-bg"; bg.id = "whoModal"; document.body.appendChild(bg);
+  const close = () => { bg.remove(); document.removeEventListener("keydown", onKey); };
+  const onKey = e => { if(e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  bg.onclick = e => { if(e.target === bg) close(); };
+  const norm = v => String(v || "").replace(/\s+/g, "").toLowerCase();
+  const login = msg => {
+    bg.innerHTML = '<div class="modal"><div class="mark">'+LOGO+'</div><h3>계정 인증</h3><div class="msub">사번과 암호를 입력하십시오.</div>'+
+      '<label>사번</label><input id="wId" autocomplete="off" inputmode="numeric">'+
+      '<label>암호</label><input id="wPw" type="password" autocomplete="off">'+
+      '<div class="mmsg" id="wMsg">'+esc(msg || "")+'</div>'+
+      '<div class="mrow"><button class="primary" id="wGo">확인</button><button id="wX">닫기</button></div></div>';
+    const id = $("#wId"), pw = $("#wPw"); id.focus();
+    const go = () => {
+      if(norm(id.value) === ACCOUNT_ID && ACCOUNT_PW.some(p => norm(p) === norm(pw.value))) account();
+      else { $("#wMsg").textContent = "사번 또는 암호가 일치하지 않습니다."; pw.value = ""; }
+    };
+    $("#wGo").onclick = go; $("#wX").onclick = close;
+    [id, pw].forEach(el => el.onkeydown = e => { if(e.key === "Enter") go(); });
+  };
+  const denied = () => {
+    bg.innerHTML = '<div class="modal"><div class="mark">'+LOGO+'</div><h3>접근 거부</h3><div class="msub">메일 · 요청이 반려되었습니다</div>'+
+      '<div class="acc-note" style="font-size:12.5px;color:var(--text);line-height:1.8;text-align:center">본 단말에서 메일 기능에 접근할 권한이 확인되지 않습니다.<br>계정 인증이 완료되지 않은 열람자는 메일을 사용할 수 없습니다.</div>'+
+      '<div class="acc-note" style="text-align:center">본 접근 시도는 열람·접속 기록에 보존됩니다.</div>'+
+      '<div class="mrow"><button class="primary" id="wX">닫기</button></div></div>';
+    $("#wX").onclick = close;
+  };
+  const account = () => {
+    setWhoOk();
+    const rows = a => a.map(r => '<div class="acc-row"><span>'+esc(r[0])+'</span><b>'+(r[0] === "이메일" ? '<button type="button" class="acc-mail" id="wMail">'+esc(r[1])+'</button>' : esc(r[1]))+'</b></div>').join("");
+    bg.innerHTML = '<div class="modal"><div class="mark">'+LOGO+'</div><h3>계정 정보</h3><div class="msub">초현실학부 인사 단말 · 열람 전용</div>'+
+      '<div class="acc-sec">PROFILE</div>'+rows(ACCOUNT)+
+      '<div class="acc-sec">SETTINGS</div>'+rows(ACCOUNT_SET)+
+      '<div class="acc-row"><span>암호 변경</span><b><button id="wChg" disabled>변경 불가</button></b></div>'+
+      '<div class="acc-note">제⌘기지 배정 인원의 계정 설정은 초현실학부 보안 담당만 변경할 수 있습니다. 모든 접속 및 열람 기록은 보존됩니다.</div>'+
+      '<div class="mrow"><button id="wOut">로그아웃</button><button class="primary" id="wX">닫기</button></div></div>';
+    $("#wX").onclick = close;
+    const mb = $("#wMail"); if(mb) mb.onclick = () => mailUI();
+    $("#wOut").onclick = () => { close(); try { sessionStorage.removeItem("auth"); } catch(e){ window.__auth = false; } setMode(false); editUnlocked = false; editing = null; $("#app").hidden = true; $("#gate").hidden = false; loginScreen(); };
+  };
+  const mailUI = () => {
+    const subj0 = "자료 요청 건";
+    const body0 = "선임 연구원 Romanticism님께,\n\n귀하가 작성한 사건 보고서 IR-6619-BR의 원본 및 붙임 자료, 그리고 해독 불가 발화의 해독 결과를 요청합니다.\n회신 부탁드립니다.\n\n████부 연구원 ███";
+    bg.innerHTML = '<div class="modal"><h3>메일</h3><div class="msub">새 메시지 · 단말 내부 메일</div>'+
+      '<label>보낸 사람</label><input value="'+esc(MAIL_VIEWER)+'" readonly>'+
+      '<label>받는 사람</label><input id="mTo" value="'+esc(MAIL_FROM)+'" readonly>'+
+      '<label>제목</label><input id="mSub" value="'+esc(subj0)+'" autocomplete="off">'+
+      '<label>내용</label><textarea id="mBody" class="mailbody">'+esc(body0)+'</textarea>'+
+      '<div class="mrow"><button class="primary" id="mSend">보내기</button><button id="mBack">취소</button></div></div>';
+    $("#mBack").textContent = direct ? "닫기" : "취소";
+    $("#mBack").onclick = () => direct ? close() : account();
+    $("#mSend").onclick = () => mailSent($("#mSub").value.trim() || "(제목 없음)");
+  };
+  const mailSent = subj => {
+    const REPLY = "본 메일은 자동으로 회신되었습니다.\n\n자료 요청은 접수되지 않았습니다.\n\n수신인: {{R1}}부 {{R2}} 연구원님\n처리 결과: 반려 · O5 평의회를 통해 요청해 주시기 바랍니다.\n\n반려 사유\n1. 「특이초현실적 고착 정책」에 따라 제⌘기지 배정 인원과 초현실학부 외 인원 간의 의사소통은 금지되어 있음.\n2. 요청한 자료는 알 필요가 있는 범위에 한하여 부서별로 분할 제공되며, 어느 부서도 자료 전체를 열람할 수 없음.\n3. 발신 단말의 보안 인가 등급을 확인할 수 없음.\n\n자료가 필요한 경우 지정 인원을 통해 O5 평의회를 경유하여 요청해 주시기 바랍니다. 지정 인원에 해당하지 않는 경우 회신이 이루어지지 않는 점 양해 부탁드립니다.\n\n※ 모든 송수신 기록은 보존됩니다.\n\n제⌘기지 통신 본부 · 자동 응답\n수신 상태: 읽지 않음";
+    bg.innerHTML = '<div class="modal"><h3>메일</h3><div class="msub" id="mSt">발송 중……</div><div id="mThread"></div>'+
+      '<div class="mrow"><button id="mBack" disabled>계정 정보</button><button class="primary" id="wX" disabled>닫기</button></div></div>';
+    $("#wX").onclick = close; $("#mBack").onclick = () => account();
+    if(direct) $("#mBack").hidden = true;
+    const alive = () => bg.isConnected && $("#mThread");
+    setTimeout(() => {
+      if(!alive()) return;
+      $("#mSt").textContent = "발송 완료";
+      $("#mThread").innerHTML = '<div class="mailcard"><div class="mh"><span>보낸 편지</span></div><div class="mh"><span>보낸 사람: '+rdMask(MAIL_VIEWER)+'</span></div><div class="mh"><span>받는 사람: '+esc(MAIL_FROM)+'</span></div><b>'+esc(subj)+'</b></div><div class="mailwait" id="mWait">회신 확인 중……</div>';
+    }, 900);
+    setTimeout(() => {
+      if(!alive()) return;
+      const w = $("#mWait"); if(w) w.remove();
+      $("#mSt").textContent = "받은 편지 1건";
+      $("#mThread").insertAdjacentHTML("beforeend", '<div class="mailcard"><div class="mh"><span>받은 편지 · 자동 응답</span></div><div class="mh"><span>보낸 사람: '+esc(MAIL_FROM)+'</span></div><div class="mh"><span>받는 사람: '+rdMask(MAIL_VIEWER)+'</span></div><b>[자동 응답] RE: '+esc(subj)+'</b><div class="mb">'+esc(REPLY).replace("{{R1}}", '<span class="rd">가나다라</span>').replace("{{R2}}", '<span class="rd">가나다</span>')+'</div></div>');
+      $("#mBack").disabled = false; $("#wX").disabled = false;
+    }, 2600);
+  };
+  if(direct) { if(whoOk()) mailUI(); else denied(); } else login();
+}
+document.querySelector(".who").onclick = () => openWho();
+$("#mailBtn").onclick = () => openWho(true);
+$("#hdrLogo").innerHTML = LOGO;
+document.querySelector(".brand").onclick = () => { editing = null; if(location.hash.slice(1) === "home") draw(); else location.hash = "home"; const sd = $(".side"); if(sd) sd.classList.remove("open"); const nb = $("#navBtn"); if(nb) nb.textContent = "문서 목록"; };
+const editable = t => t && t.closest && t.closest("input,textarea");
+["copy","cut","dragstart","contextmenu","selectstart"].forEach(ev => document.addEventListener(ev, e => { if(!editable(e.target)) e.preventDefault(); }));
+if(authed()) showApp(); else loginScreen();
+
+(async () => {
+  const timer = setTimeout(() => { if(!loaded){ loadErr = "문서 저장소에 연결할 수 없습니다. 잠시 후 다시 접속하십시오."; draw(); } }, 10000);
+  try {
+    const user = await claude.use("user");
+    isOwner = user ? !!(await user.isOwner()) : false;
+    if(isOwner){ $("#ownerTools").hidden = false; const ab = $("#admBtn"); if(ab) ab.hidden = false; }
+  } catch(e){}
+  let live = false;
+  try { { const snap = JSON.parse(document.getElementById("snap").textContent); if(!live){ pages = {}; if(snap.__cats && Array.isArray(snap.__cats.order)) catCustom = snap.__cats.order; if(snap.__added && Array.isArray(snap.__added.list)) added = snap.__added.list; Object.keys(snap).forEach(k => { if(k !== "__cats" && k !== "__added") pages[k] = {id:k, ...snap[k]}; }); loaded = true; clearTimeout(timer); loadErr = ""; if(!editing) draw(); } } } catch(e){}
+  try { db = await claude.use("db"); } catch(e){ db = null; }
+  if(!db){ clearTimeout(timer); if(!loaded){ loadErr = "문서 저장소에 연결할 수 없습니다. 잠시 후 다시 접속하십시오."; draw(); } $("#ownerTools").hidden = true; return; }
+  if(isOwner){ try { const c = await db.doc("config/edit").get(); cfgHash = c.exists ? (c.data().hash || null) : null; } catch(e){} }
+  const loadCats = async () => { try { const c = await db.doc("meta/cats").get(); if(c.exists && Array.isArray(c.data().order)) catCustom = c.data().order; } catch(e){} };
+  await loadCats();
+  try { const ad = await db.doc("meta/added").get(); if(ad.exists && Array.isArray(ad.data().list)) added = ad.data().list; } catch(e){}
+  db.collection("pages").onSnapshot(snap => {
+    const next = {}; snap.docs.forEach(d => { next[d.id] = {id:d.id, ...d.data()}; });
+    if(!snap.docs.length && snap.metadata.fromCache) return;
+    live = true; if(!snap.metadata.fromCache) dbLive = true; pages = next;
+    if(!snap.metadata.fromCache){ clearTimeout(timer); loadErr = ""; }
+    loaded = true; if(!editing) draw(); else drawNav();
+  }, e => { clearTimeout(timer); loadErr = "문서 저장소 연결이 끊어짐. 페이지를 다시 열어 주십시오."; if(!loaded) draw(); });
+})();
+})();
+</script>
+<script id="snap" type="application/json">{"__cats":{"order":["사건 보고서","통신 기록","개인 단말 통신 기록","기록"]},"ir-report-1a":{"title":"[L3] IR-████ 사건 보고서","cat":"사건 보고서","fmt":"doc","level":3,"order":1,"pw":"Breach","hint":"(유니코드) U+0042 U+0072 U+0065 U+0061 U+0063 U+0068","hidden":false,"refs":"ir-report-1b, appendix-1a, appendix-1b, channel-log-1","updated":1794716667976,"body":"[i](본 문서는 번역되었음)[/i]\n\nSCP 재단 초현실학부 · 제⌘기지\n3등급 이상 열람 · 무단 열람 및 반출 금지\n\n[결재]  작성: ███ (██. ██.)  |  검토: ███ (██. ██.)  |  승인: ███ (██. ██.)\n\n사건 보고서\nSCP-████ 격리 파기 및 기동특무부대 Λ-████ α소대 손실\n\n문서 번호: IR-████\n관련 개체: SCP-████\n등급: [s](유클리드)[/s] (케테르)\n담당 부서: 초현실학부, 의사불통학부, 신화민속학부, 전술신학부, 연옥공간부(O5 평의회 주관)\n상태: 후속 문서 참조\n작성자: 초현실학부 선임 연구원 ███\n작성자 보안 인가 등급: [편집됨]\n결재: 제⌘기지 이사관 ███\n시설 위치: 제⌘기지 격리실 ██\n작성일: ████. ██. ██.\n문서 구분: 편집본(3등급 이상 열람)\n\n본 문서는 3등급 이상 보안 인가 인원에 한하여 열람할 수 있음.\n원본의 열람은 4등급 이상 보안 인가 인원에 한함.\n본 문서는 처방받은 불가지제를 복용한 상태에서 작성되었음.\n본 문서의 용어 표기 및 띄어쓰기는 재단 공식 표기 규정에 따름.\n\nSCP 재단 초현실학부\n\n─────────────────────────────\n\n문서 이력\n\n차수 | 일자 | 수정자 | 수정 내용\n1 | ████. ██. ██. | 초현실학부 선임 연구원 ███ | 최초 작성\n2 | ████. ██. ██. | 제⌘기지 이사관 ███ | 개체 등급 재조정, 문서 열람 등급 상향(3등급 → 4등급), 3등급 편집본 발행, 사망자 명단 내 소대장 1인 직책 병기\n\n\n1. 개요\n\n   ████년 ██월 ██일 13시 30분, 현실조정자로 분류된 SCP-████ 대상 정기 실험 중 D계급 인원 1인이 정신오염 증상을 호소함. 실험 인원 전원은 제⌘기지 규정에 따라 불가지제를 복용한 상태였으나, 해당 증상은 불가지제의 통상적인 작용 범위를 벗어났음. 해당 개체에 의한 정신오염 발생 기록이 전무하므로, 이를 변칙 현상으로 판단하여 실험을 즉시 중단함.\n\n   이상 행동을 보이는 해당 인원을 격리하던 중 인원이 이탈하여 격리실 제어 구역에 진입함. 진입 직후 제어 구역 내 흄 준위가 급감하였으며, 이후 해당 인원이 스크랜턴 현실성 닻을 파손함. 흄 준위의 급감이 닻 파손에 선행하였으므로, 재단은 해당 인원의 행동을 개체가 현실조작을 통해 유도한 것으로 판단함.\n\n   닻 파손 직후 개체가 격리실을 이탈하였으며, 재격리를 위하여 기동특무부대 Λ-████ α소대가 투입됨. 투입 인원 7인 중 6인 사망, 1인 생환.\n\n\n2. 경과\n\n시각 | 내용\n13:30 | SCP-████ 대상 정기 실험 개시. D계급 인원 3인 투입.\n13:52 | D계급 인원 1인, 정신오염 증상 호소. 해독 불가 언어로 발화함. 변칙 현상으로 판단하여 실험 중단.\n13:55 | 해당 인원에 대한 격리 조치 개시.\n13:58 | 해당 인원, 격리 조치 중 이탈하여 격리실 제어 구역 진입. 해당 인원에게는 출입 권한이 없었음. 출입문 개방 경위 불명.\n14:01 | 칸트 계수기, 제어 구역 내 흄 준위 급감 감지.\n14:02 | 격리실의 중형 스크랜턴 닻 2기 파손. 해당 인원 사망 추정.\n14:05 | 격리 파기 확인. 기지 전역 경보 발령.\n14:11 | 기동특무부대 Λ-████ α소대 투입.\n14:19 | α소대와의 교신 두절.\n14:19~16:47 | α소대 관련 기록 부재. 기록 장비의 정상 작동 확인. 데이터 손실 흔적 없음.\n15:03 | 기동특무부대 Λ-████ β소대 및 γ소대 추가 투입.\n16:47 | 추가 투입 부대, 북쪽 문 인근에서 α소대 생환자 1인 발견.\n17:30 | 흄 준위 정상 범위 회복. 개체 재격리 완료.\n\n\n3. 피해 현황\n\n구분 | 사망 | 생환\n연구원 | 2인 | -\n기동특무부대 Λ-████ α소대 | 6인 | 1인\nD계급 인원 | 3인 | -\n계 | 11인 | 1인\n\n가. 닻을 파손한 D계급 인원은 제어 구역에서 사체로 발견됨. 사체는 전신이 비틀린 상태였으며, 사인은 전신 골절에 의한 급성 쇼크로 추정됨.\n나. 실험 담당 연구원 2인 및 잔여 D계급 인원 2인은 개체의 격리실 이탈 과정에서 사망함. 상세 내용은 [편집됨].\n다. α소대 소대원 6인은 전원 가 항과 동일한 형태의 사체로 발견됨. 소대원이 휴대한 소형 스크랜턴 닻은 전량 파손 상태였음. 인식표는 전량 온전한 상태였음. 사체 일부에서 골절만으로는 설명되지 않는 조직 변형이 관측됨. 상세 내용은 [편집됨].\n라. 생환자(수습 요원 ███)는 북쪽 문 인근에서 사체 6구에 둘러싸여 선 채로 발견됨. 사체 6구는 생환자를 중심으로 같은 간격의 원형으로 배치되어 있었으며, 그중 4구는 사망 후 해당 위치로 옮겨진 것으로 판단됨. 생환자에게서 외상은 관측되지 않았으며, 투입 당시의 장비를 착용한 상태였음.\n마. 생환자는 발견 이후 현재까지 소대원 전원의 생환을 진술함. 발견 직후부터 불가지제 복용을 중단하였으나 증상은 지속됨. 정신오염이 관측되어 재단 소속 의료 시설 [편집됨]으로 이송, 치료 중. 진술 기록의 일부는 별도 문서 [편집됨]으로 이관됨([[appendix-1a|붙임 1]] 참조).\n바. O5 평의회를 경유하여 회신된 의사불통학부의 분석에 따르면, 생환자의 발화에서 요주의 단체 ‘사르킥교’의 전례문 및 전례 언어와 일치하는 구절이 확인됨. 13:52에 기록된 D계급 인원의 발화 역시 동일한 언어로 확인됨. 두 인원 모두 해당 단체와의 접촉 이력이 없으므로, 재단은 발화의 출처를 SCP-████로 판단함.\n사. 같은 경로로 회신된 신화민속학부의 대조에 따르면, 라 항의 사체 배치는 해당 단체의 의식 배치와 일치함. 재단은 해당 배치를 개체가 남긴 서명으로 판단함.\n아. 생환자는 근속 2개월로 투입 인원 중 근속 기간이 가장 짧았으며, 본 사건이 첫 실전 투입이었음. O5 평의회는 개체가 투입 인원 중 대응 능력이 가장 낮은 인원을 골라, 전언을 전달할 인원으로 생환시킨 것으로 판단함.\n자. O5 평의회는 생환자의 귀환 및 진술을 개체가 재단에 보낸 경고로 판단함. 또한 스크랜턴 현실성 닻에 의존한 기존 격리 절차로는 개체의 현실조작을 억제할 수 없음이 확인되었으므로, 해당 개체의 등급을 유클리드에서 케테르로 재조정함.\n\n\n4. 후속 조치\n\n가. 개체 재격리 경위 및 사건 종결에 관하여는 [[closure-1|별도 문서]] IR-████-[편집됨] 참조.\n나. 확보 당시 SCP-████와 요주의 단체 ‘사르킥교’의 연관은 확인된 바 없었음. 이에 해당 개체의 확보 경위를 재조사함.\n다. SCP-████의 담당을 초현실학부 단독에서 5개 부서 공동으로 변경함. 공동 연구는 O5 평의회가 주관하며, 관련 자료 일체를 4등급 보안 인가 대상으로 지정함.\n라. 「특이초현실적 고착 정책」에 따라 제⌘기지 배정 인원과 초현실학부 외 인원 간의 의사소통은 금지되어 있음. 이에 공동 연구는 자료를 부서별로 분할하여, 각 부서가 알 필요가 있는 범위에 한하여 제공하는 방식으로 수행하며, 어느 부서도 자료 전체를 열람할 수 없음. 부서 간 소통은 동 정책이 지정한 인원 및 O5 평의회를 경유함. 부서별 제공 자료는 다음과 같음.\n  1) 초현실학부: 개체의 격리 및 현실조작 관련 기록\n  2) 의사불통학부: 해독 불가 발화 및 분절 발화의 녹음, 전사본\n  3) 신화민속학부: 전례문 대조 자료 및 사체 배치 기록\n  4) 전술신학부: 개체와 사르킥교의 연관에 관한 자료\n  5) 연옥공간부: 생환자의 정신 포착, 탐사 및 분석 기록\n마. 본 문서의 작성자는 지정 인원에 해당하지 않음. 타 부서의 분석 결과는 O5 평의회를 경유하여 회신됨.\n\n\n5. 작성자 의견\n\n없음.\n\n\n[[appendix-1a|붙임 1. 생환자 면담 기록 1부.]]\n[[appendix-1b|붙임 2. 사망자 명단 1부.]]\n[[appendix-1c|붙임 3. 검시 기록 보고서 1부.]]  끝.","me":"윤정한","backHide":false,"route":1},"channel-log-1":{"title":"[L3] 부서 채널 수신 기록 · 14:11~14:19","cat":"통신 기록","fmt":"doc","level":3,"order":6,"pw":"Channel","hint":"(유니코드) U+0043 U+0068 U+0061 U+006E U+006E U+0065 U+006C","hidden":false,"refs":"","updated":1794719571923,"body":"[제⌘기지 초현실학부 부서 채널 · 수신 기록]\n수신 단말: 초현실학부 선임 연구원 윤정한\n선임 연구원 단말은 송신 권한 있음.\n\n14:11 | 주파수 전환 수신(기동특무부대 Λ-5 α소대장 최승철)\n14:11 | \"진입한다.\"\n14:11 | 주파수 전환(작전 채널 복귀)\n\n14:19 | 지휘 채널 혼입(전 채널 송출)\n      | \"……알파 소대 생체 신호 수신 불가. 다시, 수신 불가.\"\n      | \"흄 준위, 정상 범위 하한 이탈. 계속 하강 중입니다.\"\n      | \"격리실 좌표가 안 잡힙니다. 칸트 계수기 문제가 아니라…….\"\n      | \"외부차원 전위 가능성, 확인 바랍니다.\"\n      | \"……전원, 전원 신호 없습니다.\"\n14:19 | 송출 종료\n\n이후 수신 기록 없음.\n\n참조: [[ir-report-1a|IR-████ 사건 보고서]] 2. 경과","sub":"수신 단말 소유자: 초현실학부 · 선임 연구원 윤정한 · 보안 인가 3등급(Secret) · 인원 등급 B\n주파수 전환 송신: 기동특무부대 Λ-5α · α소대장 최승철 · 보안 인가 3등급(Secret) · 인원 등급 B","me":"윤정한","backHide":false,"route":9},"ir-report-1b":{"title":"[L4] IR-████ 사건 보고서","cat":"사건 보고서","fmt":"doc","level":4,"order":9,"pw":"Redacted","hint":"","hidden":false,"refs":"ir-report-1a","updated":1794719938918,"body":"[i](본 문서는 번역되었음)[/i]\n\nSCP 재단 초현실학부 · 제⌘기지\n4등급 이상 열람 · 무단 열람 및 반출 금지\n\n[결재]  작성: J. Yoon (08. 15.)  |  검토: Irving Gat (08. 15.)  |  승인: G. Morrison (08. 16.)\n\n사건 보고서\nSCP-6619-RB 격리 파기 및 기동특무부대 Lambda-5(“White Rabbits”, 이하 Λ-5로 표기) α소대 손실\n\n문서 번호: IR-6619-BR\n관련 개체: SCP-6619-RB(“The Shaping Hand”)\n등급: [s](유클리드)[/s](케테르)\n담당 부서: 초현실학부, 의사불통학부, 신화민속학부, 전술신학부, 연옥공간부(O5 평의회 주관)\n상태: 후속 문서 참조\n작성자: 초현실학부 선임 연구원 J. Yoon\n작성자 보안 인가 등급: 3등급(Secret)\n결재: 제⌘기지 이사관 G. Morrison\n시설 위치: 제⌘기지 격리실 39\n작성일: 08. 15.\n문서 구분: 원본(4등급 이상 열람)\n\n본 문서는 4등급 이상 보안 인가 인원에 한하여 열람할 수 있음.\n본 문서는 처방받은 불가지제를 복용한 상태에서 작성되었음.\n본 문서의 용어 표기 및 띄어쓰기는 재단 공식 표기 규정에 따름.\n\nSCP 재단 초현실학부\n\n─────────────────────────────\n\n문서 이력\n\n차수 | 일자 | 수정자 | 수정 내용\n1 | 08. 15. | 초현실학부 선임 연구원 J. Yoon | 최초 작성\n2 | 08. 16. | 제⌘기지 이사관 G. Morrison | 개체 등급 재조정, 문서 열람 등급 상향(3등급 → 4등급), 3등급 편집본 발행, 사망자 명단 내 소대장 1인 직책 병기\n\n\n1. 개요\n\n   ████년 ██월 ██일 13시 30분, 현실조정자로 분류된 SCP-6619-RB 대상 정기 실험 중 D계급 인원 1인이 정신오염 증상을 호소함. 실험 인원 전원은 제⌘기지 규정에 따라 불가지제를 복용한 상태였으나, 해당 증상은 불가지제의 통상적인 작용 범위를 벗어났음. 해당 개체에 의한 정신오염 발생 기록이 전무하므로, 이를 변칙 현상으로 판단하여 실험을 즉시 중단함.\n\n   이상 행동을 보이는 해당 인원을 격리하던 중 인원이 이탈하여 격리실 제어 구역에 진입함. 진입 직후 제어 구역 내 흄 준위가 급감하였으며, 이후 해당 인원이 스크랜턴 현실성 닻을 파손함. 흄 준위의 급감이 닻 파손에 선행하였으므로, 재단은 해당 인원의 행동을 개체가 현실조작을 통해 유도한 것으로 판단함.\n\n   닻 파손 직후 개체가 격리실을 이탈하였으며, 재격리를 위하여 기동특무부대 Λ-5 α소대가 투입됨. 투입 인원 7인 중 6인 사망, 1인 생환.\n\n\n2. 경과\n\n시각 | 내용\n13:30 | SCP-6619-RB 대상 정기 실험 개시. D계급 인원 3인 투입.\n13:52 | D계급 인원 1인, 정신오염 증상 호소. 해독 불가 언어로 발화함. 변칙 현상으로 판단하여 실험 중단.\n13:55 | 해당 인원에 대한 격리 조치 개시.\n13:58 | 해당 인원, 격리 조치 중 이탈하여 격리실 제어 구역 진입. 해당 인원에게는 출입 권한이 없었음. 출입문 개방 경위 불명.\n14:01 | 칸트 계수기, 제어 구역 내 흄 준위 급감 감지.\n14:02 | 격리실의 중형 스크랜턴 닻 2기 파손. 해당 인원 사망 추정.\n14:05 | 격리 파기 확인. 기지 전역 경보 발령.\n14:11 | 기동특무부대 Λ-5 α소대 투입.\n14:19 | α소대와의 교신 두절.\n14:19~16:47 | α소대 관련 기록 부재. 기록 장비의 정상 작동 확인. 데이터 손실 흔적 없음.\n15:03 | 기동특무부대 Λ-5 β소대 및 γ소대 추가 투입.\n16:47 | 추가 투입 부대, 북쪽 문 인근에서 α소대 생환자 1인 발견.\n17:30 | 흄 준위 정상 범위 회복. 개체 재격리 완료.\n\n\n3. 피해 현황\n\n구분 | 사망 | 생환\n연구원 | 2인 | -\n기동특무부대 Λ-5 α소대 | 6인 | 1인\nD계급 인원 | 3인 | -\n계 | 11인 | 1인\n\n가. 닻을 파손한 D계급 인원은 제어 구역에서 사체로 발견됨. 사체는 전신이 비틀린 상태였으며, 사인은 전신 골절에 의한 급성 쇼크로 추정됨.\n나. 실험 담당 연구원 2인 및 잔여 D계급 인원 2인은 개체의 격리실 이탈 과정에서 사망함. 상세 내용은 [[appendix-1d|의료부 부검 기록]] 참조.\n다. α소대 소대원 6인은 전원 가 항과 동일한 형태의 사체로 발견됨. 소대원이 휴대한 소형 스크랜턴 닻은 전량 파손 상태였음. 인식표는 전량 온전한 상태였음. 사체 일부에서 골절만으로는 설명되지 않는 조직 변형이 관측됨. 상세 내용은 [[appendix-1d|의료부 부검 기록]] 참조.\n라. 생환자(수습 요원 박주원, SCP-6619-RB-A로 명명)는 북쪽 문 인근에서 사체 6구에 둘러싸여 선 채로 발견됨. 사체 6구는 생환자를 중심으로 같은 간격의 원형으로 배치되어 있었으며, 그중 4구는 사망 후 해당 위치로 옮겨진 것으로 판단됨. 생환자에게서 외상은 관측되지 않았으며, 투입 당시의 장비를 착용한 상태였음.\n마. 생환자는 발견 이후 현재까지 소대원 전원의 생환을 진술함. 발견 직후부터 불가지제 복용을 중단하였으나 증상은 지속됨. 정신오염이 관측되어 재단 소속 의료 시설 C2 Zone으로 이송, 치료 중. 진술 기록의 일부는 의사불통학부 별도 문서 [[appendix-1e|SCP-6619-RB-A 발화 해독]]으로 이관됨([[appendix-1a|붙임 1]] 참조).\n바. O5 평의회를 경유하여 회신된 의사불통학부의 분석에 따르면, 생환자의 발화에서 요주의 단체 ‘사르킥교’의 전례문 및 전례 언어와 일치하는 구절이 확인됨. 13:52에 기록된 D계급 인원의 발화 역시 동일한 언어로 확인됨. 두 인원 모두 해당 단체와의 접촉 이력이 없으므로, 재단은 발화의 출처를 SCP-6619-RB로 판단함.\n사. 같은 경로로 회신된 신화민속학부의 대조에 따르면, 라 항의 사체 배치는 해당 단체의 의식 배치와 일치함. 재단은 해당 배치를 개체가 남긴 서명으로 판단함.\n아. 생환자는 근속 2개월로 투입 인원 중 근속 기간이 가장 짧았으며, 본 사건이 첫 실전 투입이었음. O5 평의회는 개체가 투입 인원 중 대응 능력이 가장 낮은 인원을 골라, 전언을 전달할 인원으로 생환시킨 것으로 판단함.\n자. O5 평의회는 생환자의 귀환 및 진술을 개체가 재단에 보낸 경고로 판단함. 또한 스크랜턴 현실성 닻에 의존한 기존 격리 절차로는 개체의 현실조작을 억제할 수 없음이 확인되었으므로, 해당 개체의 등급을 유클리드에서 케테르로 재조정함.\n\n\n4. 후속 조치\n\n가. 개체 재격리 경위 및 사건 종결에 관하여는 [[closure-1|별도 문서]] IR-6619-RE 참조.\n나. 확보 당시 SCP-6619-RB와 요주의 단체 ‘사르킥교’의 연관은 확인된 바 없었음. 이에 해당 개체의 확보 경위를 재조사함.\n다. SCP-6619-RB의 담당을 초현실학부 단독에서 5개 부서 공동으로 변경함. 공동 연구는 O5 평의회가 주관하며, 관련 자료 일체를 4등급 보안 인가 대상으로 지정함.\n라. 「특이초현실적 고착 정책」에 따라 제⌘기지 배정 인원과 초현실학부 외 인원 간의 의사소통은 금지되어 있음. 이에 공동 연구는 자료를 부서별로 분할하여, 각 부서가 알 필요가 있는 범위에 한하여 제공하는 방식으로 수행하며, 어느 부서도 자료 전체를 열람할 수 없음. 부서 간 소통은 동 정책이 지정한 인원 및 O5 평의회를 경유함. 부서별 제공 자료는 다음과 같음.\n  1) 초현실학부: 개체의 격리 및 현실조작 관련 기록\n  2) 의사불통학부: 해독 불가 발화 및 분절 발화의 녹음, 전사본\n  3) 신화민속학부: 전례문 대조 자료 및 사체 배치 기록\n  4) 전술신학부: 개체와 사르킥교의 연관에 관한 자료\n  5) 연옥공간부: 생환자의 정신 포착, 탐사 및 분석 기록\n마. 본 문서의 작성자는 지정 인원에 해당하지 않음. 타 부서의 분석 결과는 O5 평의회를 경유하여 회신됨.\n\n\n5. 작성자 의견\n\n없음.\n\n\n[[appendix-1a|붙임 1. 생환자 면담 기록 1부.]]\n[[appendix-1b|붙임 2. 사망자 명단 1부.]]\n[[appendix-1c|붙임 3. 검시 기록 보고서 1부.]]\n[[appendix-1d|붙임 4. 부검 확인서 1부.]]\n[[appendix-1e|붙임 5. 발화 해독 문서 1부.]]  끝.","me":"윤정한","backHide":false,"route":2},"closure-1":{"title":"[L4] IR-████ 사건 종결 보고서","cat":"사건 보고서","fmt":"doc","level":4,"order":10,"pw":"Redacted","hint":"","hidden":false,"refs":"","updated":1794719949391,"body":"[i](본 문서는 번역되었음)[/i]\n\nSCP 재단 초현실학부 · 제⌘기지\n4등급 이상 열람 · 무단 열람 및 반출 금지\n\n[결재]  작성: G. Morrison (08. 16.)  |  검토: 해당 없음  |  승인: O5 평의회 (08. 17.)\n\n사건 종결 보고서\nSCP-6619-RB 재격리 경위 및 사건 종결\n\n문서 번호: IR-6619-RE\n관련 문서: IR-6619-BR\n관련 개체: SCP-6619-RB(“The Shaping Hand”)\n등급: 케테르\n담당 부서: 초현실학부, 의사불통학부, 신화민속학부, 전술신학부, 연옥공간부(O5 평의회 주관)\n상태: 종결(원인 미상)\n작성자: 제⌘기지 이사관 G. Morrison\n작성자 보안 인가 등급: 4등급(Top Secret)\n결재: O5 평의회\n시설 위치: 제⌘기지 격리실 39\n작성일: 08. 16.\n문서 구분: 원본(4등급 이상 열람)\n\n본 문서는 4등급 이상 보안 인가 인원에 한하여 열람할 수 있음.\n본 문서의 3등급 편집본은 발행하지 않음.\n본 문서의 용어 표기 및 띄어쓰기는 재단 공식 표기 규정에 따름.\n\nSCP 재단 초현실학부\n\n─────────────────────────────\n\n문서 이력\n\n차수 | 일자 | 수정자 | 수정 내용\n1 | 08. 16. | 제⌘기지 이사관 G. Morrison | 최초 작성\n2 | 08. 17. | O5 평의회 | 승인, 사건 종결 선언\n\n\n1. 개요\n\n   본 문서는 [[ir-report-1b|IR-6619-BR]] 4항 가목에 따라 개체 재격리 경위 및 사건 종결을 기록함. 결론부터 기재함. IR-6619-BR에 기록된 17:30의 개체 재격리는 재단의 조치에 의한 것이 아니었음. 재단은 개체를 재격리하지 못하였으며, 개체가 스스로 격리실 39로 복귀하였음.\n\n\n2. 재격리 경위\n\n시각 | 내용\n14:05 | 격리 파기 확인. 이후 개체가 격리실 밖에서 관측된 기록 없음.\n16:47 | 추가 투입 부대, 북쪽 문 인근에서 α소대 생환자 1인 발견. 이 시점까지 개체의 소재는 확인되지 않았음.\n17:21 | 칸트 계수기, 흄 준위 상승 감지. 재단의 개입 없음.\n17:30 | 흄 준위 정상 범위 회복. 격리실 39 확인 결과 개체가 격리 파기 이전의 위치에서 파기 이전의 상태로 확인됨.\n\n가. IR-6619-BR의 격리실 이탈 기재는 α소대 투입 당시의 판단이며, 직접 관측에 의한 것이 아님.\n나. 17:30에 확인된 중형 스크랜턴 닻 2기는 파손된 상태 그대로였음. 닻이 없는 상태에서 흄 준위가 회복되었으므로, 흄 준위의 하강과 회복은 개체의 의지에 따른 것으로 판단함.\n다. IR-6619-BR의 17:30 개체 재격리 완료 기재는 정정하지 않고 유지함. 3등급 편집본의 기재와 α소대 투입 판단의 근거를 일치시키기 위함.\n\n\n3. 종결 사유\n\n가. 흄 준위가 정상 범위로 회복되었으며, 개체가 격리실 39 내부에 있음이 재확인됨.\n나. 재단은 14:19부터 16:47까지의 구간에 관하여 직접 기록을 확보하지 못함. 기록 장비의 정상 작동이 확인되었으므로, 기록의 부재는 장비 결함으로 설명되지 않음.\n다. O5 평의회는 개체의 의도가 생환자를 통해 이미 전달되었다고 판단하여 추가 조사를 중단하고, 본 사건을 원인 미상으로 종결함.\n\n\n4. 후속 조치\n\n가. 개체 등급은 케테르로 유지함. 스크랜턴 현실성 닻 기반 격리를 대체할 절차는 연옥공간부의 소견 회신 이후 확정함.\n나. 생환자(수습 요원 박주원, SCP-6619-RB-A)는 C2 Zone에서 장기 관찰함. 원대 복귀는 불가함. 면담 및 관찰 기록의 열람은 4등급 이상으로 제한함.\n다. α소대 순직 인원 6인의 유족에게는 직무 중 사망으로 통보하며, 사망 장소와 경위는 공개하지 않음.\n라. 기동특무부대 Λ-5 α소대의 재편 및 후임 소대장 인선은 Λ-5 지휘부가 진행함.\n마. IR-6619-BR의 작성자(초현실학부 선임 연구원 J. Yoon)는 4등급 지정 인원에 해당하지 않음. 본 문서의 내용은 지정 인원 외에 전달하지 않음.\n\n\n5. 작성자 의견\n\n해당 사건으로 인하여 손실된 소대의 추가 배치를 요구함.\n\n\n[[ir-report-1b|붙임. 사건 보고서 IR-6619-BR 1부.]]  끝.","route":15},"narration-1":{"title":"██월 ██일의 기록","cat":"기록","fmt":"prose","level":3,"order":10,"pw":"Record","hint":"(유니코드) U+0052 U+0065 U+0063 U+006F U+0072 U+0064","hidden":false,"refs":"ir-report-1a, ir-report-1b, appendix-1a, appendix-1b, appendix-1c, closure-1, channel-log-1, messages-choi-1","updated":1794719551834,"body":"　연구원 윤정한은 보고서를 제법 잘 썼다. 재단에서 다섯 해 가까이 구르는 동안 써낸 사건 보고서만 세 자릿수를 가볍게 넘길 숫자이니 말이다. 윤정한이 쓴 수없이 많은 보고서 중 사망자 명단이 안 붙은 쪽을 세는 편이 빠를 지경이니, 이쯤 되면 사건 보고서를 못 쓰는 쪽이 더 이상한 노릇이다. 규정은 간단하다. 이름은 말소한다, 사인은 추정으로 적는다, 감정은 기재하지 않는다. 그것만 지키면 나머지는 빈칸 채우기나 다름없었고, 윤정한은 서식을 한 번도 어긴 적이 없었다. 어길 일이 없었으니까.\n\n　그 서식을 연 건 사건으로부터 열이틀이 지난 밤이었다. 열이틀이나 걸린 데는 굳이 변명을 좀 하자면 사정이 있었다. 혼자 살아남은 애새끼와의 면담이 끝나야 했고, 다른 부서로 넘어간 분석이 O5 평의회를 한 바퀴 돌아 회신돼야 했고, 죽은 친구 새끼를 애도한다는 핑계로 며칠 연차도 쓰며 시간을 죽여야 했다. 가까운 사람의 개죽음엔 이걸 프로세스할 시간이 필요했다. 그게 다 끝나고도 윤정한은 며칠을 더 뭉갰다. 더 이상 미룰 핑계가 떨어지고 나서야 처방받은 불가지제를 삼키고 자리에 앉았다. 제⌘기지에서는 그 약 없이 문서 한 장 못 읽는다. 아니, 기지 내에 위치할 수도 없다. 문서 번호, 관련 개체, 등급. 며칠을 외면한 그 문서를 막상 열고 보니 커서는 얄미울 만큼 순순히 아래로 내려갔다. 정기 실험 개시, 실험 중단, 격리 파기, 기동특무부대 Λ-5 α소대 투입.\n\n　언제부터였더라, 걔랑 친구가 된 게. 최승철은 입사 동기였다. 시작은 둘 다 멋모르는 애송이였고, 마지막에는 초현실학부 직속 기동특무부대 Λ-5의 알파 소대장과 선임 연구원이었다. 최승철과는 재단 본부에서 열린 신입 직원 오리엔테이션에서 처음 마주친 이래로, 그 애는 동향 사람이라는 이유로 제⌘기지 배치 이후에도 어디든 따라다니며 알짱거렸다. 윤정한은 그걸 굳이 쫓아내지 않았다. 제⌘기지에 배정된 사람은 초현실학부 바깥의 누구와도 말을 섞을 수 없다. 말 섞을 사람이 애초에 몇 없는 곳이라, 그중 제일 시끄러운 최승철을 피할 방법도 딱히 없었다. 그렇게 시작된 게 오 년이었다. 이게 다 그놈의 빌어먹을 정 때문이다.\n\n　최승철은 출동 때마다 루틴처럼 진입 직전에 주파수를 작전 채널에서 부서 채널로 바꿨다. 매일 개체를 마주하는 연구원들이야말로 변동 사항에 대한 가장 빠른 답을 해 줄 수 있는 사람들이니까, 특무부대원들이 부서 채널에 연결하는 건 그리 드문 일이 아니었다. 연구원 신분으로 특무부대 소속인 사람들이 있기도 했고. 새삼스러운 일은 아니지만, 부서 채널에 연결한 최승철은 다른 사람들과는 달리 꼭 쓸데없는 말을 하곤 했다. “오늘 저녁 뭐 먹을 거야, 난 햄버거. 네 의견은 중요치 않음.” “아까 지나가다 봤는데 안색이 왜 그 모양이야? 또 감기? 운동 좀 해라, 그러다 쪽팔리게 감기로 뒈지려고? 튼튼한 이 형님은 일하러 간다.” 그런 시답잖은 소리를 꼭 한마디 남기고 나서야 최승철은 작전 채널로 돌아가 진입했다. 일개 요원이던 시절에도, 소대장이 된 뒤에도, 상사에게 몇 번이나 불려 가 잔소리를 듣고도 그랬다. 연구원에게는 긴급 상황이 아니고서는 송신 권한이 없었으므로, 송신 버튼을 누를 수 없는 윤정한은 임무가 끝날 즈음 문자를 보냈다. 송신 권한이 생긴 선임 연구원으로 승진하고 나서도 문자를 보내는 습관은 좀처럼 사라지지 않았다. 육성으로 대답해도 되는데 꼭 문자로 대답했으니까. 햄버거 그만 좀 먹어. 구내식당 햄버거 맛없어. 너나 많이 운동해. 난 머리만 쓰면 되는 연구원이잖아. 형님은 무슨 지랄……. 우리 동갑이잖아. 그 문자에 최승철은 복귀하자마자 꼭 답하곤 했었다.\n\n　그날은 무언가 달랐다. 14시 11분, 책상 위 단말기의 부서 채널에서 주파수가 바뀌는 소리가 났다.\n\n“진입한다.”\n\n　허무하게도 그게 다였다. 오늘 저녁 메뉴도, 입버릇처럼 하던 형님은 일하러 간다는 헛소리도 없었다. 주파수까지 바꿔 놓고, 최승철은 아무 말도 매달지 않았다. 불길했다. 윤정한은 평소답지 않은 최승철에게 대답할 말을 찾지 못한 채 한참을 머뭇거리다 문자부터 보냈다. 오늘 저녁 치킨에 맥주 어때.\n\n　채널은 그 뒤로 조용했다. 진입하고 나면 늘 그랬으니까. 기다리는 데엔 이골이 날 정도로 익숙했으니까. 14시 19분, 조용하던 채널로 목소리들이 흘러들었다. 통신 본부의 누군가가 실수였는지 전 채널 송출을 미처 끄지 못한 건지 지휘 채널의 소리가 또렷하게 스피커를 통해 연구동에 들려왔다. 여럿이 한꺼번에 말하고 있었고, 그 많은 인원 중 누구도 소리를 지르지는 않았다. 그 기묘한 차분함이 오히려 더 나빴다. 소리라도 질렀다면 확신이라도 할 수 있었을 테니까.\n\n“……알파 소대 생체 신호 수신 불가. 다시, 수신 불가.”\n“흄 준위, 정상 범위 하한 이탈. 계속 하강 중입니다.”\n“격리실 좌표가 안 잡힙니다. 칸트 계수기 문제가 아니라…….”\n“외부차원 전위 가능성, 확인 바랍니다.”\n“……전원, 전원 신호 없습니다.”\n\n　불안감이 턱끝까지 차오를 즈음, 누군가 송출 버튼을 찾았는지 온갖 소리가 다 들려오던 채널이 뚝 끊겼다. 목소리들이, 잡음이, 통신 장비 기계음이, 모든 게 한꺼번에 사라지고 찾아온 고요가 불쾌했다.\n\n　흄 준위가 떨어지면 장비부터 먹통이 된다. 현실성이 떨어지니 연결이 끊기는 거다. 생체 신호가 끊기는 것도 처음 있는 일은 아니었고, 윤정한은 그걸 잘 알았다. 불가지제는 모든 걸 의심하게 만드는 약이고, 제⌘기지의 사람들은 눈앞의 것을 의심하는 일로 밥을 먹는다. 그러니까, 초현실학부의 사람들을 한마디로 정의하자면 모든 걸 의심하게 하는 불가지제를 물을 마시듯 복용하는 사람들이란 소리다. 그런데도 정상 범위 밑으로 떨어진 흄 준위만은 의심할 수가 없었다. 자꾸만 머릿속에서 재생되는 최악의 시나리오에, 윤정한은 자리를 박차고 나와 록다운이 걸린 북쪽 문까지 무작정 내달렸다. 다섯 해를 기지에서 복무하는 동안 그렇게 숨이 찰 정도로 어딘가를 향해 뛰어 본 것은 그때가 처음이었다. 그리고 아마 마지막이 될 테고. 가쁜 숨을 고르며 굳게 닫힌 북쪽 문 앞에서 징계를 각오하고 엿들은 통신들은 전부 보고서에서 ‘14:19 α소대와의 교신 두절.’이라는 한 줄이 되었다. 그날 보낸 문자는 영원히 전송됨이라는 상태로 남아 있다.\n\n　면담 기록은 녹음을 들으며 옮겨 적으면 되는 일이라 제일 빨리 끝날 줄 알았는데, 손이 느려진 건 오히려 거기서였다. 면담 기록 작성이 면담 다음으로 좆같이 어려운 일이었다. 면담 기록 작성이 언제나 그래 왔듯이 보고서 작성에 있어서 가장 쉬운 부분이라 생각한 것은 이번 보고서에 있어서는 확실한 오판이었다. 면담 기록에는 녹음이 비는 대목이 두 군데 있었다. 신입이 최승철의 말을 전한 뒤로 사십 초, 발작을 일으킨 신입이 실려 나가고 나서 팔 초. 그 공백 동안 입을 못 뗀 게 누구인지는 윤정한도 알고, 옆에서 “연구원님.” 하고 정신 차리라며 부르던 ███ 박사도 아는데, 기록에는 [이후 약 40초간 기록 없음.], [이후 약 8초간 기록 없음.]이라고만 적었다. 감정은 기재하지 않는다. 아니, 불가하다. 기재 원칙은 간단하다. 오로지 프로토콜이 요구하는 대로.\n\n　면담 과정에서 신입이 쏟아 낸 말은 조각조각 잘려 네 부서로 흩어졌다. 최승철이 마지막으로 있던 자리에서 흘러나온 말을 지금 어느 부서의 누가 붙들고 해독하고 있는지 윤정한은 몰랐고, 안다고 한들 질문 하나 보낼 수 없었다. 4등급 보안 인가를 할당받은 지정 인원이 아니었으므로. 다섯 해를 붙어 다닌 놈이 어떻게 죽었는지를 얼굴도 모르는 사람이 쓴 문장으로, 그것도 O5 평의회를 한 번 거쳐서 받아 보는 꼴이었다. 윤정한 본인의 보안 등급을 뛰어넘는 4등급 자료가 포함되어 버린 보고서에 더 이상 고칠 권한도 없었으니, 윤정한은 그 문장들을 토씨 하나 고치지 않고 보고서에 옮겨 적었다.\n\n　면담 기록은 놀랍게도 이 보고서에서 가장 짜증 나는 부분이 아니었고, 자꾸 더 좆같은 부분이 뒤에 찾아왔다. 사망자 명단을 작성하다 손이 또 한 번 멈췄다. 사망자 명단은 신원이 확인된 순서대로 적는 게 원칙이고, α소대 몫으로 난 여섯 칸 가운데 최승철은 세 번째였다. 현장 감식 기록대로라면 즉사한 넷을 두고 남은 둘을 북쪽 문 쪽으로 데리고 나오던 길이었다니, 하여간 끝까지 그렇게 좋아하던 형 노릇은 다 하고 간 셈이다. 그 무능한 애새끼라도 한 명 살았다는 말을 들으면 무덤을 뚫고 나와서라도 형님이 한 건 했다며 좋아할 놈이니까.\n\n　의료부에서 전달된 검시 기록 보고서에 따르면 시신이 발견된 곳은 북쪽 문에서 멀지 않았다. 부검 기록까지 열람하기엔 보안 인가 등급이 모자랐고. 검시 기록 보고서에 적힌 내용에 따르면 제 발로 거기까지 온 것은 셋뿐이었고, 나머지 넷은 죽은 뒤에 옮겨져 원을 채우고 있었다는 내용이었다. 믿지도 않는 신의 장난이라도 되는 양, 신원을 알아볼 수 없을 만큼 뒤틀린 시신들 틈에서도 군번줄, 아니 인식표만은 부서지지 않은 채였다. 농간임을 증명이라도 하려는 듯, 단 한 사람의 것도 부서지지 않은 채. 이걸 운이 좋았다고 해야 할지, 나빴다고 해야 할지, 멀쩡한 인식표 덕에 신원 확인은 빠르게 마무리되었다. 목숨을 건 보람이라 포장하기도 무색하게, 살아 돌아온 것은 최승철이 살린 하나가 아니라 개체가 고른 하나였다. 그것도 제일 쓸모없는, 입사한 지 갓 두어 달을 넘긴 신삥 막내. 그러니까, 걔넨 다 개죽음당했단 소리다.\n\n　윤정한은 의료부 보고서를 보고 멈췄던 손을 들어 [데이터 말소]를 여섯 번 쳤다. 복사해서 붙여도 될 걸 굳이 한 칸씩 쳤고, 세 번째에서 한 번 손을 뗐다가 결국 여섯 칸을 다 채웠다. α소대 소대장이란 직책명도 작성했다 지웠다. 나한테 인사 기록까지 포함할 권한이 있나? 생각하다 결국 다시 작성하지 못했다. 첫 보고서를 쓰던 오 년 전의 어느 날처럼, 규정집을 펼쳐 앞에 두고 보고서를 작성했다. 이름은 말소한다. 곧 모든 데이터베이스에서 말소될 테니까. 그러고 나니 세 번째 칸이나 네 번째 칸이나 생긴 게 똑같아서, 어느 게 최승철 자리인지는 문서 어디를 봐도 알 수가 없었다.\n\n　규정집에 적힌 객관성 강조 문단이 자꾸만 눈에 밟혀서 작성자 의견란에서는 한참 동안 아무것도 치지 못하고 커서만 한참 깜박였다. 비효율적으로 시간을 몇 시간이고 날린 끝에야 결국 뭐라도 쓰긴 썼다. 평의회 인간들에게는 그저 특무부대 하나겠지만, 윤정한에게는 제 발로 들어온 이 킬링 필드를 함께 버텨 온 몇 안 되는 친구 중 하나였으니까. 몇 문장 썼다가 지우고, 또 썼다가 지우고. 써 놓고 보면 데이터 말소라는 단어 뒤 이름들에 하나같이 사연이 있고 사람들이 있어서 결국 아무것도 적지 못했다. 그 칸은 객관적인 의견을 적으라는 칸이었으니까. 세 시간의 정정 끝에 결국 남은 건 두 글자였다.\n\n없음.\n\n　밤을 꼴딱 새워 작성한 보고서는 그다음 날 아침 결재가 나서 돌아왔다. 결재를 마치고 돌아온 문서 이력에 수정 사항이 생겼길래 뭘 고쳤나 훑어보니 등급란의 유클리드에 줄이 그어져 있었다. 그거야 예상한 일이라 넘기고 내려가다가 사망자 명단에서 스크롤이 멈췄다.\n\n　연번 5, 늘 비워 두는 비고란에 뭐가 적혀 있었다.\n\nα소대 소대장\n\n　이름은 여전히 지워져 있었다. 분간되지 않는 말소된 여러 이름 중 세 번째 칸에, 윤정한이 끝내 적지 못한 여섯 글자가 남의 손으로 적혀 있었다.\n\n　윤정한은 그 칸을 한참 들여다보다 문서를 닫았다. 친절하기도 하시지, 우리 이사관님. 애들 죽은 지 며칠이나 됐다고 벌써 후임자를 보내시려고. 파일을 닫고는 트랙패드에 손을 올리고 몇 번 클릭을 했다. 화면엔 다음 보고서 서식이 벌써 열려 있었다. 문서 번호, 관련 개체, 등급. 실험은 이어져야 하니까.","me":"윤정한","backHide":false,"route":8},"credits":{"title":"크레딧","cat":"기타","fmt":"prose","level":1,"order":1,"pw":"","hint":"","updated":1794720709719,"body":"해당 아티팩트 내의 요소들은\n“MontagueETC”가 창작하고 “Cubic72”가 번역한 “SCP-⌘”,\n“Randomini”가 창작하고 “Cubic72”가 번역한 “SCP-4923”,\n“Metaphysician”과 “MalyceGraves”가 창작하고 “Salamander724”가 번역한 “사르킥교 허브”,\n“MontagueETC”가 창작한 “SCP-6454”,\n“Chris nix”가 창작한 “존재운동역학 오리엔테이션”,\n“Jerden”과 “MontagueETC”가 창작하고 “Cubic72”가 번역한 “부서”,\n“Kain Pathos Crow”가 창작한 “SCP-035”,\n“Dr Dan”이 창작한 “SCP-096”,\n“Gabriel Jade”가 창작하고 “djkaktus”와 “Gabriel Jade”가 재작성한 “SCP-049”,\n“LurkD”가 창작한 “SCP-1471”,\n“Aelanna”가 제작한 SCP 재단 로고\n를 기반으로 창작되었습니다.\n\n[SCP-⌘ · 전율하는 왕국 아래에](https://scpko.wikidot.com/scp-6445)\n[SCP-4923 · corpora arenacea](https://scpko.wikidot.com/scp-4923)\n[사르킥교 허브](https://scpko.wikidot.com/sarkicism-hub)\n[SCP-6454 · The Painting That Ate Paris, Texas](https://scp-wiki.wikidot.com/scp-6454)\n[존재운동역학 오리엔테이션](https://scpko.wikidot.com/ontokinetics-orientation)\n[부서](https://scpko.wikidot.com/departments)\n[연옥공간부 허브](https://scpko.wikidot.com/department-of-purgatorial-spaces-hub)\n[SCP-035 · Possessive Mask](https://scp-wiki.wikidot.com/scp-035)\n[SCP-096 · The “Shy Guy”](https://scp-wiki.wikidot.com/scp-096)\n[SCP-049 · Plague Doctor](https://scp-wiki.wikidot.com/scp-049)\n[SCP-1471 · MalO ver1.0.0](https://scp-wiki.wikidot.com/scp-1471)\n\nSCP 재단 로고를 포함한 SCP 재단 관련 콘텐츠는 크리에이티브 커먼즈 저작자표시-동일조건변경허락 3.0을 따르며, 모든 설정은 [https://scpwiki.com/](https://scpwiki.com/) 및 그 저작자에서 기원합니다. 위 콘텐츠에서 파생된 이 글 또한 크리에이티브 커먼즈 저작자표시-동일조건변경허락 3.0으로 배포됩니다. ([라이선스 안내](https://scpko.wikidot.com/licensing-guide))","route":null},"messages-choi-1":{"title":"[C-3] 최승철","sub":"소속: Mobile Task Force Lambda-5 (\"White Rabbits\") (기동특무부대 람다-5)\n직급: α Squadron Lead (α 소대 소대장)\n보안 인가 등급: Level 3 (Secret)\n인원 계급: Class C\n이름: 최승철","cat":"개인 단말 통신 기록","fmt":"chat","me":"윤정한","level":3,"order":1,"pw":"Lambda","hint":"(유니코드) U+004C U+0061 U+006D U+0062 U+0064 U+0061","hidden":false,"backHide":false,"refs":"ir-report-1a, narration-1","updated":1794832826223,"body":"# 대화 상대: C | Λ-5α 최승철\n# (이전 기록 생략)\nB-3 | 윤정한: 햄버거 그만 좀 먹어. 구내식당 햄버거 맛없어.\nC-3 | 최승철: 그나마 구내식당에서 제일 나은 메뉴잖아. 그럼 넌 맛없는 ███ 먹든지.\n# (이전 기록 생략)\nB-3 | 윤정한: 오늘 무전 뭐냐?\nB-3 | 윤정한: 너나 많이 운동해. 난 머리만 쓰면 되는 연구원이잖아.\nC-3 | 최승철: 네가 그러니까 맨날 감기나 걸리는 거야.\n# (이전 기록 생략)\nB-3 | 윤정한: 형님은 무슨 지랄……. 우리 동갑이잖아.\nC-3 | 최승철: 두 달 먼저 태어났잖아 내가.\nC-3 | 최승철: 그 정도면 형님이지.\nB-3 | 윤정한: 헛소리도 정도껏이지.\n# (이전 기록 생략)\n# ████. 08. 02. 14:14\nB-3 | 윤정한: 오늘 저녁 치킨에 맥주 어때.\n(전송됨)","route":10},"messages-gat-1":{"title":"[B-3] 어빙 갯","sub":"소속: Department of Surrealistics (초현실학부)\n직급: Head Researcher (수석 연구원)\n보안 인가 등급: Level 3 (Secret)\n인원 계급: Class B\n이름: Irving Gat","cat":"개인 단말 통신 기록","fmt":"chat","me":"Yoon","level":3,"order":2,"pw":"Research","hint":"(유니코드) U+0052 U+0065 U+0073 U+0065 U+0061 U+0072 U+0063 U+0068","hidden":false,"backHide":false,"refs":"","updated":1794719819809,"body":"# 대화 상대: B-3 | Irving Gat\n# [i](본 문서는 번역되었음.)[/i]\n# (이전 기록 생략)\n# ████. 08. 09. ██:██\nB-3 | Irving: 윤. 그 사건으로부터 일주일이나 지났어.\nB-3 | Irving: 도대체 언제 그놈의 보고서 쓸 거야?\nB-3 | Irving: 그런 사고가 한둘도 아니고 이사관님이 슬슬 불쾌해하신다고.\nB-3 | Yoon: 네가 써 줄 거 아니면 닥쳐.\n# (이전 기록 생략)\n# ████. 08. 13. ██:██\nB-3 | Irving: 이제 연차까지 쓰고 언제쯤 출근하려고 그래?\nB-3 | Irving: 윤 네가 미친놈인 건 알았지만, 넌 정말로 차원이 다른 미친놈이야.\nB-3 | Yoon: 내일 출근하니까 독촉 좀 하지 마.\n# (이전 기록 생략)\n# ████. 08. 14. ██:██\nB-3 | Yoon: 출근했다. 자리 앉았다. 독촉하지 마라 했다.\nB-3 | Irving: 윤\nB-3 | Irving: 소름 돋네. 지금 막 보고서 언제 쓰려고 물으려던 참이었는데.\nB-3 | Yoon: 다 쓰는 대로 보내 줄게. 네가 검토하는 건 아직까지 마음에 들지 않지만.\nB-3 | Irving: 네 승진 추천서를 써 주지 말았어야 했는데.\nB-3 | Yoon: 늦었어. 이젠 거의 같은 직급이라고.\nB-3 | Irving: 미안한데 난 수석 연구원이라고, 선임 연구원.\nB-3 | Yoon: 헤드나, 시니어나. 거기서 거기지.\n# (이전 기록 생략)\n# ████. 08. 15. 03:48\nB-3 | Yoon: 보냈다. 검토해.\n(전송됨)\n# ████. 08. 15. 07:35\nB-3 | Yoon: 보냈다. 검토해.\n(읽음 07:35)\nB-3 | Irving: 새벽 세 시? 장난해?\n# ████. 08. 15. 09:12\nB-3 | Yoon: 보내라며.\nB-3 | Irving: 정말 오늘도 어김없이 제정신 아니구나, 너. 오케이.\nB-3 | Irving: 검토해서 오후 중으로 결재 올릴게.\n(전송됨)\n# ████. 08. 15. 13:24\nB-3 | Irving: 읽지도 않네 이젠.\n(전송됨)","route":11},"messages-morrison-1":{"title":"[A-4] G. 모리슨","sub":"소속: Department of Surrealistics (초현실학부)\n직급: Site Director (기지 이사관)\n보안 인가 등급: Level 4 (Top Secret)\n인원 계급: Class A\n이름: G. Morrison","cat":"개인 단말 통신 기록","fmt":"chat","me":"Yoon","level":3,"order":4,"pw":"Director","hint":"(유니코드) U+0044 U+0069 U+0072 U+0065 U+0063 U+0074 U+006F U+0072","hidden":false,"backHide":false,"refs":"","updated":1794719891255,"body":"# 대화 상대: A-4 | G. Morrison\n# [i](본 문서는 번역되었음.)[/i]\n# (이전 기록 생략)\n# ████. 08. 16. 10:48\nB-3 | Yoon: 이사관님, 결재 확인했습니다.\nB-3 | Yoon: 후속 조치 4항 가목에 종결 문서가 IR-6619-RE로 명시되어 있습니다. 해당 문서와 α소대 14:19~16:47 구간 관련 자료 일체의 열람을 요청합니다.\n(읽음 10:51)\n# ████. 08. 16. 10:51\nA-4 | Morrison: 반려.\nA-4 | Morrison: IR-6619-RE는 4등급 문서일세. 자네 인가는 3등급이고.\nB-3 | Yoon: 제가 쓴 보고서의 후속 문서입니다.\nA-4 | Morrison: 작성자와 열람자는 별개일세. 자네는 쓰는 쪽이고, 읽는 쪽은 따로 있네.\nB-3 | Yoon: 알 필요가 있는 범위에 한해서만이라도 안 되겠습니까?\nB-3 | Yoon: 제 보고서에 제가 쓴 문구입니다. 제가 알 필요가 없는 이유를 알려 주십시오.\nA-4 | Morrison: 그 이유도 4등급일세.\n# ████. 08. 16. 11:20\nB-3 | Yoon: 그럼 4등급 인가를 내주십시오.\n(읽음 11:20)\nA-4 | Morrison: 반려.\nA-4 | Morrison: 인가 상향에는 사유가 있어야 하네.\nB-3 | Yoon: 사유는 해당 문서를 읽어야 한다는 것입니다. 해당 문서와 후속 건에 한정해서 4등급 인가를 요청합니다.\nA-4 | Morrison: 문서를 읽으려면 인가가 필요하고, 인가를 받으려면 사유가 필요한데, 그 사유가 문서를 읽는 것이라. 순환인 건 나도 아네.\nA-4 | Morrison: 반려.\nB-3 | Yoon: 인가권자가 누구인지 알려 주십시오. 직접 가겠습니다.\nA-4 | Morrison: 이 건은 반려일세. 차라회희 연락관에게 가서 4등급 인가를 받아 오게. 자네가 받아 오는 데에 성공하면 그때 열람을 승인하지.\nB-3 | Yoon: 알겠습니다.\n# (이전 기록 생략)\n# ████. 08. 17. 09:12\nB-3 | Yoon: 연락관님께 여쭤봤습니다.\nB-3 | Yoon: 인가는 평의회 소관이고, 신청을 전달하려면 이사관님의 상신이 필요하다고 합니다.\n(읽음 09:30)\n# ████. 08. 17. 09:30\nA-4 | Morrison: 반려.\nA-4 | Morrison: 상신이라니. 내가 자네 인가를 왜 상신하나.\nB-3 | Yoon: 상신은 기지 이사관의 몫이라고 연락관께서 말씀하셨습니다.\n(읽음 09:31)\nA-4 | Morrison: ……\nA-4 | Morrison: 윤 자네 정말 지독하군.\nA-4 | Morrison: 반려.\n(전송됨)","route":13},"messages-jean-1":{"title":"[B-4] 장 차라회희","cat":"개인 단말 통신 기록","fmt":"chat","me":"Yoon","level":3,"order":3,"pw":"Liaison","hint":"(유니코드) U+004C U+0069 U+0061 U+0069 U+0073 U+006F U+006E","hidden":false,"backHide":false,"refs":"","sub":"소속: Site-⌘ (제⌘기지)\n직급: Foundation Liaison (재단 연락관)\n보안 인가 등급: Level 4 (Top Secret)\n인원 계급: Class B\n이름: Jean Tzara-Höch","body":"# 대화 상대: B-4 | Jean Tzara-Höch\n# [i](본 문서는 번역되었음.)[/i]\n# (이전 기록 생략)\n# ████. 08. 16. 14:03\nB-3 | Yoon: 차라회희 연락관님, 초현실학부 선임 연구원 윤입니다. IR-6619-BR과 그 후속 사건에 한정하여 4등급 보안 인가를 신청합니다.\nB-3 | Yoon: 이사관님께서 연락관님께 인가 승인을 받아 오라고 하셨습니다.\n(읽음 14:40)\n# ████. 08. 16. 14:41\nB-4 | Jean: 반려합니다.\nB-4 | Jean: 연락관의 소관은 부서 간 전달입니다. 인가의 부여와 상향은 평의회 소관이며, 저는 평의회가 회신한 사항을 전할 뿐입니다.\nB-3 | Yoon: 그럼 평의회에 신청을 전달해 주십시오.\nB-4 | Jean: 전달에는 기지 이사관의 상신이 필요합니다. 상신이 없는 신청은 전달하지 않습니다.\nB-3 | Yoon: 이사관님께서는 연락관님께 승인받으라 하십니다.\nB-4 | Jean: 그것은 이사관님의 말씀이지 상신이 아닙니다.\nB-3 | Yoon: 이 말씀을 이사관님께 그대로 전해도 되겠습니까?\nB-4 | Jean: 선임 연구원님께서 직접 하실 일입니다. 저는 전달 요청이 없는 말은 전달하지 않습니다.\n(전송됨)","updated":1794719637858,"route":14},"appendix-1a":{"title":"[L3] 붙임 1. 생환자 면담 기록","sub":"","cat":"사건 보고서","fmt":"doc","level":3,"order":3,"pw":"","hint":"","hidden":true,"backHide":false,"refs":"ir-report-1a, ir-report-1b","me":"윤정한","updated":1794748670748,"body":"[i](본 문서는 일부 번역되었음)[/i]\n\n[[ir-report-1a|IR-████ 사건 보고서]] 붙임 1. 생환자 면담 기록\n\n면담자: 초현실학부 선임 연구원 ███\n입회: 의무 담당 박사 ███, 기동특무부대 Λ-████ 요원 ███(경계 인원)\n대상: 수습 요원 ███\n면담 일시: ████. ██. ██. ██:██\n\n[대상은 안전상의 이유로 결박된 상태로 면담에 임함.]\n[대상은 불가지제 복용을 중단한 상태임. 면담자 및 입회 인원은 복용 상태임.]\n\n연구원 ███: 면담을 시작합니다. 소속과 성명을 말하십시오.\n대상: 소속, 소속은 속이 비어서 소속이에요. (웃음) ███. ███. ███이었는데 누가 가져갔어요. 가져가서 접었어요. 반으로. 반으로 접으면 이름이 두 개가 돼요. 하나는 여기 있고, 하나는 아직 거기 있어요.\n연구원 ███: 투입 이후의 상황을 진술하십시오.\n대상: 문. 문이 열렸는데 문이 없었고, 없는데 열렸고, 열린 데로 들어갔는데 들어간 건 저 말고, 저 말고 저요. 아시잖아요. 연구원님은 아시잖아요. (고함) 왜 모르는 척해요! 다 들었잖아요! 거기서 다 듣고 있었잖아요!\n[기동특무부대 요원 ███, 대상에게 접근함. 면담자가 제지함.]\n박사 ███: 맥박 상승. 진행해도 됩니다.\n연구원 ███: 격리실 진입 후 개체를 목격했습니까?\n대상: (웃음) 목격. 목. 목이 돌아가는 거 봤어요. (웃음이 울음으로 바뀜) 돌아가면 안 되는 데까지 돌아갔어요. 소리가 났어요. 마른 가지 꺾는 소리. 여섯 번. (울음을 그침) 아니, 개체는 못 봤어요. 개체는 안 보여요. 개체가 보는 거예요. 보는 쪽, 보이는 쪽, 보이는 쪽이 이기는 쪽. 저 이겼어요. 그래서 왔어요.\n연구원 ███: 개체가 소리를 내거나 말을 했습니까?\n대상: (떨며) 그 얘기 하면 안 돼요. 듣고 있어요. 말은 안 했어요. 말은 안 했는데 들렸어요. 귀로 말고, 여기, 머리 안쪽에서. 지금도 해요. 지금도 하고 있어요. 연구원님 얘기도 해요.\n연구원 ███: 들리는 내용을 그대로 진술하십시오.\n대상: [편집됨]\n[대상, 해독 불가 언어로 약 20초간 발화함. 해당 발화의 녹음 및 전사본은 의사불통학부로 이관됨.]\n연구원 ███: 방금 발화한 내용의 의미를 진술하십시오.\n대상: 제가 뭐라고 했어요? 저 아무 말도 안 했는데요. (침묵) 했어요? 그거 제 목소리였어요? 누가 머릿속에서 읽어 줘서 따라 읽었는데, 뜻은 몰라요. 모르는데 입이 자꾸 알아요.\n연구원 ███: 소형 스크랜턴 닻의 작동 여부를 진술하십시오.\n대상: 울었어요. 닻이 다 같이 울었어요. 삐이이. 닻이 울면 줄이 풀려요. 줄이 풀리면 바닥이 없어요. 바닥이 없으면 다들 서 있을 수가 없는데 다들 서 있었어요. 이상하죠. 이상하다. 이상하다는 말이 이상하다.\n[대상, 약 15초간 선율을 흥얼거림. 곡명 미상. 입회한 기동특무부대 요원 ███는 해당 선율이 α소대가 구보 중 부르던 노래와 일치한다고 진술함.]\n연구원 ███: 소대원들은 어디에 있습니까?\n대상: (흥얼거림을 멈추지 않은 채) 뒤에. 뒤, 뒤에, 뒤에 있어요. 하나, 둘, 셋, 넷, 다섯, 여섯, 일곱. 일곱 번째가 저예요. 하나, 둘, 셋, 넷, 다섯, 여섯. 저 어디 갔어요? (웃음) 세면 남고 다시 세면 모자라요. 계속 세야 돼요. 세는 동안은 다들 있어요.\n연구원 ███: 발견 당시 ███ 요원의 주변에는 소대원 6명의 시신이 있었습니다.\n대상: (비명) 아니요! 아니요, 아니요. (숨을 몰아쉼) 다들 서 있었어요. 저를 가운데 두고 빙 둘러서. 등이 보이는데 얼굴도 보였어요. 앞인데 뒤예요. 뒤인데 앞이고. 그렇게 서 있으면 아픈데, 아프냐고 물어보니까 다들 괜찮대요. 괜찮대요. (울음) 안 괜찮은데 괜찮대요. 살이 그렇게 하재요. 살이 시키는 대로 섰대요.\n연구원 ███: 개체가 ███ 요원에게 접촉했습니까?\n대상: (울음을 그치고 평이한 어조로) 편지. 저는 편지예요. 아니, 봉투. 봉투 안에 편지, 편지 안에 저. 뜯으면 안 돼요. 연구원님이 읽으셔야 돼요. 연구원님 앞으로 온 거예요. 받는 사람 칸에 이름이……. (침묵) 이름이 없어요. 이름 칸이 까매요.\n연구원 ███: 개체가 ███ 요원을 생환시킨 이유를 알고 있습니까?\n대상: (웃음) 제일 약한 걸로 골랐대요. 선배님들은 꺾어야 되는데 저는 안 꺾어도 된대요. 처음부터 꺾여 있어서. 봉투는, 봉투는 풀칠을, 아니, 튼튼하면 안 된대요. 뜯어야 되니까. 뜯, 뜯어야. (웃음이 잦아듦) 저 처음 뽑혀 봤어요.\n[대상, 이후 수차례 자신의 뒤쪽을 돌아봄.]\n연구원 ███: 무엇을 보고 있습니까?\n대상: 뒤에 누가 있어요. 소리가 들려요. 발소리. 일곱 개. 아니, 여섯 개. 이상하다, 뒤인데 앞에 있네. 들리는데 안 들려요. 안 들리는데 계속 들려요. 웃고 있어요. 다들 웃고 있어요. 아니, 울고 있나? 얼굴이 등 쪽에 붙어 있어서 모르겠어요. 아, 저도 거기 있어요. 저도 같이 서 있어요. (떨며) 그럼 여기 앉아 있는 건 누구예요? 연구원님은 안 보여요? 이렇게 많은데.\n연구원 ███: 지금 ███ 요원의 뒤에는 아무도 없습니다. ███ 요원은 지금 여기 앉아 있습니다.\n대상: 쉿. 쉿. 쉿쉿. (속삭이며) 흄이 얇아지면 다 들려요. 벽이 숨 쉬어요. 들이쉬고, 들이쉬고, 들이쉬고. 내쉬지를 않아요. 선배님들이 벽 안에서 대답해요. 출석을 부르면 대답해요. 저도 대답해요. 여기서 말고, 거기서.\n연구원 ███: ███ 요원.\n[대상, 결박된 채 상체를 비틀어 뒤를 돌아봄. 이후 한참 웃음.]\n[기동특무부대 요원 ███, 대상의 어깨를 제압함.]\n대상: 아, [데이터 말소] 선배님(α소대 소대장)이 연구원님께 전해 달래요. 연구원님은 오지 말래요. 그래도 오실 거라고. 오실 거니까 오지 말래요. 오지 말래요. 오지 말, 오지, 오…….\n[이후 약 40초간 기록 없음.]\n박사 ███: 연구원님.\n[대상, 발화를 재개함. 발화는 단어 단위로 분절되지 않는 음절로 이루어져 있어 의미를 식별할 수 없음.]\n대상: Mu ho de sih fer sel sa li ra gen tis te. Mos feh ru bat mor ten bon lur de. Doos i ly tow miw ho lu ly lo wa u.\n[대상, 동일한 발화를 1회 반복함. 두 번째 발화에서는 음절 사이의 간격이 불규칙하게 변화함.]\n대상: [편집됨]\n[대상, 이후 해독 불가 언어로 발화함. 앞선 해독 불가 발화와 동일한 음절 배열이 6회 반복됨.]\n[해당 발화의 녹음 및 전사본은 의사불통학부로 이관됨.]\n[대상, 발화를 멈추고 웃기 시작함. 웃음은 약 30초간 지속됨.]\n[대상, 전신 발작을 일으킴.]\n박사 ███: 면담 중단하십시오. 의료진 호출합니다.\n[대상, 의료진에 의하여 면담실 밖으로 이송됨.]\n[이후 약 8초간 기록 없음.]\n연구원 ███: 면담을 종료합니다.\n[면담 기록 종료.]","route":3},"appendix-1b":{"title":"[L3] 붙임 2. 사망자 명단","sub":"","cat":"사건 보고서","fmt":"doc","level":3,"order":4,"pw":"","hint":"","hidden":true,"backHide":false,"refs":"ir-report-1a, ir-report-1b","me":"윤정한","updated":1794719371876,"body":"[i](본 문서는 번역되었음)[/i]\n\n[[ir-report-1a|IR-████ 사건 보고서]] 붙임 2. 사망자 명단\n\n연번 | 소속 | 성명 | 비고\n1 | 실험 담당 연구원 | [데이터 말소] | -\n2 | 실험 담당 연구원 | [데이터 말소] | -\n3 | 기동특무부대 Λ-████ α소대 | [데이터 말소] | -\n4 | 기동특무부대 Λ-████ α소대 | [데이터 말소] | -\n5 | 기동특무부대 Λ-████ α소대 | [데이터 말소] | α소대 소대장\n6 | 기동특무부대 Λ-████ α소대 | [데이터 말소] | -\n7 | 기동특무부대 Λ-████ α소대 | [데이터 말소] | -\n8 | 기동특무부대 Λ-████ α소대 | [데이터 말소] | -\n9 | D계급 인원 | [데이터 말소] | -\n10 | D계급 인원 | [데이터 말소] | -\n11 | D계급 인원 | [데이터 말소] | -\n\n비고: 소속별 기재 순서는 신원 확인 순임. 사망자 성명은 관례에 따라 말소함. 단, 소대장 1인에 한하여 최종 결재자(제⌘기지 이사관 ███)가 직책을 병기함.","route":4},"appendix-1c":{"title":"[L3] 붙임 3. IR-████ 검시 기록 보고서","sub":"","cat":"사건 보고서","fmt":"doc","level":3,"order":5,"pw":"","hint":"","hidden":true,"backHide":false,"refs":"","me":"윤정한","updated":1794828246936,"body":"[i](본 문서는 번역되었음)[/i]\n\n[[ir-report-1a|IR-████ 사건 보고서]] 붙임 3. 검시 기록 보고서\n\nSCP 재단 의료부 · 제⌘기지\n3등급 이상 열람 · 무단 열람 및 반출 금지\n\n[결재]  작성: 검시관 ███ (██. ██.)  |  검토: 의무 담당 박사 ███ (██. ██.)  |  승인: 의료부장 ███ (██. ██.)\n\n검시 기록 보고서\n제⌘기지 격리실 ██ 사건 사망자 11구 현장 검시\n\n문서 번호: IR-████\n관련 문서: IR-████\n관련 개체: SCP-████\n검시 장소: 제⌘기지 격리실 ██ 제어 구역, 실험 구역 및 북쪽 문 인근\n검시 일시: ████. ██. ██. 17:52~21:10\n작성일: ████. ██. ██.\n문서 구분: 현장 검시 기록(3등급 이상 열람)\n\n본 문서는 3등급 이상 보안 인가 인원에 한하여 열람할 수 있음.\n본 문서는 현장 검시 소견을 기록한 것이며, 사인은 부검으로 확정함.\n부검 결과는 별도 문서로 관리함.\n본 문서의 용어 표기 및 띄어쓰기는 재단 공식 표기 규정에 따름.\n\nSCP 재단 의료부\n\n─────────────────────────────\n\n1. 검시 개요\n\n   격리 파기 사건 종료 후 사망자 11구에 대하여 현장 검시를 실시함. 사망자 성명은 관례에 따라 말소함. 신원은 인식표 및 수감 번호와 대조하여 확인하였으며, 11구 전원의 신원이 확인됨.\n\n\n2. 검시 대상\n\n구분 | 수 | 발견 위치\nD계급 인원(닻 파손 인원) | 1 | 제어 구역\n실험 담당 연구원 | 2 | 실험 구역\nD계급 인원(잔여) | 2 | 실험 구역\n기동특무부대 Λ-████ α소대원 | 6 | 북쪽 문 인근\n계 | 11 | -\n\n\n3. 현장 소견\n\n가. 제어 구역의 D계급 인원 1구는 전신이 비틀린 상태였음. 전신 다발성 골절이 관찰되었으나 타박이나 압궤 등 외력의 흔적은 관찰되지 않음. 사인은 전신 골절에 의한 급성 쇼크로 추정함.\n나. 실험 구역의 연구원 2구 및 D계급 인원 2구는 외표 소견상 외상이 없음. 사인은 미상이며, 부검이 필요함.\n다. α소대원 6구는 북쪽 문 인근에서 발견됨. 전원 가 항과 동일한 형태로 전신이 비틀려 있었음. 안면 윤곽이 정상적인 해부학적 방향에서 벗어나 있어 육안으로는 신원을 식별할 수 없었음. 소형 스크랜턴 닻은 전량 파손 상태였으나, 인식표 6점은 전량 온전한 상태로 착용되어 있었음.\n\n\n4. α소대원 6구의 위치 및 사후 이동\n\n   6구는 생환자를 중심으로 같은 간격의 원형으로 배치되어 있었음. 시반(사후 혈액 침강 흔적)의 분포를 발견 당시의 자세와 대조한 결과는 다음과 같음.\n\n확인 순서 | 시반과 현재 자세 | 판단\n1 | 불일치 | 사후 이동\n2 | 불일치 | 사후 이동\n3 | 일치 | 현 위치에서 사망\n4 | 일치 | 현 위치에서 사망\n5 | 불일치 | 사후 이동\n6 | 불일치 | 사후 이동\n\n가. 확인 순서는 인식표 대조로 신원이 확인된 순서이며, 사망자 명단의 소속별 기재 순서와 같음.\n나. 격리실 안쪽에서 북쪽 문 방향으로 이어지는 보행 흔적 3열이 확인됨. 생환자 1인 및 현 위치에서 사망한 2구가 보행하여 이동한 것으로 판단함.\n다. 사후 이동한 4구에서는 끌린 자국을 포함한 이동 흔적이 확인되지 않음. 이동 경로 및 이동 주체는 확인되지 않음.\n\n\n5. 검시관 의견\n\n가. 14:19 이후 해당 구역의 기록 부재로 인하여 사망 시각 및 이동 경위를 검시만으로 특정할 수 없음.\n나. 사인의 확정은 부검에 따름. 부검은 4등급 보안 인가 대상으로 실시함.\n\n\n끝.","route":5},"appendix-1d":{"title":"[L4] 붙임 4. IR-████ 부검 확인서","sub":"","cat":"사건 보고서","fmt":"doc","level":4,"order":6,"pw":"Redacted","hint":"","hidden":true,"backHide":false,"refs":"","me":"윤정한","updated":1794829425078,"body":"[i](본 문서는 번역되었음)[/i]\n\n[[ir-report-1b|IR-6619-BR 사건 보고서]] 붙임 4. 부검 확인서\n\nSCP 재단 의료부 · 제⌘기지\n4등급 이상 열람 · 무단 열람 및 반출 금지\n\n[결재]  작성: 부검의 ███ (08. 05.)  |  검토: 의료부장 ███ (08. 05.)  |  승인: G. Morrison (08. 06.)\n\n부검 확인서\nSCP-6619-RB 관련 사망자 11구 부검 결과 확인\n\n문서 번호: IR-6619-AU\n관련 문서: IR-6619-BR, IR-6619-NE\n관련 개체: SCP-6619-RB(“The Shaping Hand”)\n부검 장소: 제⌘기지 의료부 부검실\n부검 기간: 08. 03.~08. 05.\n입회: 의료부 ███, 의료부 ███\n문서 구분: 원본(4등급 이상 열람)\n\n본 문서는 4등급 이상 보안 인가 인원에 한하여 열람할 수 있음.\n본 문서는 부검 결과를 확인하는 문서이며, 사건의 원인에 대한 해석은 포함하지 않음.\n본 문서의 용어 표기 및 띄어쓰기는 재단 공식 표기 규정에 따름.\n\nSCP 재단 의료부\n\n─────────────────────────────\n\n1. 확인 사항\n\n   ME-6619-IN에 기록된 사망자 11구에 대한 부검을 완료하였음을 확인함. 인식표 및 수감 번호와의 대조 결과 전원 일치함. 사망자 성명은 관례에 따라 말소함.\n\n\n2. 부검 결과\n\n번호 | 구분 | 사인 | 사망 추정 시각 | 비고\n1 | D계급 인원(닻 파손 인원) | 급성 쇼크(전신 골절) | 14:02 | 골절에 생활 반응 있음\n2 | 실험 담당 연구원 | 불명 | 14:01~14:05 | 외상 및 장기 손상 없음\n3 | 실험 담당 연구원 | 불명 | 14:01~14:05 | 외상 및 장기 손상 없음\n4 | D계급 인원 | 불명 | 14:01~14:05 | 외상 및 장기 손상 없음\n5 | D계급 인원 | 불명 | 14:01~14:05 | 외상 및 장기 손상 없음\n6 | α소대원(확인 순서 1) | 불명 | 14:19 전후 | 골절에 생활 반응 없음, 사후 이동\n7 | α소대원(확인 순서 2) | 불명 | 14:19 전후 | 골절에 생활 반응 없음, 사후 이동\n8 | α소대원(확인 순서 3) | 불명 | 16:30~16:45 | 골절에 생활 반응 없음, 현 위치에서 사망\n9 | α소대원(확인 순서 4) | 불명 | 16:10~16:40 | 골절에 생활 반응 없음, 현 위치에서 사망\n10 | α소대원(확인 순서 5) | 불명 | 14:19 전후 | 골절에 생활 반응 없음, 사후 이동\n11 | α소대원(확인 순서 6) | 불명 | 14:19 전후 | 골절에 생활 반응 없음, 사후 이동\n\n\n3. 확인 소견\n\n가. 번호 1의 골절은 생존 중에 형성되었으며, 사인은 급성 쇼크로 확정함.\n나. 번호 2부터 5까지는 외상과 장기 손상이 없음. 불가지제 혈중 농도는 정상 범위였음. 사인은 확인되지 않았으며, 사망 추정 시각은 칸트 계수기가 흄 준위 급감을 기록한 구간과 일치함.\n다. 번호 6부터 11까지의 골절은 전부 사후에 형성되었음. 사망 시점에는 골절이 없었으며, ME-6619-IN의 현장 소견(전신 골절에 의한 급성 쇼크로 추정)은 해당 6구에 대하여 철회함. 사인은 확인되지 않음.\n라. 번호 6부터 11까지의 두부는 척주 축을 기준으로 180도 회전한 상태로 고정되어 있었음. 경추 6개 분절에서 골절 또는 탈구가 확인됨.\n마. 번호 6부터 11까지에서 골절만으로는 설명되지 않는 조직 변형이 확인됨. 근막과 피부가 해부학적 정상 방향과 반대로 재배열되어 있으며, 변형의 방향은 외력이 가해진 방향과 일치하지 않음.\n바. 번호 8과 9는 사후 이동한 4구보다 약 2시간 늦게 사망하였음. 해당 2구가 사망하기까지 이동한 경위는 부검으로 확인할 수 없음.\n\n\n4. 비고\n\n   의료부는 상기 사인 기재를 변경하지 않음. 본 확인서의 기재가 사건 보고서의 기재와 다를 경우, 해당 항목은 별도 정정 요청이 있기 전까지 사건 보고서의 기재를 따름.\n\n\n끝.","route":6},"appendix-1e":{"title":"[L4] 붙임 5. IR-████ 발화 해독 문서","sub":"","cat":"사건 보고서","fmt":"doc","level":4,"order":7,"pw":"Redacted","hint":"","hidden":true,"backHide":false,"refs":"","me":"윤정한","updated":1794830279348,"body":"[i](본 문서는 번역되었음)[/i]\n\n[[ir-report-1b|IR-6619-BR 사건 보고서]] 붙임 5. 발화 해독 문서\n\nSCP 재단 의사불통학부\n4등급 이상 열람 · 무단 열람 및 반출 금지\n\n[결재]  작성: 의사불통학부 ███ (08. 12.)  |  검토: 의사불통학부 ███ (08. 12.)  |  승인: O5 평의회 (08. 13.)\n\n발화 해독 문서\nSCP-6619-RB-A 및 D계급 인원의 해독 불가 발화\n\n문서 번호: IR-6619-CM\n관련 문서: IR-6619-BR\n관련 개체: SCP-6619-RB(“The Shaping Hand”), SCP-6619-RB-A\n회신 경로: O5 평의회 → 제⌘기지 초현실학부(「특이초현실적 고착 정책」에 따름)\n문서 구분: 회신본(4등급 이상 열람)\n\n본 문서는 4등급 이상 보안 인가 인원에 한하여 열람할 수 있음.\n본 문서는 번역 가능한 범위의 해독만을 포함하며, 발화의 의도에 대한 해석은 포함하지 않음.\n본 문서의 용어 표기 및 띄어쓰기는 재단 공식 표기 규정에 따름.\n\nSCP 재단 의사불통학부\n\n─────────────────────────────\n\n1. 대상 발화\n\n번호 | 화자 | 시점 | 길이 | 비고\n가 | D계급 인원 | 13:52 | 약 12초 | 정신오염 증상 호소 직후\n나 | SCP-6619-RB-A | 면담 중 | 약 20초 | 들리는 내용을 진술하라는 질의 직후\n다 | SCP-6619-RB-A | 면담 중 | 약 30초 | 단어 단위로 분절되지 않는 음절 발화, 동일 배열 6회 반복\n\n\n2. 해독 결과\n\n가. 세 발화는 하나의 문장을 구성하는 요소의 서로 다른 배열임. 해당 문장은 요주의 단체 ‘사르킥교’의 격언으로 확인됨.\n나. 해독문은 다음과 같음.\n  “욕망은 만물의 척도이다. 도덕의 속박에서 풀려나라. 원하는 대로, 원하는 상대에게 행하라.”\n다. 가 발화는 원문의 어순과 일치함. 나 발화는 단어 단위로 재배열되어 있음. 다 발화는 단어 경계가 해체되어 음절 단위로 재배열되어 있으며, 6회 반복에서 음절 배열은 동일하나 음절 사이의 간격은 매회 다름.\n라. 가에서 다로 갈수록 원문의 어순이 해체되는 정도가 커짐. 이는 화자의 발화 시점이 늦을수록 커지는 경향과 일치함.\n마. 세 발화 모두에서 화자 지칭 표지는 확인되지 않음. 문장 말미에 2인칭 수신 표지가 포함되어 있으나 수신자는 특정되지 않음.\n바. 해당 문장은 사르킥교 문헌에 수록된 형태와 일치함. 화자가 문장의 의미를 이해하고 있었다는 근거는 발화 구조에서 확인되지 않음.\n\n\n3. 소관의 한계\n\n   의사불통학부는 발화의 의도 해석 및 발화 주체의 추정을 수행하지 않음. 해당 판단은 O5 평의회 소관임.\n\n\n4. 비고\n\n   원본 녹음 및 전사본은 의사불통학부가 보관함. 초현실학부에는 본 회신본만 전달함.\n\n\n끝.","route":7},"closure-1dr":{"title":"[L3?] IR-████ 사건 종결 보고서","sub":"","cat":"사건 보고서","fmt":"doc","level":3,"order":8,"pw":"Draft","hint":"(유니코드) U+0044 U+0072 U+0061 U+0066 U+0074","hidden":false,"backHide":false,"refs":"","me":"윤정한","updated":1794719614917,"body":"[i](본 문서는 번역되었음)[/i]\n\nSCP 재단 초현실학부 · 제⌘기지\n3등급 이상 열람 · 무단 열람 및 반출 금지\n\n[결재]  작성: ███ (██. ██.)  |  검토: ███ (██. ██.)  |  승인: ███ (██. ██.)\n\n사건 종결 보고서\nSCP-████ 재격리 경위 및 사건 종결\n\n문서 번호: IR-████-[편집됨]\n관련 문서: [[ir-report-1a|IR-████]]\n관련 개체: SCP-████\n등급: 케테르\n담당 부서: 초현실학부, 의사불통학부, 신화민속학부, 전술신학부, 연옥공간부(O5 평의회 주관)\n상태: [편집됨]\n작성자: 제⌘기지 이사관 ███\n작성자 보안 인가 등급: [편집됨]\n결재: [편집됨]\n시설 위치: 제⌘기지 격리실 ██\n작성일: ██. ██.\n문서 구분: 편집본(3등급 이상 열람) · 원본 [[closure-1|IR-████-[편집됨]]]\n\n본 문서는 3등급 이상 보안 인가 인원에 한하여 열람할 수 있음.\n원본의 열람은 4등급 이상 보안 인가 인원에 한함.\n본 문서의 용어 표기 및 띄어쓰기는 재단 공식 표기 규정에 따름.\n\nSCP 재단 초현실학부\n\n─────────────────────────────\n\n문서 이력\n\n차수 | 일자 | 수정자 | 수정 내용\n1 | ██. ██. | 제⌘기지 이사관 ███ | 최초 작성(3등급 편집본)\n\n\n1. 개요\n\n   본 문서는 [[ir-report-1a|IR-████]] 4항 가목에 따라 개체 재격리 경위 및 사건 종결을 기록함. IR-████에 기록된 ██:██의 개체 재격리에 관하여 [편집됨].\n██████████████████████████████████████████████\n████████████████████████████████████████████████████\n██████████████████████████████████████\n\n██████████████\n\n██████████████████████ | ██████████████\n█████ | ████████████████████████████████████████████\n█████ | ███████████████████████████████████████████████████\n█████ | ███████████████████████████████████████\n█████ | ████████████████████████████████████████████████\n\n█████████████████████████████████████████\n███████████████████████████████████████████████\n███████████████████████████████████\n\n██████████\n\n██████████████████████████████████████████████████\n███████████████████████████████████████████████\n█████████████████████████████████\n\n██████████\n\n██████████████████████████████████████████████████\n████████████████████████████████████\n\n██████████\n\n██████████████████████████████████\n\n[i][본 문서는 파기되었음.][/i]","route":12},"__added":{"list":[{"at":1794816361993,"id":"appendix-1c"},{"at":1794816353709,"id":"appendix-1e"},{"at":1794816346443,"id":"appendix-1d"},{"at":1794816342009,"id":"messages-morrison-1"},{"at":1794816337110,"id":"messages-jean-1"},{"at":1794816332076,"id":"messages-gat-1"},{"at":1794816324893,"id":"closure-1"},{"at":1794816319343,"id":"closure-1dr"}]}}</script>
+</body>
+</html>

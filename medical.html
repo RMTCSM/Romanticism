@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCP FOUNDATION · 의료부</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0909; --panel:#121010; --panel2:#181414; --line:#2b2223; --line2:#3d2f31;
+  --text:#e6dfdc; --muted:#8f8582; --dim:#5f5654;
+  --bur:#7a1c2b; --bur2:#a52a3f; --burbg:#2a1217; --redact:#3b3333;
+  --hv:"Helvetica Neue",Helvetica,Arial,"Noto Sans KR",sans-serif;
+  --fd:"Montserrat","Noto Sans KR",sans-serif;
+  --mono:var(--fd); --sans:var(--fd); --serif:var(--hv);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px}
+a{color:var(--bur2);text-decoration:none;border-bottom:1px dotted var(--bur2)}
+a:hover{color:#d0566a;border-bottom-style:solid}
+a.missing{color:var(--muted);border-bottom-color:var(--dim)}
+button,input,select,textarea{font:inherit;color:var(--text)}
+button{background:transparent;border:1px solid var(--line2);border-radius:4px;padding:6px 12px;cursor:pointer;font-family:var(--mono);font-size:13px}
+button:hover{border-color:var(--bur2);color:#fff}
+button.primary{background:var(--bur);border-color:var(--bur)}
+button.primary:hover{background:var(--bur2);border-color:var(--bur2)}
+button.danger{border-color:var(--bur2);color:#e48090}
+input,select,textarea{background:#0e0c0c;border:1px solid var(--line2);border-radius:4px;padding:7px 9px;font-family:var(--mono);font-size:13px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--bur2)}
+textarea{min-height:420px;line-height:1.7;resize:vertical}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);background:#0d0b0b;position:sticky;top:0;z-index:5;font-family:var(--mono);font-size:12.5px}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.wel{text-align:center;margin:6px 0 20px}
+.wel h1{margin:0 0 6px;font-family:var(--fd);font-size:22px;letter-spacing:.04em;font-weight:600}
+.wel div{color:var(--muted);font-size:12.5px}
+.mark{width:34px;height:34px;color:var(--bur2);--lbg:#0d0b0b;flex:none}
+.mark svg{width:100%;height:100%;display:block}
+.brand b{color:var(--text);font-size:14px;letter-spacing:.08em;font-weight:800}
+.brand span{color:var(--muted)}
+.who{color:var(--muted);text-align:right;line-height:1.6}
+.who em{font-style:normal;color:var(--text)}
+.who .lv{color:var(--bur2)}
+
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 56px)}
+.side{border-right:1px solid var(--line);padding:16px 14px;background:var(--panel)}
+.side input{margin-bottom:14px}
+.grp{margin:0 0 16px}
+.grp h4{margin:0 0 6px;font-family:var(--mono);font-size:11.5px;color:var(--dim);font-weight:400;letter-spacing:.06em}
+.item{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 9px;border-radius:4px;color:var(--text);border:1px solid transparent;font-size:13.5px;cursor:pointer;border-bottom:none}
+.item:hover{background:var(--panel2);color:var(--text);border-bottom:none}
+.item.on{border-color:var(--bur);background:var(--burbg)}
+.subt{font-family:var(--mono);font-size:12px;line-height:1.8;color:var(--muted);border-left:2px solid var(--bur);padding:2px 0 2px 10px;margin:-6px 0 14px}
+.mvs{flex:none;display:inline-flex;gap:2px;margin-left:6px}
+.mvb{font-family:var(--mono);font-size:10px;line-height:1;padding:3px 5px;border:1px solid var(--line2);border-radius:3px;color:var(--muted);cursor:pointer;user-select:none}
+.mvb:hover{border-color:var(--bur2);color:#fff}
+.item.hid{opacity:.5}
+.mvb.hb{font-family:inherit;font-size:10px;padding:3px 6px}
+.item .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{flex:none;font-family:var(--mono);font-size:10.5px;padding:1px 6px;border-radius:3px;border:1px solid var(--line2);color:var(--muted)}
+.tag.lock{border-color:var(--bur);color:#d46a7b}
+.side .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.admlink{background:none;border:0;border-bottom:1px solid var(--dim);border-radius:0;color:var(--dim);font-size:12px;margin-top:16px;padding:0 0 1px;cursor:pointer;font-family:var(--mono)}
+.admlink:hover{color:var(--muted)}
+#expMsg{flex-basis:100%;font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:1.7;word-break:break-all}
+
+.main{padding:28px 36px 60px;max-width:980px}
+.crumb{font-family:var(--mono);font-size:12px;color:var(--dim);margin-bottom:8px}
+h1.title{font-family:var(--sans);font-weight:700;font-size:22px;margin:0 0 6px}
+.meta{font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.meta .lv{color:var(--bur2)}
+.body{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.body.doc{font-family:var(--hv);font-size:13.5px;line-height:1.85;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--bur);padding:22px 24px}
+.body.prose{font-family:var(--hv);font-size:15.5px;line-height:2.05}
+.rd{background:var(--redact);color:transparent;border-radius:2px;user-select:none}
+.ex{color:#d46a7b}
+.body del{color:var(--muted);text-decoration-color:var(--bur2)}
+.backs{margin-top:28px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.backs a{margin-right:12px}
+.pagetools{display:flex;gap:8px;margin-top:22px}
+
+.lockbox{border:1px solid var(--bur);background:var(--burbg);border-radius:6px;padding:26px;font-family:var(--mono);max-width:560px}
+.lockbox .h{color:#e48090;font-size:14px;margin-bottom:10px}
+.lockbox .hint{color:var(--text);word-break:break-all}
+.lockbox p{margin:6px 0;color:var(--muted);font-size:13px;line-height:1.7}
+.lockbox .row{display:flex;gap:8px;margin-top:14px}
+.err{color:#e48090;font-size:12.5px;margin-top:8px;min-height:1em;font-family:var(--mono)}
+
+.term{font-family:var(--mono);font-size:13px;line-height:1.9;color:var(--muted)}
+.term .ok{color:var(--text)}
+.term .b{color:var(--bur2)}
+.recent{margin-top:26px}
+.recent h3{font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400;margin:0 0 8px}
+.recent div{font-family:var(--mono);font-size:13px;padding:6px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px}
+.recent span{color:var(--dim)}
+.added{margin-top:26px}.added .ad-ctl{display:flex;gap:6px;margin-top:10px}.added select{flex:1;font-family:var(--mono);font-size:12px;background:transparent;color:inherit;border:1px solid var(--line2);border-radius:4px;padding:4px}.added .ad-r{display:flex;gap:8px;align-items:center}
+
+.ed{display:grid;gap:12px}
+.ed .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.ed label{font-family:var(--mono);font-size:11.5px;color:var(--muted);display:block;margin-bottom:4px}
+.help{font-family:var(--mono);font-size:11.5px;color:var(--dim);line-height:1.8;border:1px dashed var(--line2);padding:10px 12px;border-radius:4px}
+.help code{color:var(--text)}
+.sp{border:1px solid var(--line2);border-radius:4px;padding:10px 12px;background:var(--panel2)}
+.sp-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sp-sum{font-size:12px;color:var(--muted);margin-left:4px}
+.sp-item{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:13px;line-height:1.7}
+.sp-ctx{color:var(--muted);word-break:break-all}
+.sp-ctx mark{background:var(--burbg);color:var(--text);border-bottom:1px solid var(--bur2);padding:0 2px}
+.sp-fix b{color:#e8b7bf}
+.sp-tag{font-size:11px;color:var(--muted);border:1px solid var(--line2);border-radius:3px;padding:0 5px;margin-left:6px}
+.sp-why{font-size:12px;color:var(--dim)}
+.sp-act{display:flex;gap:8px;align-items:center;margin-top:4px}
+.sp-act button{padding:3px 9px;font-size:12px}
+.sp-act a{font-size:12px;color:var(--bur2)}
+
+.note{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding:10px 0}
+.foot{margin-top:50px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.8}
+mark{background:#5a1a26;color:#fff;padding:0 2px;border-radius:2px}
+.red{color:#d8586d}.big{font-size:1.3em}.small{font-size:.82em;color:var(--muted)}
+.ctr{text-align:center}.rgt{text-align:right}
+.chat{display:flex;flex-direction:column;gap:6px;max-width:580px;font-family:var(--hv);font-size:14.5px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px}
+.bub{max-width:80%;padding:9px 13px;border-radius:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.me{align-self:flex-end;background:var(--bur);color:#fff;border-bottom-right-radius:4px}
+.bub.you{align-self:flex-start;background:#231c1e;border-bottom-left-radius:4px}
+.who2{font-size:11.5px;color:var(--muted);margin:6px 2px 0}
+.sys{align-self:center;font-size:11.5px;color:var(--dim);font-family:var(--hv);margin:8px 0;text-align:center}
+.rcpt{font-size:11px;color:var(--muted);font-family:var(--hv)}
+.tb{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.tb button{padding:4px 9px;font-size:12px}
+.prev{border:1px dashed var(--line2);border-radius:4px;padding:14px;max-height:520px;overflow:auto}
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.gbox{width:100%;max-width:440px;border:1px solid var(--line2);border-top:3px solid var(--bur);background:var(--panel);padding:30px 28px;font-family:var(--mono)}
+.gbox .mark{margin:0 auto 14px;width:64px;height:64px;--lbg:var(--panel)}
+.gbox h2{font-family:var(--fd);font-size:19px;letter-spacing:.08em;font-weight:800;font-weight:700;text-align:center;margin:0 0 4px}
+.gbox .motto{font-weight:600;text-align:center;color:var(--bur2);font-size:11.5px;letter-spacing:.12em;margin:2px 0 6px}
+.gbox .sub{text-align:center;color:var(--muted);font-size:12px;margin-bottom:24px}
+.gbox label{display:block;font-size:11.5px;color:var(--muted);margin:12px 0 5px}
+.gbox input[readonly]{cursor:default}
+.gbox .go{width:100%;margin-top:22px;padding:10px}
+.gbox .warn{font-size:11.5px;color:var(--dim);line-height:1.7;margin-top:18px;text-align:center}
+.q{font-size:14px;line-height:1.8;margin:6px 0 16px;color:var(--text)}
+.qn{font-size:11.5px;color:var(--bur2);margin-bottom:4px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;font-size:13px;line-height:1.6}
+.gmsg{color:#e48090;font-size:12.5px;text-align:center;min-height:1.2em;margin-top:12px}
+.navbtn,.mlist,.mo{display:none}
+.mlist{margin-top:20px}
+@media (max-width:760px){
+  .navbtn{display:inline-block;position:absolute;right:16px;top:12px}
+  .top{position:relative}
+  .side{display:none}
+  .side.open{display:block}
+  .mlist,.mo{display:block}
+  .mo{display:inline}
+  .pc{display:none}
+  .wrap{grid-template-columns:1fr}
+  .side{border-right:none;border-bottom:1px solid var(--line)}
+  .main{padding:20px 16px 50px}
+  .top{flex-direction:column;align-items:flex-start}
+  .who{text-align:left}
+  .body.doc{padding:16px 14px;font-size:12.5px}
+}
+.who{cursor:pointer}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:20px;z-index:60}
+.modal{width:100%;max-width:430px;max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:24px 24px 20px}
+.modal .mark{--lbg:var(--panel);width:46px;height:46px;margin:0 auto 10px}
+.modal h3{margin:0 0 4px;text-align:center;font-family:var(--fd);font-size:17px;letter-spacing:.04em;font-weight:600}
+.modal .msub{text-align:center;color:var(--muted);font-size:12px;margin-bottom:14px}
+.modal label{display:block;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:10px 0 4px}
+.modal .mmsg{min-height:20px;margin-top:10px;font-size:12.5px;color:#e48090;text-align:center}
+.modal .mrow{display:flex;gap:8px;margin-top:12px}
+.modal .mrow button{flex:1}
+.acc-sec{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em;margin:16px 0 2px}
+.acc-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.acc-row span{color:var(--muted);font-family:var(--mono);font-size:12px;flex:none}
+.acc-row b{font-weight:500;text-align:right;word-break:break-all}
+.acc-note{font-size:11.5px;color:var(--dim);line-height:1.7;margin-top:8px}
+.acc-mail{background:none;border:0;border-bottom:1px dotted var(--bur2);border-radius:0;padding:0;color:var(--bur2);font-family:inherit;font-size:13px;font-weight:500;word-break:break-all;cursor:pointer}
+.acc-mail:hover{color:#d0566a;border-bottom-style:solid}
+.mailbody{min-height:170px;line-height:1.7}
+.mailcard{border:1px solid var(--line2);border-radius:4px;padding:10px 12px;margin-top:10px;background:var(--panel2);font-size:13px;line-height:1.7}
+.mailcard .mh{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-family:var(--mono);font-size:11.5px;margin-bottom:4px;word-break:break-all}
+.mailcard .mb{white-space:pre-wrap;word-break:break-word;margin-top:8px;color:var(--text);font-size:12.5px}
+.mailwait{color:var(--dim);font-family:var(--mono);font-size:12px;margin-top:10px}
+.whobar{display:flex;align-items:center;gap:14px}
+.mailbtn{padding:4px 11px;font-size:12px;border-color:var(--bur);color:var(--bur2);letter-spacing:.04em}
+.mailbtn::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--bur2);margin-left:7px;vertical-align:middle}
+.mailbtn:hover{color:#fff;border-color:var(--bur2)}
+#rtBtn{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--burbg);border:1px solid var(--bur2);color:#e48090;font-family:var(--mono);font-size:12px;padding:7px 14px;border-radius:4px;cursor:pointer;letter-spacing:.04em;box-shadow:0 0 10px rgba(165,42,63,.7),inset 0 0 8px rgba(165,42,63,.45)}
+#rtBtn:hover{color:#e48090;border-color:#e48090;box-shadow:0 0 14px rgba(165,42,63,.9),inset 0 0 10px rgba(165,42,63,.6)}
+#rtPanel{position:fixed;right:16px;bottom:56px;z-index:40;width:min(320px,calc(100vw - 32px));max-height:60vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:5px;padding:12px 14px 10px;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+#rtPanel[hidden]{display:none}
+#rtPanel h5{margin:0 0 2px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--bur2);font-weight:500}
+#rtPanel .rtn{font-size:11.5px;color:var(--dim);margin-bottom:8px;line-height:1.6}
+.rtr{display:flex;gap:9px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:13px}
+.rtr .no{flex:none;width:20px;font-family:var(--mono);font-size:11.5px;color:var(--dim);text-align:right}
+.rtr a{display:block;flex:1;color:var(--text);text-decoration:none;word-break:keep-all}
+.rtr a:hover{color:#fff;text-decoration:underline}
+.rtr .bx{display:block;height:15px;background:#000;border:1px solid #2a2a2a;cursor:help;max-width:100%}
+.rtr.ed a{opacity:.6}
+#rtTip{position:fixed;z-index:70;pointer-events:none;background:#000;border:1px solid var(--bur2);color:var(--text);font-size:12.5px;padding:4px 9px;border-radius:3px;max-width:300px}
+#rtTip[hidden]{display:none}
+.thbtn{padding:4px 11px;font-size:12px;letter-spacing:.04em}
+/* 라이트 화면 */
+html.light{--bg:#ededed;--panel:#f6f6f6;--panel2:#e3e3e7;--line:#d3d3d9;--line2:#bdbdc7;--text:#1b1b26;--muted:#585868;--dim:#8a8a98;--bur:#191970;--bur2:#2b2b9c;--burbg:#dfe0ef;--redact:#2b2b36}
+html.light a:hover,html.light .acc-mail:hover{color:#191970}
+html.light button:hover,html.light .mvb:hover,html.light .mailbtn:hover,html.light .rtr a:hover{color:var(--text)}
+html.light button.primary,html.light button.primary:hover{color:#fff}
+html.light button.danger,html.light .lockbox .h,html.light .err,html.light .gmsg,html.light .modal .mmsg,html.light .tag.lock,html.light .ex,html.light .red{color:#191970}
+html.light input,html.light select,html.light textarea{background:#f8f8fa}
+html.light .top{background:#e3e3e7}
+html.light .mark{--lbg:#e3e3e7}
+html.light .bub.you{background:#dcdce6}
+html.light mark,html.light .sp-ctx mark{background:#c9cbe9;color:var(--text)}
+html.light .sp-fix b{color:#191970}
+html.light .modal-bg{background:rgba(20,20,40,.45)}
+html.light #rtBtn{color:#191970;box-shadow:0 0 10px rgba(25,25,112,.35),inset 0 0 8px rgba(25,25,112,.18)}
+html.light #rtBtn:hover{color:#191970;border-color:#191970;box-shadow:0 0 14px rgba(25,25,112,.5),inset 0 0 10px rgba(25,25,112,.25)}
+html.light #rtPanel{box-shadow:0 6px 24px rgba(20,20,40,.2)}
+html.light #rtTip{background:#f6f6f6;color:var(--text)}
+.am .nm{display:none}.item:hover .am .bar,.title:hover .am .bar{display:none}.item:hover .am .nm,.title:hover .am .nm{display:inline-block}.am .bar{color:var(--redact);background:var(--redact);border-radius:1px}.del .dx{display:none;text-decoration:line-through;color:var(--bur2)}.item:hover .del .dn,.title:hover .del .dn{display:none}.item:hover .del .dx,.title:hover .del .dx{display:inline}.del{font-family:var(--mono);letter-spacing:.08em;font-size:.92em;color:var(--dim)}.delbox{border-style:dashed;border-color:var(--line2);background:transparent}.delbox .h{color:var(--dim)}.vhs{position:relative;display:inline-block;animation:vj 2.4s infinite steps(1)}.vhs::before,.vhs::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none}.vhs::before{color:#ff2a55;text-shadow:2px 0 #ff2a55;animation:vs1 .9s infinite steps(1);mix-blend-mode:screen}.vhs::after{color:#18e0ff;text-shadow:-2px 0 #18e0ff;animation:vs2 .7s infinite steps(1);mix-blend-mode:screen}html.light .vhs::before,html.light .vhs::after{mix-blend-mode:multiply}@keyframes vs1{0%{clip-path:inset(0 0 78% 0);transform:translateX(-4px)}12%{clip-path:inset(60% 0 12% 0);transform:translateX(5px)}24%{clip-path:inset(30% 0 52% 0);transform:translateX(-6px)}36%{clip-path:inset(85% 0 0 0);transform:translateX(3px)}48%{clip-path:inset(10% 0 70% 0);transform:translateX(-2px)}60%{clip-path:inset(45% 0 35% 0);transform:translateX(7px)}72%{clip-path:inset(0 0 95% 0);transform:translateX(-5px)}84%{clip-path:inset(70% 0 5% 0);transform:translateX(4px)}100%{clip-path:inset(20% 0 60% 0);transform:translateX(0)}}@keyframes vs2{0%{clip-path:inset(50% 0 30% 0);transform:translateX(4px)}14%{clip-path:inset(5% 0 80% 0);transform:translateX(-6px)}28%{clip-path:inset(75% 0 8% 0);transform:translateX(3px)}42%{clip-path:inset(25% 0 55% 0);transform:translateX(-4px)}56%{clip-path:inset(90% 0 0 0);transform:translateX(6px)}70%{clip-path:inset(38% 0 40% 0);transform:translateX(-3px)}84%{clip-path:inset(0 0 85% 0);transform:translateX(5px)}100%{clip-path:inset(60% 0 20% 0);transform:translateX(0)}}@keyframes vj{0%{transform:none;opacity:1}6%{transform:translateX(-2px) skewX(-8deg)}8%{transform:translateX(3px);opacity:.6}10%{transform:none;opacity:1}44%{transform:none}46%{transform:translateX(4px) skewX(10deg);opacity:.35}48%{transform:translateX(-3px)}50%{transform:none;opacity:1}78%{opacity:1}80%{opacity:.15}82%{opacity:1;transform:translateY(-1px)}84%{transform:none}}.abn{font-family:var(--mono)}.abnI.abnHit .abn{transform:skewX(-18deg) translateX(4px);color:var(--bur2)}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-family:var(--mono);font-size:12px;padding:3px 9px;border:1px solid var(--line2);border-radius:4px;color:var(--muted);border-bottom:1px solid var(--line2)}.chip:hover{color:var(--text);border-color:var(--bur)}.chip.ok{border-color:var(--bur);color:var(--bur2)}
+</style>
+<script>try{ if(localStorage.getItem("theme")==="light") document.documentElement.classList.add("light"); }catch(e){}</script>
+</head>
+<body>
+<section class="gate" id="gate"><div class="gbox" id="gbox"></div></section>
+<div id="app" hidden>
+<header class="top">
+  <div class="brand"><div class="mark" id="hdrLogo"></div><div><b>SCP FOUNDATION</b><br><span>의료부 · 제⌘기지</span></div></div>
+  <button class="navbtn" id="navBtn">목록</button>
+  <div class="whobar"><button type="button" class="thbtn" id="thBtn">라이트</button><div class="who" style="cursor:default">열람자: <em>연구원 <span class="rd">███</span></em><br>보안 인가 <span class="lv">2등급</span> · <span id="mode">열람 모드</span></div></div>
+</header>
+<div class="wrap">
+  <aside class="side">
+    <input id="q" type="search" placeholder="부서·문서 검색">
+    <div id="nav"></div>
+  </aside>
+  <main class="main" id="view"></main>
+</div>
+</div>
+<script>
+(function(){
+const SURREAL_URL = "https://claude.ai/artifact/QY4rsrAurehrcr275XVhwD";
+const MODE = "med";
+const MED_URL = "";
+const PORTAL_URL = "https://claude.ai/artifact/TtCyFtSXR2BeA1xdkuiA1K";
+const THEME_KEY = MODE === "portal" ? "themeP" : "theme";
+const LEVEL = 2;
+const LOGO = '<svg viewBox="0 0 100 100" aria-label="재단 로고"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="50" cy="50" r="17" fill="none" stroke="currentColor" stroke-width="7"/>'+[0,120,240].map(a => '<g transform="rotate('+a+' 50 50)"><rect x="42" y="2" width="16" height="16" fill="var(--lbg)"/><path d="M50 0 V22" stroke="currentColor" stroke-width="7"/><path d="M38 18 L50 31 L62 18 Z" fill="currentColor"/></g>').join("")+'</svg>';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pages = {"md-1": {"id": "md-1", "title": "[L3] 제1차 정기 심리 상담 · 09. 08.", "level": 3, "pw": "Doubt", "hint": "(유니코드) U+0044 U+006F U+0075 U+0062 U+0074", "date": "09. 08.", "order": 0, "body": "[i](본 문서는 번역되었음)[/i]\n\nSCP 재단 의료부 · 제⌘기지\n3등급 이상 열람 · 무단 열람 및 반출 금지\n\n[결재]  작성: 상담 담당 ███ (09. 08.)  |  검토: 의무 담당 박사 ███ (09. 08.)  |  승인: 의료부장 ███ (09. 09.)\n\n정기 심리 상담 보고서\nSCP-5145 배치 인원 제1차 상담\n\n문서 번호: IR-5145-MD-1\n관련 개체: SCP-5145\n관련 문서: IR-5145-PR, IR-████\n대상: 초현실학부 선임 연구원 J. Yoon\n상담 일시: 09. 08. 15:00~15:41\n상담 장소: 제⌘기지 의료부 상담실 2\n문서 구분: 원본(3등급 이상 열람)\n\n본 문서는 3등급 이상 보안 인가 인원에 한하여 열람할 수 있음.\n본 문서는 대상에게 열람을 허가하지 않음.\n대상과 상담 담당은 처방받은 불가지제를 복용한 상태임.\n본 문서의 용어 표기 및 띄어쓰기는 재단 공식 표기 규정에 따름.\n\nSCP 재단 의료부\n\n─────────────────────────────\n\n1. 상담 목적\n\n   SCP-5145의 봉인은 공백에 맞는 형태의 감정 지표를 지닌 감정 생성자로 이루어짐. 본 상담은 배치 후 대상의 감정 지표가 추천 당시의 추정과 일치하는지 확인하기 위하여 실시함.\n\n\n2. 상담 배경\n\n가. 대상은 09. 01.에 배치됨. 대상은 배치 사유를 SCP-5145 관찰 업무의 결원 보충으로 통지받았으며, 봉인에 관한 사항은 통지받지 않음.\n나. 대상의 사무실은 배치일에 이전됨.\n다. 대상은 08. 02. 기동특무부대 Λ-5 α소대 손실 사건(IR-████)의 보고서 작성자임. 해당 사건으로 대상의 입사 동기 1인이 순직함.\n\n\n3. 상담 기록\n\n상담 담당: 상담을 시작하겠습니다. SCP-5145 배치 인원은 정기적으로 심리 상담을 받습니다. 오늘이 첫 번째입니다.\n대상: 예. 그런데 정기 상담은 처음 받아 봅니다. 여기서 5년을 일했는데 한 번도 없었거든요.\n상담 담당: SCP-5145 배치 인원에게만 실시하는 절차입니다.\n대상: 그렇군요. 시작하시죠.\n상담 담당: 배치 후 SCP-5145 가까이에서 보낸 시간은 하루에 얼마나 됩니까?\n대상: 최소 9시간이라고 지시받았고, 채우고 있습니다. 기존 실험은 그대로 하라고 하셔서 퇴근이 좀 늦어졌습니다.\n상담 담당: 그동안 이상을 느낀 적이 있습니까?\n대상: 없습니다. 그런데 하나 여쭤봐도 되겠습니까?\n상담 담당: 말씀하십시오.\n대상: 관찰 업무라고 통지받았는데, 무엇을 관찰하면 되는지 들은 게 없습니다. 관찰 항목도 없고 기록 양식도 없습니다. 인수인계도 없었고요. 일주일 동안 그 방에서 제 원래 업무만 했습니다. 이게 맞습니까?\n상담 담당: 업무 내용에 관한 질문은 초현실학부에 하셔야 합니다.\n대상: 수석 연구원께 물었더니 가서 앉아 있으면 된다고 하더군요. 앉아 있는 게 업무라는 말은 처음 들어 봤습니다.\n상담 담당: 지시대로 하시면 됩니다.\n대상: 예. 하고는 있습니다.\n상담 담당: 사무실 환경은 어떻습니까?\n대상: 창문이 없습니다. 그건 괜찮은데, 편지 봉투를 들이지 말라는 지시를 받았습니다. 서류 봉투도 안 된다고 해서 결재 서류를 낱장으로 들고 다닙니다. 이유를 알 수 있겠습니까?\n상담 담당: 답변드릴 수 없습니다.\n대상: 격리 절차라면 그렇다고만 말씀해 주셔도 됩니다.\n상담 담당: 답변드릴 수 없습니다.\n대상: 알겠습니다.\n상담 담당: 사무실에 개인 물품을 두셨습니까?\n대상: 거의 없습니다. 사진이 한 장 있긴 합니다. 신입 직원 오리엔테이션 단체 사진인데, 짐을 옮기다가 서랍에서 나와서 그냥 책상에 뒀습니다.\n상담 담당: 기록하겠습니다.\n대상: 그것도 기록할 일입니까?\n상담 담당: 사무실 환경은 확인 항목입니다.\n대상: 예.\n상담 담당: 최근 주변인의 사망을 겪은 적이 있습니까?\n대상: 지난달에 입사 동기가 순직했습니다. 제가 보고서를 썼습니다.\n상담 담당: 그 일로 정신적 고통을 받고 있습니까?\n대상: 업무상 손실입니다. 보고서에도 그렇게 썼습니다.\n상담 담당: 보고서가 아니라 대상 본인에 관한 질문입니다.\n대상: 같은 답입니다. 여기서는 드문 일이 아니라서요.\n상담 담당: 기록하겠습니다.\n대상: 혹시 그 일 때문입니까?\n상담 담당: 무슨 뜻입니까?\n대상: 이번 배치요. 그 보고서를 13일 만에 냈고, 후속 문서를 보여 달라고 몇 번 요청했다가 반려당했습니다. 그게 문제가 돼서 옮겨진 거라면 징계라고 말씀해 주시면 됩니다. 징계면 징계대로 받겠습니다.\n상담 담당: 징계 여부는 의료부 소관이 아닙니다.\n대상: 그럼 왜 저입니까? SCP-5145는 제 담당이 아니었습니다. 전임자가 누구였는지도 모릅니다.\n상담 담당: 배치는 초현실학부의 추천과 이사관님의 결재에 따른 것입니다.\n대상: 그건 압니다. 추천 사유를 여쭤보는 겁니다.\n상담 담당: 답변드릴 수 없습니다.\n대상: 전임자는 어디로 갔습니까?\n상담 담당: 답변드릴 수 없습니다.\n[대상, 약 3초간 응답하지 않음.]\n대상: 개체 문서도 받았는데, 읽을 때마다 내용이 다릅니다. 등급부터 다르더군요. 불가지제 때문인지 문서가 원래 그런 건지 모르겠습니다.\n상담 담당: 문서에 관한 질문도 초현실학부에 하셔야 합니다.\n대상: 예. 그럴 것 같았습니다.\n상담 담당: 수면은 어떻습니까?\n대상: 잡니다. 퇴근이 늦어진 만큼 줄긴 했습니다.\n상담 담당: 식사는 규칙적으로 하십니까?\n대상: 구내식당에서 먹습니다. 햄버거만 빼고요. 그건 맛이 없어서.\n상담 담당: 마지막 질문입니다. 지금 기분을 한 단어로 표현해 주십시오.\n대상: 한 단어로요? 모르겠습니다.\n상담 담당: 한 단어로 부탁드립니다.\n대상: 의문.\n상담 담당: 상담을 마치겠습니다.\n대상: 판정 같은 게 나옵니까?\n상담 담당: 배치 유지입니다.\n대상: 유지요. 알겠습니다. 수고하셨습니다.\n[상담 종료.]\n\n\n4. 관찰 기록\n\n가. 대상은 상담에 협조적이었으며, 질문에 성실히 응답함.\n나. 대상은 배치 사유를 이해하지 못하고 있으며, 이를 징계로 추정함.\n다. 대상은 업무 내용, 사무실 조건, 전임 인원, 개체 문서에 관하여 질문함. 전부 답변하지 않음.\n라. 대상은 동기의 순직을 업무상 손실로 보고함. 본인에 관한 질문에도 같은 응답을 유지함.\n마. 대상의 사무실에 사진 1점이 있음을 확인함.\n\n\n5. 확인 결과\n\n항목 | 결과\nSCP-5145 가까이에서 보낸 시간 | 하루 최소 9시간, 충족\n주변인의 사망에 대한 보고 | 업무상 손실로 보고함\n현재의 정신적 고통에 대한 보고 | 없음\n수면 및 식사 | 유지됨\n감정 지표의 형태 | 추천 당시의 추정과 일치함\n\n\n6. 판정\n\n   대상의 배치를 유지함. 다음 상담은 30일 후 실시함. 대상의 사무실에 있는 사진 1점은 배치 조건에 따라 회수함.\n\n\n7. 상담 담당 의견\n\n   대상의 의문은 배치 사유에 관한 것이며, 형태에 영향을 주지 않는 것으로 판단함. 대상은 이번 배치를 자신의 과실에 따른 조치로 추정하고 있음. 해당 추정은 정정하지 않음.\n\n\n끝."}, "md-2": {"id": "md-2", "title": "[L3] 제2차 정기 심리 상담 · 10. 08.", "level": 3, "pw": "Normal", "hint": "(유니코드) U+004E U+006F U+0072 U+006D U+0061 U+006C", "date": "10. 08.", "order": 1, "body": "[i](본 문서는 번역되었음)[/i]\n\nSCP 재단 의료부 · 제⌘기지\n3등급 이상 열람 · 무단 열람 및 반출 금지\n\n[결재]  작성: 상담 담당 ███ (10. 08.)  |  검토: 의무 담당 박사 ███ (10. 08.)  |  승인: 의료부장 ███ (10. 09.)\n\n정기 심리 상담 보고서\nSCP-5145 배치 인원 제2차 상담\n\n문서 번호: IR-5145-MD-2\n관련 개체: SCP-5145\n관련 문서: IR-5145-PR, IR-5145-MD-1, IR-████, IR-████-TR\n대상: 초현실학부 선임 연구원 J. Yoon\n상담 일시: 10. 08. 15:00~15:52\n상담 장소: 제⌘기지 의료부 상담실 2\n문서 구분: 원본(3등급 이상 열람)\n\n본 문서는 3등급 이상 보안 인가 인원에 한하여 열람할 수 있음.\n본 문서는 대상에게 열람을 허가하지 않음.\n대상과 상담 담당은 처방받은 불가지제를 복용한 상태임.\n본 문서의 용어 표기 및 띄어쓰기는 재단 공식 표기 규정에 따름.\n\nSCP 재단 의료부\n\n─────────────────────────────\n\n1. 상담 목적\n\n   SCP-5145의 봉인은 공백에 맞는 형태의 감정 지표를 지닌 감정 생성자로 이루어짐. 본 상담은 대상의 감정 지표가 형태를 유지하는지 확인하기 위하여 실시함.\n\n\n2. 상담 배경\n\n가. 대상은 09. 01.에 배치됨. 대상은 배치 사유를 SCP-5145 관찰 업무의 결원 보충으로 통지받았으며, 봉인에 관한 사항은 통지받지 않음.\n나. 대상은 08. 02. 기동특무부대 Λ-5 α소대 손실 사건(IR-████)의 보고서 작성자임. 해당 사건으로 대상의 입사 동기 1인이 순직함.\n다. 대상은 10. 04. SCP-████ 정기 실험 중 D계급 인원 1인 사망 사건(IR-████-TR)의 보고서 작성자임.\n라. 초현실학부는 대상의 업무 능률이 저하되었다고 보고함.\n\n\n3. 상담 기록\n\n상담 담당: 상담을 시작하겠습니다. 배치 후 두 번째 상담입니다. 지난 한 달 동안 SCP-5145 가까이에서 보낸 시간은 하루에 얼마나 됩니까?\n대상: 최소 9시간입니다. 그렇게 지시받았고, 출입 기록에 다 있습니다.\n상담 담당: 그동안 이상을 느낀 적이 있습니까?\n대상: 없습니다. 관찰 업무라고 들었는데 관찰할 것도 없었고요.\n상담 담당: 무슨 뜻입니까?\n대상: 관찰 기록 양식을 받은 적이 없습니다. 한 달 넘게 그 방에 앉아 있었는데 제가 적어 낸 건 한 줄도 없습니다. 그런데 의료부는 매달 저를 부르시죠. 관찰하는 쪽이 누구인지 헷갈립니다.\n상담 담당: 업무 내용에 관한 질문은 초현실학부에 하셔야 합니다.\n대상: 했습니다. 반려됐습니다. 익숙합니다.\n상담 담당: 사무실 환경은 어떻습니까?\n대상: 창문이 없습니다. 편지 봉투를 들이지 말라는 지시도 받았습니다. 이유는 못 들었고요. 책상에 있던 사진도 가져가셨더군요.\n상담 담당: 어떤 사진이었습니까?\n대상: 신입 직원 오리엔테이션 단체 사진입니다. 서른 명쯤 찍힌. 돌려받을 수 있습니까?\n상담 담당: 배치가 끝나면 반환됩니다.\n대상: 배치는 언제 끝납니까?\n상담 담당: 답변드릴 수 없습니다.\n대상: 그것도 익숙합니다.\n상담 담당: 최근 주변인의 사망을 겪은 적이 있습니까?\n대상: 지난번에도 물으셨습니다.\n상담 담당: 필수 문항입니다.\n대상: 8월에 입사 동기가 죽었습니다. 아시잖습니까. 제가 보고서를 썼으니까.\n상담 담당: 그 일로 고통을 받았습니까?\n대상: 슬펐습니다. 그건 부정 안 합니다. 그런데 여기서 동기가 죽는 게 처음도 아니고, 마지막도 아닐 겁니다. 그때마다 주저앉아 있으면 보고서는 누가 씁니까.\n상담 담당: 지금은 어떻습니까?\n[대상, 약 5초간 응답하지 않음.]\n대상: 슬펐던 건 두 달 전 일이고, 지금은 일하고 있습니다. 그 정도면 답이 됐습니까?\n상담 담당: 가져간 사진에 그 동기도 찍혀 있었습니까?\n대상: 서른 명이 찍혔다고 말씀드렸습니다.\n상담 담당: 찍혀 있었습니까?\n대상: 있었습니다. 그래서 가져가신 겁니까?\n상담 담당: 답변드릴 수 없습니다.\n대상: 그러시겠죠.\n상담 담당: 초현실학부에서 문서 처리가 늦어졌다는 보고가 있었습니다.\n대상: 누가 그럽니까? 마감을 넘긴 적 없습니다.\n상담 담당: 소요 시간이 늘었다는 내용입니다.\n대상: 마감 안에 냈으면 늦은 게 아닙니다. 그 보고서 쓰신 분께도 그렇게 전해 주십시오.\n상담 담당: 10. 04. 실험에서 D계급 인원 1인이 사망했습니다. 그 사건에 대해서는 어떻게 생각하십니까?\n대상: 착석 시간 상한을 11분에서 9분으로 줄였습니다. 보고서에 있습니다.\n상담 담당: 개인적으로는 어떻습니까?\n대상: 개인적으로 D계급 인원을 알 일은 없습니다. 수감번호만 압니다.\n상담 담당: 실험 중 그 인원이 \"둘\"이라고 응답했을 때 무엇을 하셨습니까?\n대상: 시각을 적었습니다. 2분 뒤에 실험을 중단했고, 그것도 시각을 적었습니다. 연구원이 할 수 있는 건 그게 다입니다.\n상담 담당: 수면은 어떻습니까?\n대상: 잡니다. 보고서 마감이 없는 날은요.\n상담 담당: 식사는 규칙적으로 하십니까?\n대상: 구내식당에서 먹습니다.\n상담 담당: 주로 무엇을 드십니까?\n대상: 그것도 필수 문항입니까?\n상담 담당: 식습관의 변화는 확인 항목입니다.\n대상: 햄버거요.\n상담 담당: 지난 상담 기록에는 구내식당 햄버거를 선호하지 않는다고 되어 있습니다.\n대상: 그나마 제일 나은 메뉴라서요. 입맛도 바뀝니다. 그게 기록할 일입니까?\n상담 담당: 기록하겠습니다.\n대상: 하십시오.\n상담 담당: 최근 감기에 자주 걸리십니까?\n대상: 환절기니까요. 늘 이맘때 한 번씩은 걸립니다.\n상담 담당: 동료나 지인에게 연락을 자주 하는 편입니까?\n대상: 문자로 합니다. 용건이 있을 때만.\n상담 담당: 최근에 보낸 문자가 있습니까?\n대상: 있습니다.\n상담 담당: 답장은 받으셨습니까?\n대상: 그게 상담에 필요한 질문입니까?\n상담 담당: 필요하지 않다면 넘어가겠습니다.\n대상: 넘어가 주십시오.\n상담 담당: 상담 중 불편해 보이십니다. 이유를 말씀해 주실 수 있습니까?\n대상: 상담이라고 하셨는데, 제 질문에는 하나도 답을 안 하셨습니다. 저는 전부 답했고요. 이런 걸 상담이라고 부르지는 않습니다.\n상담 담당: 무엇이라고 부르십니까?\n대상: 탐문입니다. 그렇게 부르시면 저도 그렇게 알고 답하겠습니다.\n상담 담당: 의견은 기록해 두겠습니다.\n대상: 그것도 기록하십시오.\n상담 담당: 마지막 질문입니다. 지금 기분을 한 단어로 표현해 주십시오.\n대상: 정상.\n[상담 종료. 대상은 판정 결과를 묻지 않고 퇴실함.]\n\n\n4. 관찰 기록\n\n가. 대상은 상담 내내 존댓말을 유지함. 응답은 짧고 정확하였으며, 질문의 목적을 여러 차례 되물음.\n나. 대상은 동기의 순직에 대하여 \"슬펐다\"고 진술하였으나, 현재의 고통으로는 보고하지 않음.\n다. 대상은 업무 능률의 저하를 부정함.\n라. 대상은 D계급 인원의 사망에 대하여 절차와 시각으로만 응답함.\n마. 식습관에 변화가 확인됨.\n바. 대상은 문자의 회신 여부를 묻는 질문에 응답을 거부함.\n사. 대상은 배치의 성격에 의문을 제기하였으며, 상담에 대하여 불쾌감을 표시함.\n\n\n5. 확인 결과\n\n항목 | 결과\nSCP-5145 가까이에서 보낸 시간 | 하루 최소 9시간, 충족\n주변인의 사망에 대한 보고 | 과거의 것으로 보고함\n현재의 정신적 고통에 대한 보고 | 없음\n수면 및 식사 | 유지됨, 식습관 변화 있음\n감정 지표의 형태 | 유지됨\n\n\n6. 판정\n\n   대상의 배치를 유지함. 다음 상담은 30일 후 실시함. 회수한 사진은 반환하지 않음.\n\n\n7. 상담 담당 의견\n\n   대상은 고통을 인정하면서도 이를 현재의 것으로 보고하지 않음. 형태는 유지되고 있음. 대상이 표시한 불쾌감은 형태에 영향을 주지 않는 것으로 판단함. 봉인의 잔여 기간은 산정할 수 없음.\n\n\n끝."}, "md-3": {"id": "md-3", "title": "[L3] 제3차 정기 심리 상담 · 11. 07.", "level": 3, "pw": "Unpleasant", "hint": "(유니코드) U+0055 U+006E U+0070 U+006C U+0065 U+0061 U+0073 U+0061 U+006E U+0074", "date": "11. 07.", "order": 2, "body": "[i](본 문서는 번역되었음)[/i]\n\nSCP 재단 의료부 · 제⌘기지\n3등급 이상 열람 · 무단 열람 및 반출 금지\n\n[결재]  작성: 상담 담당 ███ (11. 07.)  |  검토: 의무 담당 박사 ███ (11. 07.)  |  승인: 의료부장 ███ (11. 07.)\n\n정기 심리 상담 보고서\nSCP-5145 배치 인원 제3차 상담\n\n문서 번호: IR-5145-MD-3\n관련 개체: SCP-5145\n관련 문서: IR-5145-PR, IR-5145-MD-1, IR-5145-MD-2\n대상: 초현실학부 선임 연구원 J. Yoon\n상담 일시: 11. 07. 15:00~15:19\n상담 장소: 제⌘기지 의료부 상담실 2\n문서 구분: 원본(3등급 이상 열람)\n\n본 문서는 3등급 이상 보안 인가 인원에 한하여 열람할 수 있음.\n본 문서는 대상에게 열람을 허가하지 않음.\n대상과 상담 담당은 처방받은 불가지제를 복용한 상태임.\n본 문서의 용어 표기 및 띄어쓰기는 재단 공식 표기 규정에 따름.\n\nSCP 재단 의료부\n\n─────────────────────────────\n\n1. 상담 목적\n\n   본 상담은 대상의 감정 지표가 형태를 유지하는지 확인하기 위하여 실시함.\n\n\n2. 상담 기록\n\n상담 담당: 상담을 시작하겠습니다. 배치 후 세 번째 상담입니다. 지난 한 달 동안 SCP-5145 가까이에서 보낸 시간은 하루에 얼마나 됩니까?\n대상: 최소 9시간입니다. 충족했습니다. 오늘은 제가 먼저 말씀드려도 되겠습니까?\n상담 담당: 상담에는 정해진 순서가 있습니다.\n대상: IR-5145-PR을 읽었습니다.\n[상담 담당, 약 4초간 응답하지 않음.]\n상담 담당: 해당 문서는 대상에게 통지되지 않은 문서입니다.\n대상: 통지는 안 됐죠. 열람 제한은 안 걸려 있었습니다. 3등급 문서였고, 저는 3등급입니다. 제 상담 보고서는 막아 두셨던데, 추천서는 잊으셨나 봅니다.\n상담 담당: 어디까지 읽으셨습니까?\n대상: 결재 의견까지요. 제가 관찰 업무에 배치된 게 아니라는 것, 전임자가 배치 해제된 게 아니라는 것, 제 사무실에 창문이 없는 이유까지 읽었습니다. 능률이 떨어졌다는 평가도 읽었고요. 그건 지금도 동의하지 않습니다.\n상담 담당: 그 문서를 읽은 뒤로 이상을 느낀 적이 있습니까?\n대상: 없습니다. 읽은 지 엿새 됐고, 그동안에도 매일 9시간씩 그 방에 있었습니다. 보시다시피 멀쩡합니다.\n상담 담당: 엿새 동안 보고하지 않은 이유가 있습니까?\n대상: 확인할 게 있었습니다. 제가 알고 나서도 형태가 유지되는지요. 유지되더군요. 그러면 형태를 정하는 건 제가 무엇을 아느냐가 아니라 무엇을 부정하느냐일 겁니다. 추천서 4항 가목에도 그렇게 적혀 있었고요.\n상담 담당: 그 확인은 위험한 방법이었습니다.\n대상: 두 달 동안 저 모르게 하신 것과 같은 방법입니다.\n상담 담당: 필수 문항을 진행하겠습니다. 주변인의 사망으로 현재 고통을 받고 있습니까?\n대상: 그 문항이 왜 늘 현재형인지도 이제 압니다. 두 달 동안 제 업무가 뭐였는지도 알았고요. 동기가 죽은 걸 슬퍼하지 않는 일이었더군요. 업무 분장표에는 없던 항목입니다.\n상담 담당: 문항에 답해 주십시오.\n대상: 그 방 안에서는 아닙니다. 그 방에서는 한 번도 그 생각을 하지 않았습니다. 방 밖에서는 답변드릴 수 없습니다.\n상담 담당: 답변을 거부하시는 겁니까?\n대상: 두 달 동안 제가 들은 답을 돌려드리는 겁니다.\n상담 담당: 기록하겠습니다.\n대상: 용건을 말씀드리겠습니다. 다음 상담은 없습니다. 12월에 그 문항을 다시 물으시면 저는 현재형으로 답할 겁니다. 그 방 안에서도 그렇게 할 거고요.\n상담 담당: 그 경우 어떻게 되는지 알고 계십니까?\n대상: 전임자처럼 되겠죠. 저는 죽을 생각이 없습니다. 그러니 이건 협박이 아니라 통보입니다. 후임을 구하실 시간을 한 달 드리는 겁니다.\n상담 담당: 감정 지표는 의지로 바꿀 수 있는 것이 아닙니다.\n대상: 그럴 수도 있습니다. 시험해 보시겠습니까? 제 말이 틀리면 저는 그대로 봉인이고, 맞으면 봉인도 저도 없어집니다. 어느 쪽이든 의료부가 결과 보고서를 쓰셔야 할 텐데, 작성자 의견란에 뭐라고 쓰실지 궁금합니다.\n상담 담당: 이 내용은 이사관님께 보고됩니다.\n대상: 그러시라고 말씀드리는 겁니다. 수석 연구원께는 전하지 않으셔도 됩니다. 제가 직접 말하겠습니다.\n상담 담당: 다른 요청 사항이 있습니까?\n대상: 사진을 돌려주십시오. 배치가 끝나면 반환된다고 하셨습니다.\n상담 담당: 배치는 아직 끝나지 않았습니다.\n대상: 끝났습니다. 결재가 안 났을 뿐입니다.\n상담 담당: 마지막 질문입니다. 지금 기분을 한 단어로 표현해 주십시오.\n대상: 불쾌.\n[상담 종료. 대상은 상담 담당보다 먼저 퇴실함.]\n\n\n3. 관찰 기록\n\n가. 대상은 IR-5145-PR을 열람하였으며, 자신이 SCP-5145의 봉인임을 인지함.\n나. 대상은 인지 후 6일간 이를 보고하지 않고 근무를 유지함. 해당 기간 중 형태의 변화는 확인되지 않음.\n다. 대상은 필수 문항에 대하여 근무지 안과 밖을 나누어 응답하였으며, 근무지 밖에 관하여는 응답을 거부함.\n라. 대상은 다음 상담부터 현재의 고통을 보고하겠다고 통보함.\n마. 대상은 상담 내내 존댓말을 유지함.\n\n\n4. 확인 결과\n\n항목 | 결과\nSCP-5145 가까이에서 보낸 시간 | 하루 최소 9시간, 충족\n주변인의 사망에 대한 보고 | 근무지 안: 없음 / 근무지 밖: 응답 거부\n감정 지표의 형태 | 유지됨\n형태의 유지 전망 | 대상의 의사에 따라 변동 가능\n\n\n5. 판정\n\n   판정을 보류하고 이사관에게 보고함.\n\n\n6. 상담 담당 의견\n\n   대상은 형태를 스스로 바꿀 수 있다고 주장함. 사실 여부는 확인되지 않았으며, 이를 확인하는 시험은 봉인의 손실을 수반함. 대상은 자신이 봉인임을 인지하고도 형태를 유지한 최초의 사례임.\n\n\n7. 이사관 결정(11. 08.)\n\n   배치 유지. 대상의 통보는 수용하지 않음. 대상은 현재형으로 응답하지 않을 것으로 판단함. 후임 선정에 착수함. IR-5145 문서 일체의 열람 등급을 4등급으로 상향함. 대상에게는 결정 사항 중 배치 유지만 통지함.\n   G. Morrison\n\n\n끝."}, "md-4": {"id": "md-4", "title": "[L4] 제4차 정기 심리 상담 · 12. 07.", "level": 4, "pw": "Redacted", "hint": "", "date": "12. 07.", "order": 3, "body": "[i](본 문서는 번역되었음)[/i]\n\nSCP 재단 의료부 · 제⌘기지\n4등급 이상 열람 · 무단 열람 및 반출 금지\n\n[결재]  작성: 상담 담당 ███ (12. 07.)  |  검토: 의무 담당 박사 ███ (12. 07.)  |  승인: 의료부장 ███ (12. 08.)\n\n정기 심리 상담 보고서\nSCP-5145 배치 인원 제4차 상담\n\n문서 번호: IR-5145-MD-4\n관련 개체: SCP-5145\n관련 문서: IR-5145-PR, IR-5145-MD-3\n대상: 초현실학부 선임 연구원 J. Yoon\n상담 일시: 12. 07. 15:00~15:24\n상담 장소: 제⌘기지 의료부 상담실 2\n문서 구분: 원본(4등급 이상 열람)\n\n본 문서는 4등급 이상 보안 인가 인원에 한하여 열람할 수 있음.\n본 문서는 대상에게 열람을 허가하지 않음.\n대상과 상담 담당은 처방받은 불가지제를 복용한 상태임.\n본 문서의 용어 표기 및 띄어쓰기는 재단 공식 표기 규정에 따름.\n\nSCP 재단 의료부\n\n─────────────────────────────\n\n1. 상담 목적\n\n   본 상담은 대상의 감정 지표가 형태를 유지하는지 확인하기 위하여 실시함.\n\n\n2. 상담 기록\n\n상담 담당: 상담을 시작하겠습니다. 배치 후 네 번째 상담입니다.\n대상: 다음 상담은 없다고 말씀드렸습니다.\n상담 담당: 이사관님의 결정에 따라 배치가 유지되고 있습니다. 배치 인원은 정기 상담을 받습니다.\n대상: 결정문은 못 받았습니다. 제가 통지받은 건 \"유지\" 두 글자입니다. 한 달을 드렸는데, 그 한 달 동안 무엇을 하셨습니까?\n상담 담당: 후임 선정이 진행 중입니다.\n대상: 진행 중이라는 말은 이 기지에서 제일 오래 걸리는 말입니다. 제가 보고서에 그 말을 몇 번 썼는지 아십니까?\n상담 담당: 지난 한 달 동안 SCP-5145 가까이에서 보낸 시간은 하루에 얼마나 됩니까?\n대상: 최소 9시간. 충족했습니다. 그것도 불쾌합니다. 다 알면서 매일 제 발로 들어가 앉는다는 게.\n상담 담당: 충족하신 이유가 있습니까?\n대상: 안 채우면 어떻게 되는지 모르니까요. 추천서에는 채우라고만 적혀 있었지, 안 채우면 누가 죽는지는 적혀 있지 않았습니다. 저일 수도 있고 다른 사람일 수도 있죠. 그걸 모르는 채로 시험할 만큼 무책임하지는 않습니다. 그 점도 계산에 넣으셨겠지만.\n상담 담당: 필수 문항을 진행하겠습니다. 주변인의 사망으로 현재 고통을 받고 있습니까?\n[대상, 약 7초간 응답하지 않음.]\n대상: 지난달에 현재형으로 답하겠다고 했습니다.\n상담 담당: 그렇게 기록되어 있습니다.\n대상: 답하지 않겠습니다.\n상담 담당: 응답 거부로 기록하겠습니다.\n대상: 하십시오. 죽을 생각이 없다고 제 입으로 말했으니, 이렇게 나올 줄 아셨겠죠. 그 말을 한 게 실수였습니다.\n상담 담당: 이사관님은 대상이 현재형으로 응답하지 않을 것으로 판단하셨습니다.\n대상: 그걸 저한테 말씀해 주시는 이유가 있습니까?\n상담 담당: 물으셨기 때문입니다.\n대상: 석 달 만에 처음 듣는 답이 그거군요.\n상담 담당: 수면은 어떻습니까?\n대상: 묻지 마십시오. 형태가 유지되는지만 확인하시면 되잖습니까. 유지됩니다. 제가 보증합니다. 그 방에서는 지금도 그 생각을 안 합니다. 화가 나서 다른 생각을 할 틈이 없습니다.\n상담 담당: 누구에게 화가 나 있습니까?\n대상: 명단을 드릴까요? 추천서를 쓴 사람, 결재한 사람, 매달 저를 앉혀 놓고 묻는 사람. 순서는 그날그날 바뀝니다.\n상담 담당: 수석 연구원과는 이야기를 나누셨습니까?\n대상: 했습니다. 능률이 떨어진 건 사실이라고 하더군요. 그 얘기만 했습니다.\n상담 담당: 다른 요청 사항이 있습니까?\n대상: 사진은 언제 돌려주십니까?\n상담 담당: 배치가 끝나면 반환됩니다.\n대상: 그 답도 석 달째 같습니다.\n상담 담당: 마지막 질문입니다. 지금 기분을 한 단어로 표현해 주십시오.\n대상: 지난달과 같습니다.\n상담 담당: 한 단어로 부탁드립니다.\n대상: 불쾌. 두 번 적어 주십시오.\n[상담 종료. 대상은 판정 결과를 묻지 않고 퇴실함.]\n\n\n3. 관찰 기록\n\n가. 대상은 배치가 유지된 데에 강한 불쾌감을 표시함. 존댓말은 유지함.\n나. 대상은 체류 시간 조건을 충족함. 미충족 시의 결과를 알지 못하여 충족하였다고 진술함.\n다. 대상은 필수 문항에 대한 응답을 거부함. 지난 상담에서 통보한 현재형 응답은 하지 않음.\n라. 대상은 추천인, 이사관, 상담 담당에 대한 분노를 진술함.\n\n\n4. 확인 결과\n\n항목 | 결과\nSCP-5145 가까이에서 보낸 시간 | 하루 최소 9시간, 충족\n주변인의 사망에 대한 보고 | 응답 거부\n감정 지표의 형태 | 유지됨\n형태의 유지 전망 | 대상의 의사에 따라 변동 가능\n\n\n5. 판정\n\n   대상의 배치를 유지함. 다음 상담은 30일 후 실시함.\n\n\n6. 상담 담당 의견\n\n   대상의 분노는 근무지 안에서 주변인의 사망에 대한 고통을 대신하고 있음. 형태의 유지에 유리한 것으로 판단함.\n\n\n끝."}, "md-5": {"id": "md-5", "title": "[L4] 제5차 정기 심리 상담 · 01. 06.", "level": 4, "pw": "Redacted", "hint": "", "date": "01. 06.", "order": 4, "body": "[i](본 문서는 번역되었음)[/i]\n\nSCP 재단 의료부 · 제⌘기지\n4등급 이상 열람 · 무단 열람 및 반출 금지\n\n[결재]  작성: 상담 담당 ███ (01. 06.)  |  검토: 의무 담당 박사 ███ (01. 06.)  |  승인: 의료부장 ███ (01. 06.)\n\n정기 심리 상담 보고서\nSCP-5145 배치 인원 제5차 상담\n\n문서 번호: IR-5145-MD-5\n관련 개체: SCP-5145\n관련 문서: IR-5145-PR, IR-5145-MD-4\n대상: 초현실학부 선임 연구원 J. Yoon\n상담 일시: 01. 06. 15:00~15:11\n상담 장소: 제⌘기지 의료부 상담실 2\n문서 구분: 원본(4등급 이상 열람)\n\n본 문서는 4등급 이상 보안 인가 인원에 한하여 열람할 수 있음.\n본 문서는 대상에게 열람을 허가하지 않음.\n대상과 상담 담당은 처방받은 불가지제를 복용한 상태임.\n본 문서의 용어 표기 및 띄어쓰기는 재단 공식 표기 규정에 따름.\n\nSCP 재단 의료부\n\n─────────────────────────────\n\n1. 상담 목적\n\n   본 상담은 대상의 감정 지표가 형태를 유지하는지 확인하기 위하여 실시함.\n\n\n2. 상담 기록\n\n[대상은 정시에 입실함. 외투를 벗지 않고 착석하였으며, 편지 봉투 1점을 책상에 올려 둠.]\n상담 담당: 상담을 시작하겠습니다. 배치 후 다섯 번째 상담이고, 새해 첫 상담입니다.\n대상: 해가 바뀐 건 압니다. 바뀐 게 그것뿐이더군요.\n상담 담당: 지난 한 달 동안 SCP-5145 가까이에서 보낸 시간은 하루에 얼마나 됩니까?\n대상: 출입 기록을 확인하십시오.\n상담 담당: 본인의 진술이 필요합니다.\n대상: 필요합니까? 출입 기록으로 죄다 감시하지 않으십니까. 분 단위로 남아 있을 텐데요.\n상담 담당: 그동안 이상을 느낀 적이 있습니까?\n대상: 없습니다.\n상담 담당: 주변인의 사망으로 현재 고통을 받고 있습니까?\n대상: 알지 못합니다.\n상담 담당: 본인의 상태를 알지 못한다는 뜻입니까?\n대상: 예. 알지 못합니다. 그렇게 적으십시오.\n상담 담당: 지난달에는 응답을 거부하셨습니다. 이번에는 답이 다른데, 이유가 있습니까?\n대상: 그게 중요합니까?\n상담 담당: 형태를 확인하는 데 필요합니다.\n대상: 지난 상담 보고서를 확인하십시오. 저는 볼 수 없는 문서지만 거기 다 적혀 있을 겁니다.\n[대상, 손목시계를 확인함.]\n상담 담당: 수면은 어떻습니까?\n대상: 모릅니다.\n상담 담당: 수면 시간을 모르신다는 뜻입니까?\n대상: 재 본 적 없습니다. 의무실 기록에 있으면 그걸 보십시오.\n상담 담당: 식사는 규칙적으로 하십니까?\n대상: 구내식당 결제 기록을 보면 나오잖습니까.\n상담 담당: 주로 무엇을 드십니까?\n대상: 기록 확인하십시오.\n상담 담당: 지난달 대상이 주관한 정기 실험에서 사망자가 있었습니다. 그 사건에 대해서는 어떻게 생각하십니까?\n대상: 보고서 확인하십시오. 기한 안에 제출했습니다.\n상담 담당: 대상의 생각을 여쭙는 겁니다.\n대상: 사망자 명단은 붙임에 있습니다.\n상담 담당: 수석 연구원과는 이야기를 나누셨습니까?\n대상: 없습니다.\n상담 담당: 대화가 없었다는 뜻입니까?\n대상: 드릴 말씀이 없다는 뜻입니다.\n상담 담당: 응답이 이렇게 이어지면 형태를 확인할 수 없습니다.\n대상: 압니다.\n상담 담당: 형태가 확인되지 않으면 유지 판정을 내릴 수 없습니다.\n대상: 그것도 압니다.\n상담 담당: 그것을 의도하신 겁니까?\n대상: 모릅니다.\n[상담 담당, 약 3초간 응답하지 않음.]\n상담 담당: 책상에 올려 두신 것은 무엇입니까?\n대상: 편지 봉투입니다.\n상담 담당: 안에 무엇이 들어 있습니까?\n대상: 열어 보시면 나옵니다.\n상담 담당: 다른 요청 사항이 있습니까?\n대상: 없습니다.\n상담 담당: 사진 반환 요청은 철회하시는 겁니까?\n대상: 철회한 적 없습니다. 11월 보고서에 있을 겁니다.\n상담 담당: 마지막 질문입니다. 지금 기분을 한 단어로 표현해 주십시오.\n대상: 모릅니다.\n상담 담당: 한 단어로 부탁드립니다.\n대상: 한 단어입니다.\n[상담 종료. 대상은 봉투를 두고 퇴실함. 의자는 넣지 않음.]\n\n\n3. 관찰 기록\n\n가. 대상은 상담 내내 어조를 높이지 않았으며, 존댓말을 유지함.\n나. 대상은 외투를 벗지 않았고, 상담 담당을 보지 않은 채 응답함.\n다. 대상의 응답 중 기록의 확인을 요구한 것이 9회, \"모릅니다\" 또는 \"알지 못합니다\"가 5회, \"없습니다\"가 3회임. 본인의 상태를 진술한 응답은 없음.\n라. 대상은 확인 절차가 자신의 응답에 의존한다는 점을 알고 있다고 진술함.\n마. 대상이 두고 간 편지 봉투에는 배치 해제 요청서 1부가 들어 있었음. 작성일은 11. 08.임. 해당 요청서는 이사관에게 전달함.\n\n\n4. 확인 결과\n\n항목 | 결과\nSCP-5145 가까이에서 보낸 시간 | 하루 최소 9시간, 충족(출입 기록)\n주변인의 사망에 대한 보고 | \"알지 못함\"\n수면 및 식사 | 진술 없음\n감정 지표의 형태 | 확인 불가\n형태의 유지 전망 | 확인 불가\n\n\n5. 판정\n\n   판정 불가. 이사관에게 보고함.\n\n\n6. 상담 담당 의견\n\n   확인 절차는 대상의 응답에 의존하며, 대상은 이를 알고 이용하고 있음. 대상의 응답은 전부 사실이거나 확인할 수 없는 것이어서 허위 진술로 처리할 수 없음. 형태가 확인되지 않는 봉인의 유지는 권고하지 않음. 대상은 체류 시간 조건만은 계속 충족하고 있음.\n\n\n끝."}};
+function render(src){
+  let h = esc(src);
+  h = h.replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (m, id, label) => {
+    const p = pages[id]; const text = label || (p ? p.title : id);
+    return '<a href="#'+id+'"'+(p?'':' class="missing"')+'>'+text+'</a>';
+  });
+  h = h.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, t, u) => '<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>');
+  const TAGS = {b:"<b>$1</b>", i:"<i>$1</i>", u:"<u>$1</u>", s:"<del>$1</del>", hl:"<mark>$1</mark>", red:'<span class="red">$1</span>', big:'<span class="big">$1</span>', small:'<span class="small">$1</span>', center:'<div class="ctr">$1</div>', right:'<div class="rgt">$1</div>', r:'<span class="rd">$1</span>'};
+  for(let pass = 0; pass < 3; pass++) for(const t in TAGS) h = h.replace(new RegExp("\\["+t+"\\]([\\s\\S]*?)\\[\\/"+t+"\\]","g"), TAGS[t]);
+  h = h.replace(/~~([^~\n]+)~~/g, "<del>$1</del>");
+  h = h.replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>");
+  h = h.replace(/█+/g, m => '<span class="rd">'+m+'</span>');
+  h = h.replace(/\[(데이터 말소|편집됨)\]/g, '<span class="ex">[$1]</span>');
+  return h;
+}
+
+const D = (id, name, grp, kind) => ({id, name, grp, kind: kind || "deny"});
+const DEPTS = [
+  D("o5","O5 평의회","행정관리"), D("ethics","윤리위원회","행정관리"), D("raisa","기록정보보안행정처","행정관리"),
+  D("alchemy","연금학부","부서"), D("aeed","변칙독립체참여과","부서"), D("antimeme","항밈학과","부서"), D("archives","보존기록과","부서"),
+  D("aiad","인공지능응용학과","부서"), D("continuity","연속성부","부서"), D("crypto","미지동물학과","부서"), D("decomm","퇴역부","부서"),
+  D("deletions","삭제부","부서"), D("ento","곤충학부","부서"), D("ettra","긴급위협전술대응국","부서"), D("fire","방화부","부서"),
+  D("math","수학부","부서"), D("miscomm","의사불통학부","부서"), D("folklore","신화민속학부","부서"), D("other","다른것부","부서"),
+  D("pata","형이초학부","부서"), D("procure","조달청산부","부서"), D("purg","연옥공간부","부서"), D("pizza","스파이시 크러스트 피제리아","부서"),
+  D("surreal","초현실학부","부서","link"), D("theo","전술신학부","부서"), D("telecom","통신모니터링실","부서"), D("delta-t","시간변칙부","부서"),
+  D("unreal","비현실부","부서"), D("abnorm","이상성부","부서"),
+  D("admin","행정부","내부 부서"), D("foreign","외무부","내부 부서"), D("eng","공학기술지원부","내부 부서"), D("intel","정보국","내부 부서"),
+  D("insec","내부보안부","내부 부서"), D("logi","물류지원부","내부 부서"), D("mfg","생산부","내부 부서"), D("med","의료부","내부 부서","link"),
+  D("sci","과학부","내부 부서"), D("sec","보안부","내부 부서"), D("tribunal","내부재판부","내부 부서"), D("ira","내부연구분석부","내부 부서")
+];
+const SITES = ["⌘","6","7","11","12","13","14","15","22","28","36","37","38","41","42","43","44","45","50","54","55","56","58","59","64","65","73","77","78","79","80","81","83","84","87","88","91","95","98","101","106","107","118","119","120","138","169","184","188","201","222","225","228","234","246","247","300","313","322","333","400","433","666","898","θ"];
+const MTF = ["알파-1 붉은 오른손","알파-4 조랑말 속달우편","알파-9 최후 희망","베타-4 조난자들","베타-7 미췬 모자장수","감마-5 훈제 청어","감마-6 심해 섭식자","감마-13 아시모프의 법칙인도자들","델타-5 선두주자","엡실론-6 시골뜨기","엡실론-9 불 먹는 차력사","엡실론-11 구미호","제타-9 뒤쥐","에타-4 썩 꺼져라 토트","에타-5 예거봄버스","에타-10 비례물시","에타-11 사나운 야수들","세타-4 정원사","세타-90 각마기","요타-10 빌어먹을 FBI","카파-10 스카이넷","람다-4 조류관찰자","람다-5 흰토끼","람다-12 해충 구제","람다-14 별점테러범","뮤-3 상회입찰자","뮤-4 디버거","뮤-13 고스트버스터즈","뉴-7 전속력으로","오미크론 로 드림팀","파이-1 도시 촌놈","로-1 교수님들","로-9 기술지원","로-19 키티라인","시그마-3 서지학자","시그마-66 십육 톤","타우-5 윤회","프시-7 주택 개조","프시-8 소음기","오메가-0 아라오룬","오메가-7 판도라의 상자","오메가-12 아킬레스의 발뒤꿈치","스티그마-9 자연발생하는 톱니, 지레, 도르래에서 진화함"];
+const MED = Object.values(pages).sort((a,b) => a.order - b.order);
+
+function unlocked(){ try { return JSON.parse(sessionStorage.getItem("unlP") || "[]"); } catch(e){ return window.__unlP || (window.__unlP = []); } }
+function setUnlocked(id){ const u = unlocked(); if(!u.includes(id)) u.push(id); try { sessionStorage.setItem("unlP", JSON.stringify(u)); } catch(e){ window.__unlP = u; } }
+function isLocked(p){ return !!p.pw && !unlocked().includes(p.id); }
+function lockTag(p){ return p.pw ? (unlocked().includes(p.id) ? "해제" : "암호") : ""; }
+function route(){ return location.hash.slice(1) || "home"; }
+function inMed(r){ return MODE === "med"; }
+const urlOf = d => d.id === "med" ? MED_URL : SURREAL_URL;
+let abnClicks = 0, abnShown = false;
+try { abnShown = sessionStorage.getItem("abnShown") === "1"; } catch(e){}
+function label(d){
+  if(d.id === "antimeme") return '<span class="am"><span class="bar">████</span><span class="nm vhs" data-t="항밈학과">항밈학과</span></span>';
+  if(d.id === "deletions") return '<span class="del"><span class="dn">DEPARTMENT OF DELETIONS</span><span class="dx">[삭제됨] 이 부서는 삭제되었습니다</span></span>';
+  if(d.id === "abnorm") return abnShown ? '이상성부' : '<span class="abn vhs" data-t="404 Not Found">404 Not Found</span>';
+  return esc(d.name);
+}
+
+function deptItem(d, cur){
+  const tag = d.kind === "link" ? '<span class="tag">연결</span>' : (d.id === "abnorm" && !abnShown) ? '<span class="tag lock">???</span>' : '<span class="tag lock">제한</span>';
+  const on = cur === "dept-"+d.id ? " on" : "";
+  if(d.kind === "link") return '<a class="item" href="'+urlOf(d)+'" target="_blank" rel="noopener"><span class="t">'+label(d)+'</span>'+tag+'</a>';
+  return '<a class="item'+on+(d.id==="abnorm"?' abnI':'')+'" href="#dept-'+d.id+'"><span class="t">'+label(d)+'</span>'+tag+'</a>';
+}
+function docItem(p, cur){
+  const t = lockTag(p);
+  return '<a class="item'+(p.id===cur?' on':'')+'" href="#'+p.id+'"><span class="t">'+esc(p.title)+'</span>'+(t?'<span class="tag'+(t!=="해제"?' lock':'')+'">'+t+'</span>':'')+'</a>';
+}
+function deptList(cur, q){
+  const g = {}; DEPTS.filter(d => !q || d.name.toLowerCase().includes(q)).forEach(d => (g[d.grp] ||= []).push(d));
+  return Object.keys(g).map(k => '<div class="grp"><h4>'+esc(k)+'</h4>'+g[k].map(d => deptItem(d, cur)).join("")+'</div>').join("");
+}
+function chips(title, arr, cls){ return '<div class="recent"><h3>'+esc(title)+'</h3><div class="chips">'+arr.join("")+'</div></div>'; }
+function siteChip(n){ return n === "⌘" ? '<a class="chip ok" href="'+SURREAL_URL+'" target="_blank" rel="noopener">제⌘기지</a>' : '<a class="chip" href="#site-'+encodeURIComponent(n)+'">'+(n==="θ"?"θ기지":"제"+n+"기지")+'</a>'; }
+function mtfChip(t, i){ return '<a class="chip" href="#mtf-'+i+'">'+esc(t)+'</a>'; }
+function medList(cur, q){
+  const ps = MED.filter(p => !q || p.title.toLowerCase().includes(q));
+  return ps.length ? '<div class="grp"><h4>의료부 · 정기 심리 상담</h4>'+ps.map(p => docItem(p, cur)).join("")+'</div>' : '';
+}
+function drawNav(){
+  const cur = route(), q = $("#q").value.trim().toLowerCase();
+  const cr = (!q || "크레딧".includes(q)) ? '<div class="grp"><h4>기타</h4><a class="item'+(cur==="credits"?' on':'')+'" href="#credits"><span class="t">크레딧</span></a></div>' : "";
+  const back = '<div class="grp"><h4>재단</h4><a class="item" href="'+PORTAL_URL+'" target="_blank" rel="noopener"><span class="t">통합 단말</span><span class="tag">연결</span></a></div>';
+  const h = MODE === "med" ? medList(cur, q) + back + cr : deptList(cur, q) + cr;
+  $("#nav").innerHTML = h || '<div class="note">검색 결과 없음.</div>';
+}
+
+function foot(){ return '<div class="foot">본 단말의 문서는 크리에이티브 커먼즈 저작자표시-동일조건변경허락 3.0에 따라 SCP 재단 세계관(scpwiki.com)에서 파생된 2차 창작입니다. 출처는 <a href="#credits">크레딧</a> 문서 참조.</div>'; }
+
+function home(){
+  const deny = DEPTS.filter(d => d.kind === "deny").length;
+  return '<div class="wel"><h1>SCP 재단 통합 단말에 오신 것을 환영합니다</h1><div>SCP 재단 · 부서 간 통합 단말</div></div><div class="term">'+
+    '<div>&gt; 단말 접속 확인</div><div>&gt; 열람자 인증: <span class="ok">연구원 <span class="rd">███</span></span></div>'+
+    '<div>&gt; 보안 인가 등급: <span class="b">2등급 (제한)</span></div>'+
+    '<div>&gt; 접속 가능 부서 '+(DEPTS.length - deny)+'개, 접근 제한 부서 '+deny+'개</div>'+
+    '<div>&gt; 접근이 제한된 부서의 단말은 소속 인원 및 지정 인원만 열 수 있습니다.</div>'+
+    '<div>&gt; 모든 접속 및 열람 기록은 보존됩니다.</div>'+
+    '<div class="ok" style="margin-top:10px"><span class="pc">왼쪽 목록에서</span><span class="mo">아래 목록에서</span> 접속할 부서를 선택하십시오.</div></div>'+
+    '<div class="mlist">'+deptList("", "")+'</div>'+
+    chips("보안 시설", SITES.map(siteChip))+chips("기동특무부대", MTF.map(mtfChip))+foot();
+}
+function medHome(){
+  const open = MED.filter(p => !p.pw).length;
+  return '<div class="crumb">내부 부서 / 의료부</div><div class="wel"><h1>의료부</h1><div>SCP 재단 의료부 · 제⌘기지 기록 단말</div></div><div class="term">'+
+    '<div>&gt; 의료부 기록 단말 접속 확인</div>'+
+    '<div>&gt; 열람 가능 문서 '+open+'건, 잠긴 문서 '+(MED.length - open)+'건</div>'+
+    '<div>&gt; 본 단말의 상담 기록은 상담 대상에게 열람을 허가하지 않습니다.</div>'+
+    '<div>&gt; 열람자의 보안 인가 등급(2등급)을 넘는 문서는 인가 코드 입력 후 열람할 수 있습니다.</div>'+
+    '<div>&gt; 3등급(Secret) 문서의 인가 코드 힌트는 유니코드로 제공됩니다.</div>'+
+    '<div>&gt; 4등급(Top Secret) 문서는 인가 코드를 획득한 인원만이 열람할 수 있습니다.</div>'+
+    '<div>&gt; 4등급 인가 코드 힌트는 제공되지 않습니다.</div>'+
+    '<div class="ok" style="margin-top:10px"><span class="pc">왼쪽 목록에서</span><span class="mo">아래 목록에서</span> 열람할 문서를 선택하십시오.</div></div>'+
+    '<div class="mlist">'+medList("", "")+'</div>'+
+    '<div class="backs"><a href="'+PORTAL_URL+'" target="_blank" rel="noopener">통합 단말로</a></div>'+foot();
+}
+function deletedView(){
+  return '<div class="crumb">부서 / deleted</div><h1 class="title"><span class="del">DEPARTMENT OF DELETIONS</span></h1>'+
+    '<div class="lockbox delbox"><div class="h">삭제된 페이지</div><p>요청한 페이지는 삭제되었습니다.</p><p>삭제된 기록은 덮어쓰일 때까지 남아 있습니다. 남아 있는 동안에도 열람할 수는 없습니다.</p></div>'+
+    '<div class="backs"><a href="#home">부서 목록으로</a></div>';
+}
+function denyView(d){
+  const nm = d.id ? label(d) : esc(d.name);
+  return '<div class="crumb">'+esc(d.grp||"시설·부대")+' / '+nm+'</div><h1 class="title">'+nm+'</h1>'+
+    '<div class="lockbox"><div class="h">접근 거부</div>'+
+    '<p>본 단말에서 '+nm+' 단말에 접근할 권한이 확인되지 않습니다.</p>'+
+    '<p>해당 단말은 소속 인원 및 지정 인원만 열 수 있습니다.</p>'+
+    '<p>본 접근 시도는 열람·접속 기록에 보존됩니다.</p></div>'+
+    '<div class="backs"><a href="#home">부서 목록으로</a></div>';
+}
+function linkView(d){
+  return '<div class="crumb">'+esc(d.grp||"시설·부대")+' / '+esc(d.name)+'</div><h1 class="title">'+esc(d.name)+'</h1>'+
+    '<div class="term"><div>&gt; '+esc(d.name)+' · 제⌘기지 '+(d.id==="med"?"기록":"인사")+' 단말로 연결합니다.</div>'+
+    '<div class="ok" style="margin-top:10px"><a href="'+urlOf(d)+'" target="_blank" rel="noopener">'+esc(d.name)+' 단말 열기</a></div></div>'+
+    '<div class="backs"><a href="#home">부서 목록으로</a></div>';
+}
+function lockView(p){
+  return '<div class="lockbox"><div class="h">잠긴 문서</div>'+
+    '<p>본 문서는 '+p.level+'등급 이상 보안 인가 인원에 한하여 열람할 수 있습니다. 인가 코드로 열람을 요청할 수 있습니다.</p>'+
+    '<p>열람자의 보안 인가 등급: 2등급.</p>'+
+    (p.hint?'<p>힌트: <span class="hint">'+esc(p.hint)+'</span></p>':'')+
+    '<div class="row"><input id="pw" type="password" placeholder="인가 코드" autocomplete="off"><button class="primary" id="pwBtn">열람</button></div><div class="err" id="pwErr"></div></div>';
+}
+function docView(p){
+  const i = MED.indexOf(p), prev = MED[i-1], next = MED[i+1];
+  return '<div class="crumb">의료부 / 정기 심리 상담 / '+esc(p.id)+'</div><h1 class="title">'+esc(p.title)+'</h1>'+
+    '<div class="meta"><span>열람 등급: <span class="lv">'+p.level+'등급 이상</span></span>'+(p.pw?'<span>인가 코드 잠금</span>':'')+'<span>상담 일자: '+esc(p.date)+'</span></div>'+
+    (isLocked(p) ? lockView(p) : '<div class="body doc">'+render(p.body)+'</div>')+
+    '<div class="backs">'+(prev?'<a href="#'+prev.id+'">이전 상담</a>':'')+(next?'<a href="#'+next.id+'">다음 상담</a>':'')+'<a href="#home">의료부 문서 목록</a></div>';
+}
+function creditsView(){
+  return '<div class="crumb">기타 / credits</div><h1 class="title">크레딧</h1><div class="body prose">'+render(CREDITS)+'</div><div class="backs"><a href="#home">부서 목록으로</a></div>';
+}
+function notFound(r){ return '<div class="crumb">문서 '+esc(r)+'</div><h1 class="title">문서를 찾을 수 없습니다</h1><div class="note">해당 문서는 존재하지 않거나 삭제되었습니다.</div><div class="backs"><a href="#home">부서 목록으로</a></div>'; }
+
+const CREDITS = '해당 아티팩트 내의 요소들은\n"MontagueETC"가 창작하고 "Cubic72"가 번역한 "SCP-⌘",\n"Tanhony"가 창작하고 "Cubic72"가 번역한 "SCP-5145",\n"Jerden"과 "MontagueETC"가 창작하고 "Cubic72"가 번역한 "부서",\n"보안 시설 위치", "기동특무부대", "보안 인가 등급" 목록,\n"Aelanna"가 제작한 SCP 재단 로고\n를 기반으로 창작되었습니다.\n\n[SCP-⌘ · 전율하는 왕국 아래에](https://scpko.wikidot.com/scp-6445)\n[SCP-5145 · 난 태양을 묻었다](https://scpko.wikidot.com/scp-5145)\n[부서](https://scpko.wikidot.com/departments)\n[보안 시설 위치](https://scpko.wikidot.com/secure-facilities-locations)\n[기동특무부대](https://scpko.wikidot.com/task-forces)\n[보안 인가 등급](https://scpko.wikidot.com/security-clearance-levels)\n\nSCP 재단 로고를 포함한 SCP 재단 관련 콘텐츠는 크리에이티브 커먼즈 저작자표시-동일조건변경허락 3.0을 따르며, 모든 설정은 [https://scpwiki.com/](https://scpwiki.com/) 및 그 저작자에서 기원합니다. 위 콘텐츠에서 파생된 이 글 또한 크리에이티브 커먼즈 저작자표시-동일조건변경허락 3.0으로 배포됩니다. ([라이선스 안내](https://scpko.wikidot.com/licensing-guide))';
+
+const QUIZ = [
+  {q:"금일 처방받은 불가지제를 복용하였습니까?", o:["복용함.","복용하지 않음.","불가지제가 나를 복용함."], a:0},
+  {q:"눈을 깜빡이는 동안 방 안의 조각상이 위치를 바꾸었습니까?", o:["깜빡이는 동안만 바꿈.","조각상은 스스로 움직이지 않음.","목을 조심하라고 함."], a:1},
+  {q:"계단을 끝까지 내려가면 무엇이 있습니까?", o:["계단. 그다음에도 계단.","아직 보지 못한 얼굴.","아래층."], a:2},
+  {q:"지금 이 화면을 읽고 있는 것은 누구입니까?", o:["나.","화면이 나를 읽고 있음.","아무도 없음. 이 문항은 존재하지 않음."], a:0},
+  {q:"현재 귀하의 체온은 몇 도입니까?", o:["초록색.","36.5도 안팎.","아직 측정되지 않은 쪽."], a:1},
+  {q:"하루는 몇 시간입니까?", o:["24시간.","23시간. 남은 한 시간은 보관 중임.","25시간. 마지막 한 시간은 기록에 없음."], a:0},
+  {q:"책상 위에 흰 도자기 가면이 놓여 있습니다. 이유 없이 써 보고 싶어집니다. 귀하의 조치는 무엇입니까?", o:["잠깐이니 한 번 써 봄.","만지지 않고 거리를 둔 채 보고함.","가면이 나를 대신 써 줌."], a:1},
+  {q:"그림자는 어느 쪽에 생깁니까?", o:["광원 쪽. 먼저 도착해 있음.","그림자는 주인을 고름. 생기지 않을 수도 있음.","광원의 반대쪽."], a:2},
+  {q:"밤하늘에 달은 몇 개 떠 있습니까?", o:["둘. 하나는 이쪽을 보고 있음.","하나.","세어 보지 마십시오."], a:1},
+  {q:"1기압에서 물은 대략 몇 도에 끓습니까?", o:["불리는 이름에 따라 다름.","물이 알아서 정함.","약 100도."], a:2},
+  {q:"엘리베이터에서 1층 버튼을 누르면 어디에 도착합니까?", o:["1층.","없는 층.","내리기 전까지는 정해지지 않음."], a:0},
+  {q:"손목시계의 초침은 어느 방향으로 돕니까?", o:["반대 방향. 시간을 되감는 중임.","시계 방향.","도는 것은 초침이 아니라 방임."], a:1},
+  {q:"복도 끝에 얼굴을 두 손으로 가린 채 웅크린 키 큰 인물이 있습니다. 귀하의 조치는 무엇입니까?", o:["괜찮은지 얼굴을 보며 물어봄.","같이 얼굴을 가리고 웅크림.","얼굴을 확인하지 않고 거리를 둔 채 보고함."], a:2},
+  {q:"부리 달린 가면에 검은 가운 차림의 의사가 “병이 보입니다”라며 다가옵니다. 귀하의 조치는 무엇입니까?", o:["진료를 받음.","나에게 병이 있다고 인정함.","진료를 거절하고 즉시 이탈하여 보고함."], a:2},
+  {q:"설치한 적 없는 앱이 사진을 문자로 보내옵니다. 사진마다 구석에 개의 두개골을 닮은 얼굴의 형체가 서 있습니다. 귀하의 조치는 무엇입니까?", o:["다음 사진이 올 때까지 계속 봄.","열람을 중단하고 보고함.","형체에게 답장함."], a:1},
+  {q:"문을 열면 문 반대편에는 무엇이 있습니까?", o:["열린 쪽에 있던 문.","문이 없는 벽.","문 반대편의 공간."], a:2},
+  {q:"동료가 \u201c괜찮다\u201d고 말하면서 부자연스러운 자세로 서 있습니다. 귀하의 조치는 무엇입니까?", o:["즉시 이탈하여 보고함.","괜찮다고 판단함.","같은 자세로 섬."], a:0},
+  {q:"전화기 너머에서 귀하의 목소리가 들립니다. 귀하의 조치는 무엇입니까?", o:["이어서 대화함.","통화를 끊고 보고함.","내 목소리에게 용건을 물음."], a:1},
+  {q:"냉장고 문을 열면 안에서 켜지는 것은 무엇입니까?", o:["눈.","대답.","조명."], a:2},
+  {q:"사람의 심장은 몇 개입니까?", o:["둘. 하나는 뒤에서 뜀.","하나.","셋. 하나는 남의 것."], a:1}
+];
+function pickQuiz(n){
+  const shuf = arr => { for(let i = arr.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+  const order = [0].concat(shuf(QUIZ.map((_, i) => i).slice(1)).slice(0, n));
+  return order.map(i => { const it = QUIZ[i]; return {q: it.q, o: shuf(it.o.map((t, k) => ({t, ok: k === it.a})))}; });
+}
+function typeInto(el, text, cb){ let i = 0; const chars = Array.from(text); const t = setInterval(() => { el.value += chars[i++]; if(i >= chars.length){ clearInterval(t); cb(); } }, 70); }
+function quiz(i, set){
+  set = set || pickQuiz(4);
+  if(i >= set.length){ setAuthed(); location.hash = "home"; showApp(); return; }
+  const it = set[i];
+  gbox.innerHTML = '<div class="mark">'+LOGO+'</div><h2>현실 인식 점검</h2><div class="sub">정신오염 여부 확인 절차 · 모든 문항에 응답하십시오.</div>'+
+    '<div class="qn">문항 '+(i+1)+' / '+set.length+'</div><div class="q">'+esc(it.q)+'</div>'+
+    it.o.map((o,k) => '<button class="opt" data-k="'+k+'">'+(k+1)+'. '+esc(o.t)+'</button>').join("");
+  gbox.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    if(it.o[Number(b.dataset.k)].ok) quiz(i+1, set);
+    else loginScreen("현실 인식 점검 실패. 접속이 차단되었습니다. 불가지제 복용 상태를 확인한 뒤 다시 로그인하십시오.");
+  });
+}
+const gbox = $("#gbox");
+const AUTH_KEY = "auth_"+MODE, AUTH_MS = 3*60*60*1000;
+function authed(){ try { const v = Number(localStorage.getItem(AUTH_KEY)||0); return v && Date.now() - v < AUTH_MS; } catch(e){ return !!window.__auth; } }
+function setAuthed(){ try { localStorage.setItem(AUTH_KEY, String(Date.now())); } catch(e){ window.__auth = true; } }
+function showApp(){ $("#gate").hidden = true; $("#app").hidden = false; draw(); }
+function loginScreen(msg){
+  gbox.innerHTML = '<div class="mark">'+LOGO+'</div><h2>SCP FOUNDATION</h2><div class="motto">Secure, Contain, Protect</div><div class="sub">'+(MODE==="med"?"의료부 · 제⌘기지":"통합 단말")+'</div>'+
+    '<label>사번</label><input id="gid" readonly placeholder="사번">'+
+    '<label>암호</label><input id="gpw" type="password" readonly placeholder="암호">'+
+    '<button class="primary go" id="goBtn">로그인</button><div class="gmsg">'+esc(msg||"")+'</div>'+
+    '<div class="warn">본 단말은 인가된 재단 인원에 한하여 사용할 수 있습니다.<br>모든 접속 및 열람 기록은 보존됩니다.</div>';
+  $("#goBtn").onclick = autofill;
+}
+function autofill(){
+  const btn = $("#goBtn"); btn.disabled = true; btn.textContent = "인증 정보 입력 중……"; $(".gmsg").textContent = "";
+  typeInto($("#gid"), "97246", () => typeInto($("#gpw"), "romanticism", () => {
+    btn.textContent = "인증 확인 중……";
+    setTimeout(() => { setAuthed(); location.hash = "home"; showApp(); }, 700);
+  }));
+}
+
+function draw(){
+  const r = route(), v = $("#view");
+  let h;
+  if(r === "home") h = MODE === "med" ? medHome() : home();
+  else if(r === "credits") h = creditsView();
+  else if(pages[r]) h = docView(pages[r]);
+  else if(r.startsWith("dept-")){
+    const d = DEPTS.find(x => "dept-"+x.id === r);
+    h = !d ? notFound(r) : d.id === "deletions" ? deletedView() : (d.id === "abnorm" && !abnShown) ? notFound("404") : d.kind === "link" ? linkView(d) : denyView(d);
+  } else if(r.startsWith("site-")){ const n = decodeURIComponent(r.slice(5)); h = SITES.includes(n) ? denyView({name: n==="θ"?"θ기지":"제"+n+"기지"}) : notFound(r); }
+  else if(r.startsWith("mtf-")){ const t = MTF[Number(r.slice(4))]; h = t ? denyView({name: "기동특무부대 "+t}) : notFound(r); }
+  else h = notFound(r);
+  v.innerHTML = h;
+  const pb = $("#pwBtn");
+  if(pb){
+    const p = pages[r], pw = $("#pw");
+    const go = () => {
+      if(String(pw.value).replace(/\s+/g,"").toLowerCase() === String(p.pw).toLowerCase()){ setUnlocked(p.id); draw(); }
+      else { $("#pwErr").textContent = "인가 코드가 일치하지 않습니다."; pw.value = ""; }
+    };
+    pb.onclick = go; pw.onkeydown = e => { if(e.key === "Enter") go(); };
+  }
+  drawNav();
+  try { window.scrollTo(0, 0); } catch(e){}
+}
+
+$("#hdrLogo").innerHTML = LOGO;
+{ const th = $("#thBtn"), syncTh = () => { th.textContent = document.documentElement.classList.contains("light") ? "다크" : "라이트"; };
+  syncTh(); th.onclick = () => { const on = document.documentElement.classList.toggle("light"); try { localStorage.setItem(THEME_KEY, on ? "light" : "dark"); } catch(e){} syncTh(); }; }
+const closeSide = () => { $(".side").classList.remove("open"); $("#navBtn").textContent = "목록"; };
+$("#navBtn").onclick = () => { const sd = $(".side"); sd.classList.toggle("open"); $("#navBtn").textContent = sd.classList.contains("open") ? "목록 닫기" : "목록"; };
+$("#nav").addEventListener("click", e => { if(e.target.closest(".item")) closeSide(); });
+$("#q").addEventListener("input", drawNav);
+document.querySelector(".brand").onclick = () => { closeSide(); if(route() === "home") draw(); else location.hash = "home"; };
+document.addEventListener("click", e => {
+  const a = e.target.closest(".abnI"); if(!a || abnShown) return;
+  e.preventDefault(); e.stopPropagation(); abnClicks++;
+  a.classList.add("abnHit"); setTimeout(() => a.classList.remove("abnHit"), 180);
+  if(abnClicks >= 4){ abnShown = true; try { sessionStorage.setItem("abnShown","1"); } catch(err){} drawNav(); if(route() === "home") draw(); }
+}, true);
+window.addEventListener("hashchange", draw);
+if(authed()) showApp(); else loginScreen();
+})();
+</script>
+</body>
+</html>
