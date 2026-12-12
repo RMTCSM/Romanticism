@@ -273,7 +273,7 @@ html.light #rtTip{background:#f6f6f6;color:var(--text)}
 <header class="top">
   <div class="brand"><div class="mark" id="hdrLogo"></div><div><b>SCP FOUNDATION</b><br><span>통합 단말 · 부서 간 열람</span></div></div>
   <button class="navbtn" id="navBtn">목록</button>
-  <div class="whobar"><button type="button" class="personnel-trigger device-info" id="personnelTrigger"><span>방화부 연구 팀장 윤정한</span><span>보안인가 4등급 열람모드</span></button></div>
+  <div class="whobar"><button type="button" class="personnel-trigger device-info" id="personnelTrigger"><span>열람자: 방화부 연구 팀장 윤정한</span><span>보안 인가: Class B · Level 4</span></button></div>
 </header>
 <div class="wrap">
   <aside class="side">
@@ -762,8 +762,8 @@ if(RESTRICTED_MODE){
   // and the device's higher clearance in the original upper-right personnel slot.
   const trigger = $("#personnelTrigger");
   trigger.classList.add("restricted-info");
-  trigger.innerHTML = '<span>IDENTITY: SCP-97246 (&quot;Andrea&quot;)</span><span>CLEARANCE: LV 5 · THAUMIEL</span>';
-  trigger.setAttribute("aria-label", "Identity: SCP-97246 (Andrea) · Clearance: Level 5, Thaumiel · Open personnel information");
+  trigger.innerHTML = '<span>열람자: SCP-97246 (&quot;Andrea&quot;)</span><span>보안 인가: Thaumiel · Level 5</span>';
+  trigger.setAttribute("aria-label", "열람자: SCP-97246 (Andrea) · 보안 인가: Thaumiel · Level 5 · 직원 정보 열기");
   // Keep the department return control in the left navigation column.
   const side = document.querySelector(".side");
   const nav = document.getElementById("nav");
