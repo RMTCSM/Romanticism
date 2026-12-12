@@ -748,7 +748,7 @@ personnelForm.onsubmit = e => {
   if(validPersonnelCredentials(id, pw)){
     personnelForm.hidden = true;
     personnelRecord.hidden = false;
-    personnelRecord.innerHTML = '<div class="acc-sec">AUTHENTICATED EMPLOYEE RECORD</div><div class="acc-row"><span>성명</span><b>윤정한</b></div><div class="acc-row"><span>소속</span><b>방화부 (Fire Suppression Department)</b></div><div class="acc-row"><span>직위</span><b>연구팀장</b></div><div class="acc-row"><span>사번</span><b>9724665771</b></div><div class="acc-row"><span>계정 상태</span><b>인증됨</b></div><div class="acc-row"><span>보안 인가</span><b>3등급</b></div><div class="acc-note">일반 직원용 인사 기록입니다. 제한 신원 및 별도 변칙성 기록은 이 화면에 표시되지 않습니다.</div><div class="mrow"><button type="button" id="personnelDone">닫기</button></div>';
+    personnelRecord.innerHTML = '<div class="acc-sec">AUTHENTICATED EMPLOYEE RECORD</div><div class="acc-row"><span>성명</span><b>윤정한(J. Yoon)</b></div><div class="acc-row"><span>소속</span><b>방화부 (Fire Suppression Department)</b></div><div class="acc-row"><span>직위</span><b>연구 팀장</b></div><div class="acc-row"><span>인원 등급</span><b>Class B</b></div><div class="acc-row"><span>사번</span><b>9724665771</b></div><div class="acc-row"><span>내선번호</span><b>12011</b></div><div class="acc-row"><span>이메일</span><b>9724665771@f5.si</b></div><div class="acc-row"><span>계정 상태</span><b>인증됨</b></div><div class="acc-row"><span>보안 인가</span><b>4등급</b></div><div class="acc-note">일반 직원용 인사 기록입니다. 제한 신원 및 별도 변칙성 기록은 이 화면에 표시되지 않습니다.</div><div class="mrow"><button type="button" id="personnelDone">닫기</button></div>';
     $("#personnelDone").onclick = () => { personnelModal.hidden = true; };
   } else {
     $("#personnelMsg").textContent = "인증 실패. 사번 또는 암호를 확인하십시오.";
