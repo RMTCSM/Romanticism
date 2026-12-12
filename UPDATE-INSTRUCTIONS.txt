@@ -1,0 +1,46 @@
+ROMANTICISM — SEPARATE RESEARCHER / SCP DOCUMENT ARCHIVES
+
+Replace these four files in your existing ~/Desktop/Romanticism folder:
+  - index.html
+  - index-1.html
+  - documents.html
+  - wiki-server.js
+
+Keep your existing `documents/` folder and `documents.json` file.
+Do not delete the old `documents/` folder: on the first start with this server,
+legacy Markdown records are copied into the new archive folders according to
+saved originPortal metadata. Records with no origin metadata go to Researcher.
+The legacy source files are left untouched as a backup. If there are no legacy
+Markdown files, documents.json is used as a one-time starter import.
+
+NEW STORAGE
+  - documents-researcher/  — white Researcher archive
+  - documents-scp/         — black SCP archive
+These folders are created automatically by wiki-server.js. Each archive has
+its own index, save/delete operations, import, and export.
+
+SHARE TO SCP ARCHIVE
+  1. Open the white Researcher portal and enter its document archive.
+  2. Open or create a document and edit it.
+  3. Use the SHARE TO SCP ARCHIVE button at the top of the editor.
+  4. The current form is saved to the Researcher archive, then a separate copy
+     is created in the SCP archive with its black appearance.
+  5. If the SCP archive already contains the same document ID, you will be
+     asked before that SCP copy is replaced. The Researcher original is kept.
+
+Saving a document in the Researcher archive does not add it to the SCP archive.
+Saving a document in the SCP archive does not add it to the Researcher archive.
+Only the explicit SHARE TO SCP ARCHIVE action makes a cross-archive copy.
+
+INSTALL / RESTART
+  1. Stop the local wiki server in VS Code Terminal with Ctrl+C.
+  2. Replace the four files above.
+  3. Start the server from the Romanticism folder:
+       node wiki-server.js
+  4. Refresh the portal in Safari.
+
+EXPORTS
+The archive export buttons create separate files:
+  - documents-researcher.json
+  - documents-scp.json
+Import from an archive page writes only into that page's archive.

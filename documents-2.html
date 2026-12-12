@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCP FOUNDATION · RECORDS ARCHIVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0909;--panel:#121010;--panel2:#181414;--line:#2b2223;--line2:#3d2f31;--text:#e6dfdc;--muted:#8f8582;--dim:#5f5654;--red:#a52a3f;--redbg:#2a1217;--green:#80bd94;--mono:Montserrat,"Noto Sans KR",sans-serif;--sans:"Noto Sans KR",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px var(--sans)}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:transparent;border:1px solid var(--line2);border-radius:4px;padding:8px 11px}button:hover{border-color:var(--red)}button.primary{background:var(--red);border-color:var(--red);color:#fff}button.danger{color:#e48090;border-color:#74303d}button:disabled{opacity:.45;cursor:not-allowed}input,select,textarea{width:100%;background:#0e0c0c;border:1px solid var(--line2);border-radius:4px;padding:9px 10px;font-size:12px}input:focus,textarea:focus,select:focus,[contenteditable=true]:focus{outline:1px solid var(--red);border-color:var(--red)}textarea{min-height:180px;resize:vertical;line-height:1.7;font-family:ui-monospace,monospace}
+.top{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 24px;border-bottom:1px solid var(--line);background:#0d0b0b;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:12px;font:700 12px var(--mono);letter-spacing:.08em;cursor:pointer;user-select:none}.brand:hover{color:#fff}.seal{width:30px;height:30px;border:1px solid #8f2939;border-radius:50%;display:grid;place-items:center;color:#c75a6b;font-size:17px;flex:none}.brand small{display:block;color:var(--muted);font:9px var(--mono);margin-top:3px;letter-spacing:.12em}.top-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.top-actions button{font:10px var(--mono);letter-spacing:.04em}
+.layout{max-width:1600px;margin:auto;padding:24px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px}.side{border-right:1px solid var(--line);padding-right:18px;min-height:calc(100vh - 110px)}.eyebrow{font:10px var(--mono);letter-spacing:.14em;color:var(--dim)}.side h2{font-size:14px;margin:8px 0 16px}.search{margin-bottom:8px}.doc-list{display:grid;gap:4px;max-height:calc(100vh - 330px);overflow:auto;padding-right:4px}.doc-item{display:block;width:100%;text-align:left;padding:9px;border:1px solid transparent;border-radius:4px}.doc-item:hover,.doc-item.active{background:var(--panel2);border-color:var(--line2)}.doc-item b{display:block;font-size:11px;font-weight:500;line-height:1.5}.doc-item small{display:block;color:var(--muted);font:9px var(--mono);margin-top:5px}.doc-item .doc-state{color:#b76b79;margin-left:5px}.side-tools{display:grid;gap:6px;margin-top:14px}.side-tools button{font-size:10px;text-align:left}.side-foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:9px;color:var(--dim);line-height:1.7}.main{min-width:0}.crumb{font:10px var(--mono);letter-spacing:.12em;color:var(--dim);margin-bottom:12px}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}.heading h1{font-size:24px;letter-spacing:-.04em;margin:0 0 6px}.heading p{font-size:11px;color:var(--muted);margin:0;line-height:1.7}.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.tag{font:9px var(--mono);color:var(--muted);border:1px solid var(--line2);padding:4px 7px;border-radius:3px}.columns{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px}.article{min-width:0}.article-body{font-size:13px;line-height:1.9;overflow-wrap:anywhere}.article-body h1,.article-body h2,.article-body h3{line-height:1.35;margin:1.6em 0 .6em}.article-body h1{font-size:22px}.article-body h2{font-size:18px;border-bottom:1px solid var(--line);padding-bottom:8px}.article-body h3{font-size:15px;color:#d7c9c6}.article-body p{margin:0 0 1em}.article-body ul,.article-body ol{padding-left:22px}.article-body blockquote{margin:18px 0;padding:10px 15px;border-left:3px solid var(--red);background:var(--panel);color:#bdb2af}.article-body code{font:11px ui-monospace,monospace;background:var(--panel2);padding:2px 5px;border-radius:3px}.article-body pre{white-space:pre-wrap;background:var(--panel);padding:14px;border:1px solid var(--line);border-radius:4px}.article-body hr{border:0;border-top:1px solid var(--line);margin:24px 0}.article-body table{border-collapse:collapse;width:100%}.article-body td,.article-body th{border:1px solid var(--line2);padding:7px;text-align:left}.info{border:1px solid var(--line);background:var(--panel);padding:13px;border-radius:4px;height:max-content}.info h3{font:10px var(--mono);letter-spacing:.1em;color:var(--muted);margin:0 0 12px}.info-row{padding:8px 0;border-top:1px solid var(--line);font-size:10px;overflow-wrap:anywhere}.info-row span{display:block;color:var(--dim);font:9px var(--mono);margin-bottom:4px}.empty{border:1px dashed var(--line2);padding:42px 18px;text-align:center;color:var(--muted);line-height:1.8}.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.field{min-width:0}.field label{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.field.full{grid-column:1/-1}.field.check label{display:flex;align-items:center;gap:8px}.field.check input{width:auto}.section-title{font:10px var(--mono);letter-spacing:.13em;color:#b97883;margin:21px 0 9px;padding-bottom:7px;border-bottom:1px solid var(--line)}.editor-shell{border:1px solid var(--line2);background:#0e0c0c;border-radius:4px;overflow:hidden}.toolbar{display:flex;gap:4px;flex-wrap:wrap;padding:7px;border-bottom:1px solid var(--line);background:#151111}.toolbar button{min-width:28px;padding:5px 7px;font-size:10px}.toolbar .tool-label{font-size:9px}.editor-surface{min-height:360px;padding:16px;outline:none;line-height:1.8;font-size:13px;white-space:normal;overflow-wrap:anywhere}.editor-surface:empty:before{content:attr(data-placeholder);color:var(--dim)}.editor-surface h1,.editor-surface h2,.editor-surface h3{line-height:1.4}.editor-surface blockquote{border-left:3px solid var(--red);padding:5px 12px;color:#bdb2af;background:var(--panel)}.editor-surface .data-field{display:inline-block;border:1px dashed #9e5360;color:#d38d98;padding:1px 5px;border-radius:3px;font:10px var(--mono)}.editor-source{border:0;border-top:1px solid var(--line);border-radius:0;min-height:200px}.form-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:13px}.hint{font-size:9px;color:var(--dim);line-height:1.7;margin-top:6px}.lock-panel{max-width:520px;margin:45px auto;border:1px solid #74303d;background:var(--redbg);padding:22px;border-radius:5px}.lock-panel h2{font:12px var(--mono);letter-spacing:.1em;color:#e48090;margin:0 0 10px}.lock-panel p{color:var(--muted);font-size:11px;line-height:1.7}.lock-hint{border:1px solid #553039;padding:11px;margin:14px 0;font-size:11px}.lock-hint small{display:block;color:#c47b87;font:9px var(--mono);margin-bottom:6px}.notice{color:var(--muted);font-size:10px;line-height:1.7;margin-top:14px}.status{font-size:10px;color:var(--green);min-height:17px;margin-top:7px}.status.error{color:#e48090}.preview{border:1px solid var(--line);padding:14px;background:#0e0c0c;border-radius:4px;min-height:120px;max-height:380px;overflow:auto}.editor-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 9px}.editor-top h3{font-size:11px;margin:0}.metric{font:9px var(--mono);color:var(--muted)}.unicode-row{display:grid;grid-template-columns:1fr auto;gap:7px}.hidden{display:none!important}.doc-index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.doc-index-card{border:1px solid var(--line);background:var(--panel);padding:13px;border-radius:4px}.doc-index-card b{font-size:11px}.doc-index-card small{display:block;color:var(--dim);font:9px var(--mono);margin-top:6px}.doc-index-card p{font-size:10px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+@media(max-width:1000px){.layout{grid-template-columns:220px minmax(0,1fr);padding:18px 14px}.columns{grid-template-columns:1fr}.info{order:2}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.top{padding:9px 12px;align-items:flex-start}.top-actions{max-width:65%}.top-actions button{padding:6px;font-size:9px}.layout{display:block;padding:16px 12px}.side{border:0;border-bottom:1px solid var(--line);padding:0 0 14px;min-height:0;margin-bottom:18px}.doc-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:240px}.heading{display:block}.heading .form-actions{margin-top:12px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.heading h1{font-size:21px}.doc-index-grid{grid-template-columns:1fr}}
+
+/* Portal-aware archive skin: one shared record store, two portal appearances. */
+body[data-view="researcher"]{
+ color-scheme:light;
+ --bg:#f3f4f2;--panel:#ffffff;--panel2:#ecefed;--line:#d8ddda;--line2:#bfc8c2;
+ --text:#27312d;--muted:#66736c;--dim:#89958e;--red:#7c2435;--redbg:#f5e9ec;--green:#39764e;
+}
+body[data-view="researcher"]{background:var(--bg);color:var(--text)}
+body[data-view="researcher"] .top{background:#fff;border-color:var(--line);box-shadow:0 1px 5px #1d30200a}
+body[data-view="researcher"] .brand{color:#26332d}
+body[data-view="researcher"] .brand:hover{color:#7c2435}
+body[data-view="researcher"] .seal{border-color:#a6b1aa;color:#7c2435}
+body[data-view="researcher"] .layout,body[data-view="researcher"] .side{border-color:var(--line)}
+body[data-view="researcher"] .doc-item:hover,body[data-view="researcher"] .doc-item.active{background:#e9eeeb;border-color:#c8d1cb}
+body[data-view="researcher"] .doc-item .doc-state{color:#8a3445}
+body[data-view="researcher"] button{background:#fff;border-color:var(--line2);color:#344139}
+body[data-view="researcher"] button:hover{border-color:#8e3b4b;color:#6e1f30}
+body[data-view="researcher"] button.primary{background:#7c2435;border-color:#7c2435;color:#fff}
+body[data-view="researcher"] button.danger{color:#9b3447;border-color:#c78a96}
+body[data-view="researcher"] input,body[data-view="researcher"] select,body[data-view="researcher"] textarea{background:#fff;border-color:#cbd3ce;color:#26332d}
+body[data-view="researcher"] .info,body[data-view="researcher"] .doc-index-card{background:#fff;border-color:var(--line)}
+body[data-view="researcher"] .article-body h3{color:#445249}
+body[data-view="researcher"] .article-body blockquote{background:#edf1ee;color:#59675f;border-left-color:#8a3445}
+body[data-view="researcher"] .article-body code,body[data-view="researcher"] .article-body pre{background:#edf1ee;color:#35423a;border-color:var(--line)}
+body[data-view="researcher"] .editor-shell{background:#fff;border-color:#cbd3ce}
+body[data-view="researcher"] .toolbar{background:#edf0ee;border-color:var(--line)}
+body[data-view="researcher"] .editor-surface{color:#26332d;background:#fff}
+body[data-view="researcher"] .editor-surface blockquote{background:#f0f2f0;color:#56645b}
+body[data-view="researcher"] .editor-source{background:#fff;color:#26332d}
+body[data-view="researcher"] .preview{background:#fff;border-color:var(--line);color:#26332d}
+body[data-view="researcher"] .lock-panel{background:#f7ecee;border-color:#c78a96}
+body[data-view="researcher"] .lock-panel h2{color:#8c2b40}
+body[data-view="researcher"] .lock-hint{border-color:#d7adb5}
+body[data-view="researcher"] .section-title{color:#8a3445;border-color:var(--line)}
+body[data-view="researcher"] .tag{border-color:#cbd3ce;color:#657269}
+body[data-view="researcher"] .status{color:#39764e}
+body[data-view="researcher"] .status.error{color:#a52a3f}
+body[data-view="researcher"] .doc-item small,body[data-view="researcher"] .side-foot{color:#77837b}
+body[data-view="researcher"] .record-origin{color:#7c2435}
+.record-origin{font:9px var(--mono);letter-spacing:.06em;color:#c37b89;margin-left:6px}
+.origin-note{font-size:10px;color:var(--muted);line-height:1.7;margin-top:7px}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand" id="archiveBrand" title="Return to main terminal"><div class="seal">⌘</div><div>SCP FOUNDATION<small>RECORDS & INFORMATION ARCHIVE</small></div></div>
+  <div class="top-actions"><button id="mainBtn">MAIN TERMINAL</button><button id="refreshBtn">REFRESH</button><button id="importBtn">PINNED → STORAGE</button><button id="exportBtn">STORAGE → PINNED</button><button id="newBtn" class="primary">＋ NEW DOCUMENT</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div>
+</header>
+<div class="layout">
+  <aside class="side"><div class="eyebrow">ARCHIVE INDEX</div><h2>문서 보관함</h2><input id="search" class="search" placeholder="문서 검색…"><select id="categoryFilter" aria-label="Filter by category"><option value="">ALL DEPARTMENTS</option></select><label class="hint" style="display:flex;align-items:center;gap:7px;margin:7px 0"><input id="showHidden" type="checkbox" style="width:auto"> SHOW HIDDEN RECORDS</label><div id="docList" class="doc-list"></div>
+    <div class="side-tools"><button id="newSideBtn">＋ 새 문서</button><button id="snapshotBtn">고정본 → 저장소 반영</button><button id="backupBtn">저장소 → 고정본 내보내기</button></div>
+    <div class="side-foot">LOCAL ARCHIVE INSTANCE<br>Records are stored as individual Markdown files through the local helper. Rich-text records retain their formatting as sanitized HTML within the Markdown file metadata.</div>
+  </aside>
+  <main class="main"><div class="crumb">FOUNDATION INTRANET / RECORDS / <span id="crumbCurrent">INDEX</span></div><div id="content"><div class="empty">기록 색인을 불러오는 중…</div></div></main>
+</div>
+<script>
+const API='';const VIEW=new URLSearchParams(location.search).get('view')==='scp'?'scp':'researcher';document.body.dataset.view=VIEW;document.title=VIEW==='scp'?'SCP FOUNDATION · RESTRICTED RECORDS ARCHIVE':'FOUNDATION · RESEARCHER RECORDS ARCHIVE';let docs=[],current=null,editing=false,unlocked=new Set();const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function returnToPortal(){
+  // Keep the archive tied to the portal that opened it. Both targets share the same records.
+  const target=VIEW==='scp'?'index-1.html':'index.html';
+  location.href=target+'?returnHome=1#home';
+}
+$('#archiveBrand').addEventListener('click',returnToPortal);$('#mainBtn').addEventListener('click',returnToPortal);
+document.addEventListener('keydown',e=>{if(e.key!=='Backspace'||e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;e.preventDefault();e.stopPropagation();returnToPortal();},true);
+function md(src){let s=esc(src||'');s=s.replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>').replace(/^---$/gm,'<hr>');s=s.replace(/^&gt; (.*)$/gm,'<blockquote>$1</blockquote>');s=s.replace(/^\- (.*)$/gm,'<li>$1</li>');s=s.replace(/(?:<li>.*<\/li>\n?)+/g,m=>'<ul>'+m+'</ul>');s=s.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>');return s.split(/\n\s*\n/).map(x=>/^<(h[1-3]|ul|blockquote|hr)/.test(x.trim())?x:'<p>'+x.replace(/\n/g,'<br>')+'</p>').join('\n');}
+function safeRich(html){
+ const allowed=new Set(['A','B','STRONG','I','EM','U','S','DEL','MARK','SPAN','P','DIV','BR','H1','H2','H3','BLOCKQUOTE','UL','OL','LI','PRE','CODE','HR','TABLE','TBODY','THEAD','TR','TD','TH','FONT']);
+ const doc=new DOMParser().parseFromString('<div>'+String(html||'')+'</div>','text/html');
+ function clean(node){for(const child of [...node.childNodes]){if(child.nodeType===Node.TEXT_NODE)continue;if(child.nodeType!==Node.ELEMENT_NODE){child.remove();continue;}const tag=child.tagName;if(!allowed.has(tag)){child.replaceWith(...child.childNodes);continue;}for(const a of [...child.attributes]){const n=a.name.toLowerCase(),v=a.value;if(n==='href'&&tag==='A'){if(!/^(https?:\/\/|documents\.html\?(?:view=(?:researcher|scp)&)?doc=)/i.test(v))child.removeAttribute(a.name);}
+ else if(n==='target'&&tag==='A'){if(v!=='_blank'&&v!=='_self')child.removeAttribute(a.name);}
+ else if(n==='rel'&&tag==='A'){} else if(n==='class'&&tag==='SPAN'){if(!/^(data-field|redacted|record-code)$/.test(v))child.removeAttribute(a.name);}
+ else if(n==='data-field'&&tag==='SPAN'){} else if(n==='size'&&tag==='FONT'){if(!/^[1-7]$/.test(v))child.removeAttribute(a.name);} else if(n==='style'){const safe=[];for(const rule of v.split(';')){const [k,val]=rule.split(':').map(x=>(x||'').trim());if(['text-align','font-size','color','background-color'].includes(k)&&/^[#(),.%\w\s-]+$/.test(val))safe.push(k+':'+val);}if(safe.length)child.setAttribute('style',safe.join(';'));else child.removeAttribute('style');}
+ else child.removeAttribute(a.name);}
+ clean(child);
+ }}clean(doc.body);return doc.body.innerHTML;
+}
+function contentHTML(d){return d.bodyFormat==='html'?safeRich(d.body):md(d.body);}
+async function api(url,opts={}){const r=await fetch(API+url,{headers:{'Content-Type':'application/json'},...opts});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'요청을 처리하지 못했습니다.');return d;}
+async function sha256(value){const bytes=new TextEncoder().encode(value);const digest=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+function cats(){return [...new Set(docs.map(d=>d.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b));}
+function renderList(){
+ const q=$('#search').value.trim().toLowerCase(),cat=$('#categoryFilter').value,showHidden=$('#showHidden').checked;
+ const filtered=docs.filter(d=>(showHidden||!d.indexHidden)&&(!cat||d.category===cat)&&[d.title,d.id,d.category,d.classification,d.author,d.department,d.related,d.status,d.body].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ $('#docList').innerHTML=filtered.length?filtered.map(d=>`<button class="doc-item ${current===d.id?'active':''}" data-open="${esc(d.id)}"><b>${esc(d.title)} ${d.locked?'🔒':''}</b><small>${esc(d.id)} · ${esc(d.category||'GENERAL')} <span class="record-origin">${(d.originPortal||'researcher')==='scp'?'SCP / BLACK':'RESEARCHER / WHITE'}</span> <span class="doc-state">${esc(d.status||'')}</span></small></button>`).join(''):'<div class="hint">검색 결과가 없습니다.</div>';
+ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openDoc(b.dataset.open));
+}
+function refreshCategoryFilter(){const old=$('#categoryFilter').value;$('#categoryFilter').innerHTML='<option value="">ALL DEPARTMENTS</option>'+cats().map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');$('#categoryFilter').value=old;}
+function indexView(){
+ current=null;editing=false;$('#crumbCurrent').textContent='INDEX';
+ const count=docs.length,locked=docs.filter(d=>d.locked).length,pinned=docs.filter(d=>d.pinned).length;
+ $('#content').innerHTML=`<div class="heading"><div><div class="eyebrow">DOCUMENT INDEX / RECORDS MANAGEMENT</div><h1>문서 보관함</h1><p>${VIEW==='scp'?'SCP / 제한 기록 보관소 · 연구자 기록도 공유됩니다.':'연구자 기록 보관소 · SCP 단말과 문서를 공유합니다.'}</p><div class="meta"><span class="tag">${count} RECORDS</span><span class="tag">${locked} RESTRICTED</span><span class="tag">${pinned} PINNED</span><span class="tag">LOCAL EDITING ENABLED</span></div></div><div class="form-actions"><button class="primary" id="indexNewBtn">＋ NEW DOCUMENT</button></div></div><div class="empty">왼쪽 색인에서 문서를 선택하거나 <b>NEW DOCUMENT</b>를 눌러 새 기록을 작성하십시오.<br>새 기록은 로컬 보관소에 저장되며, 게시용 고정본으로 내보낼 수 있습니다.</div><div class="doc-index-grid"><div class="doc-index-card"><b>DOCUMENT AUTHORING</b><small>CREATE · EDIT · PREVIEW</small><p>서식, 보안 인가, 문서 상태, 버전과 본문 서식을 관리합니다.</p></div><div class="doc-index-card"><b>ARCHIVE SYNCHRONIZATION</b><small>PINNED ↔ STORAGE</small><p>고정본을 불러오거나 현재 보관소를 게시용 JSON으로 내보냅니다.</p></div></div>`;
+ $('#indexNewBtn').onclick=()=>editor();refreshCategoryFilter();renderList();
+}
+function openDoc(id){
+ const d=docs.find(x=>x.id===id);if(!d)return;current=id;editing=false;renderList();$('#crumbCurrent').textContent=d.id.toUpperCase();
+ if(d.locked&&!unlocked.has(id)){lockedView(d);return;}
+ const info=[['DOCUMENT ID',d.id],['ORIGIN PORTAL',(d.originPortal||'researcher')==='scp'?'SCP / BLACK':'RESEARCHER / WHITE'],['DEPARTMENT / CATEGORY',d.department||d.category],['FORMAT',d.format||'DOCUMENT'],['DATE',d.date],['CLASSIFICATION',d.classification],['STATUS',d.status||'Draft'],['VERSION',d.version||'1.0'],['AUTHOR',d.author||'—'],['REFERENCE NO.',d.refNo||'—'],['RELATED RECORDS',d.related||'—'],['ACCESS',d.locked?'ADDITIONAL PASSWORD':'STANDARD']];
+ $('#content').innerHTML=`<div class="heading"><div><div class="eyebrow">${esc(d.id.toUpperCase())}</div><h1>${esc(d.title)}</h1><p>${esc(d.department||d.category||'GENERAL')} · ${esc(d.date||'')}</p><div class="meta"><span class="tag">${esc(d.classification||'LEVEL 2 · RESTRICTED')}</span><span class="tag">${esc(d.status||'Draft')}</span>${d.locked?'<span class="tag">PASSWORD PROTECTED</span>':''}${d.pinned?'<span class="tag">PINNED</span>':''}</div></div><div class="form-actions"><button id="editBtn">EDIT</button><button id="backBtn">INDEX</button></div></div><div class="columns"><article class="article record-appearance-${(d.appearance||(d.originPortal==='scp'?'dark':'light'))}"><div class="article-body">${contentHTML(d)}</div></article><aside class="info"><h3>DOCUMENT INFORMATION</h3>${info.map(x=>`<div class="info-row"><span>${esc(x[0])}</span>${esc(x[1]??'')}</div>`).join('')}</aside></div>`;
+ $('#editBtn').onclick=()=>editor(d);$('#backBtn').onclick=indexView;
+}
+function lockedView(d){
+ $('#content').innerHTML=`<div class="heading"><div><div class="eyebrow">${esc(d.id.toUpperCase())}</div><h1>${esc(d.title)}</h1><p>${esc(d.category)} · ${esc(d.date)}</p><div class="meta"><span class="tag">${esc(d.classification)}</span><span class="tag">RESTRICTED</span></div></div><button id="backBtn">INDEX</button></div><section class="lock-panel"><h2>ADDITIONAL AUTHORIZATION REQUIRED</h2><p>이 문서는 별도 암호가 설정되어 있습니다. 열람 권한을 확인하십시오.</p><div class="lock-hint"><small>PASSWORD HINT</small>${esc(d.hint||'제공된 힌트 없음')}</div><input id="unlockPw" type="password" placeholder="문서 암호 입력"><div class="form-actions"><button class="primary" id="unlockBtn">AUTHENTICATE</button></div><div class="status" id="unlockStatus"></div></section>`;
+ $('#backBtn').onclick=indexView;const go=async()=>{try{let ok=false;try{const r=await api('/api/unlock/'+encodeURIComponent(d.id),{method:'POST',body:JSON.stringify({password:$('#unlockPw').value})});ok=!!r.ok;}catch(apiError){ok=!!d.passwordHash&&await sha256($('#unlockPw').value)===d.passwordHash;}if(ok){unlocked.add(d.id);openDoc(d.id);}else{$('#unlockStatus').textContent='인증 실패. 암호를 확인하십시오.';$('#unlockStatus').className='status error';$('#unlockPw').value='';}}catch(e){$('#unlockStatus').textContent=e.message;$('#unlockStatus').className='status error';}};
+ $('#unlockBtn').onclick=go;$('#unlockPw').onkeydown=e=>{if(e.key==='Enter')go();};
+}
+function editor(d={}){
+ editing=true;current=d.id||null;$('#crumbCurrent').textContent='EDITOR';
+ const defaultOrigin=d.originPortal||(VIEW==='scp'?'scp':'researcher');
+ const defaultCategory=d.category||(defaultOrigin==='scp'?'SCP':'FSD');
+ const sourceBody=d.bodyFormat==='html'?safeRich(d.body):md(d.body||'');
+ $('#content').innerHTML=`<div class="heading"><div><div class="eyebrow">RECORD AUTHORING / DOCUMENT CONTROL</div><h1>${d.id?'문서 편집':'새 문서 작성'}</h1><p>문서 메타데이터와 본문을 편집하고, 미리보기 후 로컬 보관소에 저장합니다.</p></div><button id="cancelBtn">CANCEL</button></div>
+ <form id="docForm"><div class="section-title">DOCUMENT METADATA</div><div class="form-grid">
+ <div class="field"><label>DOCUMENT ID</label><input name="id" required pattern="[a-z0-9][a-z0-9-]{0,63}" placeholder="fsd-incident-001" value="${esc(d.id||'')}" ${d.id?'readonly':''}></div>
+ <div class="field"><label>DOCUMENT TITLE</label><input name="title" required value="${esc(d.title||'')}" placeholder="문서 제목"></div>
+ <div class="field"><label>UPLOAD FROM / DEFAULT APPEARANCE</label><select name="originPortal" id="originPortal"><option value="researcher" ${defaultOrigin==='researcher'?'selected':''}>RESEARCHER · WHITE (SHARED TO SCP)</option><option value="scp" ${defaultOrigin==='scp'?'selected':''}>SCP · BLACK (SHARED ARCHIVE)</option></select><div class="origin-note">Both portals use the same archive. The selected origin is saved with this record.</div></div>
+ <div class="field"><label>DEPARTMENT / CATEGORY</label><input name="category" id="docCategory" value="${esc(defaultCategory)}" placeholder="FSD / SCP / MTF / MED"></div>
+ <div class="field"><label>DOCUMENT FORMAT</label><select name="format"><option ${(!d.format||d.format==='DOCUMENT')?'selected':''} value="DOCUMENT">DOCUMENT (FIXED COPY)</option><option ${d.format==='FORM'?'selected':''} value="FORM">FORM / TEMPLATE</option><option ${d.format==='TRANSCRIPT'?'selected':''} value="TRANSCRIPT">INTERVIEW / TRANSCRIPT</option><option ${d.format==='REPORT'?'selected':''} value="REPORT">INCIDENT REPORT</option></select></div>
+ <div class="field"><label>ACCESS / CLEARANCE</label><select name="classification">${['LEVEL 1 · UNRESTRICTED','LEVEL 2 · RESTRICTED','LEVEL 3 · CONFIDENTIAL','LEVEL 3+ · CONFIDENTIAL','LEVEL 4 · SECRET','LEVEL 5 · TOP SECRET','THAUMIEL'].map(v=>`<option ${d.classification===v?'selected':''}>${v}</option>`).join('')}</select></div>
+ <div class="field"><label>DATE</label><input name="date" type="date" value="${esc(d.date||new Date().toISOString().slice(0,10))}"></div>
+ <div class="field"><label>REFERENCE NUMBER</label><input name="refNo" type="number" min="0" value="${esc(d.refNo??'')}"></div>
+ <div class="field"><label>DOCUMENT STATUS</label><select name="status">${['Draft','Pending Review','Approved','Closed','Archived'].map(v=>`<option ${((d.status||'Draft')===v)?'selected':''}>${v}</option>`).join('')}</select></div>
+ <div class="field"><label>VERSION / REVISION</label><input name="version" value="${esc(d.version||'1.0')}" placeholder="1.0 / REV. 02"></div>
+ <div class="field"><label>AUTHOR / RESPONSIBLE OFFICER</label><input name="author" value="${esc(d.author||'윤정한')}" placeholder="Name / personnel ID"></div>
+ <div class="field"><label>RESPONSIBLE DEPARTMENT</label><input name="department" value="${esc(d.department||defaultCategory)}" placeholder="Fire Suppression Department / SCP"></div>
+ <div class="field"><label>RELATED RECORDS / FILES</label><input name="related" value="${esc(d.related||'')}" placeholder="IR-REPORT-001; SCP-XXXX"></div>
+ <div class="field full"><label>RECORD NOTE / INTERNAL ROUTING</label><input name="note" value="${esc(d.note||'')}" placeholder="Internal routing, handling note, or source note"></div>
+ <div class="field check"><label><input type="checkbox" name="locked" id="lockedCheck" ${d.locked?'checked':''}> PASSWORD-PROTECT THIS RECORD</label></div>
+ <div class="field check"><label><input type="checkbox" name="pinned" id="pinnedCheck" ${d.pinned?'checked':''}> MARK AS PINNED / FIXED COPY</label></div>
+ <div class="field check"><label><input type="checkbox" name="indexHidden" id="indexHiddenCheck" ${d.indexHidden?'checked':''}> HIDE FROM GENERAL ARCHIVE INDEX</label></div>
+ <div class="field"><label>PAGE PASSWORD</label><input name="password" type="password" placeholder="${d.locked?'Leave blank to keep existing password':'Set password when lock is enabled'}"></div>
+ <div class="field"><label>PASSWORD HINT</label><input name="hint" value="${esc(d.hint||'')}" placeholder="Password hint"></div>
+ </div>
+ <div class="section-title">UNICODE / RECORD IDENTIFIER</div><div class="form-grid"><div class="field full"><label>HUMAN-READABLE IDENTIFIER</label><div class="unicode-row"><input id="unicodeInput" value="${esc(d.unicodeSource||d.id||'')}" placeholder="Enter a phrase or code"><button type="button" id="unicodeBtn">HUMAN CODE → UNICODE HINT</button></div><div class="hint" id="unicodeHint">${esc(d.unicodeHint||'')}</div><input type="hidden" name="unicodeSource" id="unicodeSource"><input type="hidden" name="unicodeHintValue" id="unicodeHintValue"></div></div>
+ <div class="section-title">DOCUMENT BODY</div><div class="editor-shell"><div class="toolbar" role="toolbar" aria-label="Document formatting">
+ <button type="button" data-cmd="bold"><b>B</b></button><button type="button" data-cmd="italic"><i>I</i></button><button type="button" data-cmd="underline"><u>U</u></button><button type="button" data-cmd="strikeThrough"><s>S</s></button><button type="button" data-cmd="hiliteColor" data-value="#61202d" class="tool-label">강조</button><button type="button" data-cmd="formatBlock" data-value="blockquote" class="tool-label">인용</button><button type="button" data-cmd="fontSize" data-value="4" class="tool-label">크게</button><button type="button" data-cmd="fontSize" data-value="2" class="tool-label">작게</button><button type="button" data-cmd="justifyCenter" class="tool-label">가운데</button><button type="button" data-cmd="justifyRight" class="tool-label">오른쪽</button><button type="button" data-cmd="justifyFull" class="tool-label">양쪽</button><button type="button" data-cmd="insertUnorderedList">• 목록</button><button type="button" data-cmd="insertOrderedList">1. 목록</button><button type="button" id="insertCodeBtn">CODE</button>
+ <button type="button" id="insertFieldBtn" class="tool-label">[데이터 필드]</button><button type="button" id="sourceToggleBtn" class="tool-label">[편집창]</button><button type="button" id="docLinkBtn" class="tool-label">[문서 링크]</button><button type="button" id="externalLinkBtn" class="tool-label">[외부 링크]</button>
+ </div><div id="richEditor" class="editor-surface" contenteditable="true" spellcheck="true" data-placeholder="문서 본문을 입력하십시오.">${sourceBody}</div><textarea id="sourceEditor" class="editor-source hidden" spellcheck="false" aria-label="HTML source"></textarea></div>
+ <div class="form-actions"><button type="button" id="spellBtn">맞춤법 검사</button><button type="button" id="wordCountBtn">단어 수 / 글자 수</button><button type="button" id="previewBtn">PREVIEW</button><span class="metric" id="wordCount">0 WORDS · 0 CHARACTERS</span></div><div class="status" id="saveStatus" aria-live="polite"></div>
+ <div id="previewWrap" class="hidden"><div class="editor-top"><h3>PREVIEW</h3><span class="metric">RENDERED DOCUMENT</span></div><div class="preview article-body" id="preview"></div></div>
+ <div class="form-actions"><button class="primary" type="submit">SAVE DOCUMENT</button><button type="button" id="cancelBottomBtn">CANCEL</button>${d.id?'<button type="button" class="danger" id="deleteBtn">DELETE</button>':''}</div></form>`;
+ const editorEl=$('#richEditor'),sourceEl=$('#sourceEditor'),status=$('#saveStatus');let sourceMode=false;
+ $('#originPortal').addEventListener('change',e=>{if(!d.id){const cat=$('#docCategory');if(cat.value==='FSD'||cat.value==='SCP'||!cat.value.trim())cat.value=e.target.value==='scp'?'SCP':'FSD';}});
+ $('#cancelBtn').onclick=$('#cancelBottomBtn').onclick=()=>d.id?openDoc(d.id):indexView();
+ function currentHTML(){return safeRich(sourceMode?sourceEl.value:editorEl.innerHTML);}
+ function updateCount(){const txt=(sourceMode?sourceEl.value:editorEl.innerText||'').trim();const words=txt?txt.split(/\s+/).length:0;$('#wordCount').textContent=`${words} WORDS · ${txt.length} CHARACTERS`;}
+ function markChanged(){status.textContent='UNSAVED CHANGES';status.className='status';updateCount();try{localStorage.setItem('romanticismArchiveDraft:'+ (d.id||'new'),JSON.stringify({html:currentHTML(),time:Date.now(),title:$('[name="title"]').value}));}catch(e){}}
+ editorEl.addEventListener('input',markChanged);sourceEl.addEventListener('input',markChanged);
+ document.querySelector('.toolbar').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault();});
+ document.querySelectorAll('[data-cmd]').forEach(btn=>btn.onclick=()=>{editorEl.focus();const cmd=btn.dataset.cmd;document.execCommand(cmd,false,btn.dataset.value||null);markChanged();});
+ $('#insertCodeBtn').onclick=()=>{editorEl.focus();document.execCommand('insertHTML',false,'<pre><code>CODE BLOCK</code></pre><p><br></p>');markChanged();};
+ $('#insertFieldBtn').onclick=()=>{const name=prompt('Data field name (e.g. SCP-ID, INCIDENT-DATE):');if(!name)return;editorEl.focus();document.execCommand('insertHTML',false,`<span class="data-field" data-field="${esc(name)}">[FIELD: ${esc(name)}]</span>&nbsp;`);markChanged();};
+ $('#docLinkBtn').onclick=()=>{const id=prompt('Document ID to link to:');if(!id)return;const d2=docs.find(x=>x.id===id);const label=d2?d2.title:id;editorEl.focus();document.execCommand('insertHTML',false,`<a href="documents.html?view=${VIEW}&doc=${encodeURIComponent(id)}">${esc(label)}</a>`);markChanged();};
+ $('#externalLinkBtn').onclick=()=>{const url=prompt('External URL (https://…):');if(!url)return;if(!/^https?:\/\//i.test(url)){alert('Only http:// or https:// links are allowed.');return;}const label=prompt('Link label:',url)||url;editorEl.focus();document.execCommand('insertHTML',false,`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`);markChanged();};
+ $('#sourceToggleBtn').onclick=()=>{sourceMode=!sourceMode;if(sourceMode){sourceEl.value=editorEl.innerHTML;sourceEl.classList.remove('hidden');editorEl.classList.add('hidden');$('#sourceToggleBtn').textContent='[시각 편집]';sourceEl.focus();}else{editorEl.innerHTML=safeRich(sourceEl.value);sourceEl.classList.add('hidden');editorEl.classList.remove('hidden');$('#sourceToggleBtn').textContent='[편집창]';editorEl.focus();}updateCount();};
+ $('#unicodeBtn').onclick=()=>{const v=$('#unicodeInput').value||'';const hint=[...v].map(ch=>'U+'+ch.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')).join(' ');$('#unicodeHint').textContent=hint||'No characters entered.';$('#unicodeSource').value=v;$('#unicodeHintValue').value=hint;};
+ $('#spellBtn').onclick=()=>{editorEl.setAttribute('spellcheck','true');editorEl.focus();status.textContent='Browser spell-check is enabled for this editor. Underlined words depend on your browser language settings.';status.className='status';};
+ $('#wordCountBtn').onclick=updateCount;
+ $('#previewBtn').onclick=()=>{$('#preview').innerHTML=currentHTML();$('#previewWrap').classList.toggle('hidden');};
+ $('#docForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const payload=Object.fromEntries(f.entries());payload.body=currentHTML();payload.bodyFormat='html';payload.originPortal=$('#originPortal').value||VIEW;payload.appearance=payload.originPortal==='scp'?'dark':'light';payload.locked=$('#lockedCheck').checked;payload.pinned=$('#pinnedCheck').checked;payload.indexHidden=$('#indexHiddenCheck').checked;payload.unicodeSource=$('#unicodeSource').value||$('#unicodeInput').value;payload.unicodeHint=$('#unicodeHintValue').value||$('#unicodeHint').textContent;payload.refNo=payload.refNo||'';try{await api('/api/doc',{method:'POST',body:JSON.stringify(payload)});try{localStorage.removeItem('romanticismArchiveDraft:'+(d.id||'new'));}catch(err){}await loadDocs();openDoc(payload.id);}catch(err){status.textContent=err.message+' · Ensure the local wiki server is running.';status.className='status error';}};
+ if(d.id)$('#deleteBtn').onclick=async()=>{if(!confirm('이 문서를 삭제할까요?'))return;try{await api('/api/doc/'+encodeURIComponent(d.id),{method:'DELETE'});await loadDocs();indexView();}catch(e){status.textContent=e.message;status.className='status error';}};
+ $('#unicodeInput').addEventListener('input',()=>{$('#unicodeSource').value=$('#unicodeInput').value;});
+ updateCount();
+}
+async function loadDocs(){try{docs=await api('/api/docs');window.__archiveWritable=true;}catch(e){const r=await fetch('documents.json',{cache:'no-store'});if(!r.ok)throw e;docs=await r.json();window.__archiveWritable=false;}refreshCategoryFilter();renderList();}
+async function exportArchive(){
+ try{const r=await api('/api/export',{method:'POST',body:'{}'});const file=await fetch('documents.json',{cache:'no-store'});if(file.ok){const blob=await file.blob();const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='documents.json';a.click();URL.revokeObjectURL(a.href);}alert(`${r.count} records exported. Keep documents.json with the published site.`);}catch(e){alert('Export is available only through the local wiki server. '+e.message);}
+}
+async function importArchive(file){
+ try{const parsed=JSON.parse(await file.text());const list=Array.isArray(parsed)?parsed:(parsed.documents||[]);if(!Array.isArray(list)||!list.length)throw Error('No documents were found in this JSON file.');const r=await api('/api/import',{method:'POST',body:JSON.stringify({documents:list})});await loadDocs();indexView();alert(`${r.count} records imported into local storage.`);}catch(e){alert('Import failed: '+e.message);}
+}
+$('#exportBtn').onclick=exportArchive;$('#backupBtn').onclick=exportArchive;
+$('#importBtn').onclick=$('#snapshotBtn').onclick=()=>$('#importFile').click();
+$('#importFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)importArchive(f);e.target.value='';};
+$('#newBtn').onclick=$('#newSideBtn').onclick=()=>editor();
+$('#refreshBtn').onclick=async()=>{try{await loadDocs();indexView();}catch(e){alert(e.message);}};
+$('#search').oninput=renderList;$('#categoryFilter').onchange=renderList;$('#showHidden').onchange=renderList;
+(async()=>{try{await loadDocs();indexView();const requested=new URLSearchParams(location.search).get('doc');if(requested)openDoc(requested);}catch(e){$('#content').innerHTML=`<div class="empty"><b>LOCAL WIKI SERVER NOT RUNNING</b><br>${esc(e.message)}<br><br>VS Code terminal: <code>node wiki-server.js</code><br>Then refresh this page.</div>`;}})();
+</script>
+</body></html>
