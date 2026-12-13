@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FOUNDATION · PUBLIC RECORDS ARCHIVE</title>
+<title>문서 보관함</title>
 <style>
 :root{--bg:#f3f5f3;--panel:#fff;--panel2:#f7f8f7;--line:#d8dfda;--text:#26332d;--muted:#718078;--accent:#7c2435;--accent-soft:#f3e9ec;--shadow:0 8px 28px #15251a0b;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Arial,"Helvetica Neue",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh}body[data-view="scp"]{--bg:#0d0b0b;--panel:#151112;--panel2:#1c1718;--line:#392c2f;--text:#e8e0df;--muted:#a09491;--accent:#a52a3f;--accent-soft:#2a1217;--shadow:0 8px 28px #0005}
@@ -11,22 +11,94 @@ a{color:var(--accent)}button,input,select{font:inherit}button{cursor:pointer;bor
 </style>
 </head>
 <body data-view="researcher">
-<header class="top"><div class="brand"><div class="seal">⌘</div><div>SCP FOUNDATION<small>PUBLIC RECORDS & INFORMATION ARCHIVE</small></div></div><div class="top-right"><button id="researcherTab">RESEARCHER ARCHIVE</button><button id="scpTab">SCP ARCHIVE</button><button id="homeBtn">MAIN TERMINAL</button></div></header>
-<div class="shell"><aside class="side"><div class="eyebrow">PUBLIC INDEX / READ ONLY</div><h2 id="archiveTitle">Researcher Records</h2><input id="search" class="search" type="search" placeholder="Search public records…"><select id="category" class="filter"><option value="">ALL CATEGORIES</option></select><div class="count"><span class="pill" id="recordCount">0 RECORDS</span><span class="pill">READ ONLY</span></div><div class="doc-list" id="docList"><div class="empty-list">Loading archive…</div></div></aside>
-<main class="main"><div class="crumb">FOUNDATION / PUBLIC RECORDS / <span id="crumbView">RESEARCHER</span></div><div id="content"><div class="no-doc">Loading public records…</div></div></main></div>
-<div class="footer">PUBLIC RELEASE COPY · READ ONLY · This archive is a static publication. It does not provide access control or protect material included in its public JSON files.<br>Only records selected for publication are included. Hidden and password-protected records are excluded from public snapshots.</div>
+<header class="top"><div class="brand"><div class="seal">⌘</div><div>SCP 재단<small>문서 보관함</small></div></div><div class="top-right"><button id="homeBtn">메인 터미널</button></div></header>
+<div class="shell"><aside class="side"><div class="eyebrow">공개 색인 / 읽기 전용</div><h2 id="archiveTitle">문서 보관함</h2><input id="search" class="search" type="search" placeholder="공개 기록 검색…"><select id="category" class="filter">
+<option value="">전체 분류</option>
+<option value="보고서">보고서</option>
+<option value="붙임">붙임</option>
+<option value="무전 통신 기록">무전 통신 기록</option>
+<option value="통신 기록(이메일)">통신 기록(이메일)</option>
+<option value="기록(서술)">기록(서술)</option>
+</select><div class="count"><span class="pill" id="recordCount">0건</span><span class="pill">읽기 전용</span></div><div class="doc-list" id="docList"><div class="empty-list">보관함을 불러오는 중…</div></div></aside>
+<main class="main"><div class="crumb">재단 / 문서 보관함</div><div id="content"><div class="no-doc">공개 기록을 불러오는 중…</div></div></main></div>
+<div class="footer">공개 배포본 · 읽기 전용 · 이 보관함은 정적 공개 페이지입니다. 공개 JSON 파일에 포함된 자료에 별도의 접근 제한이나 보호 기능을 제공하지 않습니다.<br>공개 대상으로 선택된 기록만 표시됩니다. 숨김 및 암호 보호 기록은 공개 스냅샷에서 제외됩니다.</div>
 <script>
-const $=s=>document.querySelector(s), params=new URLSearchParams(location.search);let view=params.get('view')==='scp'?'scp':'researcher',docs=[],current=null;
+const $=s=>document.querySelector(s);
+let docs=[],currentKey=null;
+const DOC_CATEGORIES=['보고서','붙임','무전 통신 기록','통신 기록(이메일)','기록(서술)'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function setView(v){view=v==='scp'?'scp':'researcher';document.body.dataset.view=view;$('#archiveTitle').textContent=view==='scp'?'SCP Restricted Records':'Researcher Records';$('#crumbView').textContent=view.toUpperCase();$('#researcherTab').classList.toggle('active',view==='researcher');$('#scpTab').classList.toggle('active',view==='scp');$('#researcherTab').setAttribute('aria-pressed',String(view==='researcher'));$('#scpTab').setAttribute('aria-pressed',String(view==='scp'));const p=new URLSearchParams(location.search);p.set('view',view);if(current)p.set('doc',current);history.replaceState(null,'','?'+p.toString());load();}
-function cleanHTML(html){const parsed=new DOMParser().parseFromString(String(html||''),'text/html');const allowed=new Set(['P','BR','HR','H1','H2','H3','H4','H5','H6','STRONG','B','EM','I','U','S','DEL','UL','OL','LI','BLOCKQUOTE','PRE','CODE','TABLE','THEAD','TBODY','TR','TH','TD','DIV','SPAN','A']);const dangerous=new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','FORM','INPUT','BUTTON','TEXTAREA','SELECT','META','LINK']);function walk(parent){for(const node of [...parent.childNodes]){if(node.nodeType!==1)continue;if(dangerous.has(node.tagName)){node.remove();continue;}if(!allowed.has(node.tagName)){walk(node);node.replaceWith(...node.childNodes);continue;}for(const a of [...node.attributes]){const name=a.name.toLowerCase(),val=a.value;if(node.tagName==='A'&&name==='href'){if(!(/^(https?:\/\/|mailto:|#|documents\.html\?)/i.test(val)))node.removeAttribute(a.name);}else if(node.tagName==='A'&&['target','rel','title'].includes(name)){}else if(['colspan','rowspan'].includes(name)&&['TH','TD'].includes(node.tagName)){}else if(name==='class'&&node.tagName==='SPAN'&&/^data-field$/.test(val)){}else node.removeAttribute(a.name);}if(node.tagName==='A'&&/^https?:/i.test(node.getAttribute('href')||'')){node.setAttribute('target','_blank');node.setAttribute('rel','noopener noreferrer');}walk(node);}}walk(parsed.body);return parsed.body.innerHTML;}
-function markdown(src){let x=esc(src||'');x=x.replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>').replace(/^---$/gm,'<hr>');x=x.replace(/^&gt; (.*)$/gm,'<blockquote>$1</blockquote>').replace(/^\- (.*)$/gm,'<li>$1</li>');x=x.replace(/(?:<li>.*<\/li>\n?)+/g,m=>'<ul>'+m+'</ul>');x=x.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>');x=x.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2">$1</a>');return x.split(/\n\s*\n/).map(p=>/^<(h[1-6]|ul|blockquote|hr)/i.test(p.trim())?p:'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('\n');}
-function bodyOf(d){const src=d.body||'';return d.bodyFormat==='html'?cleanHTML(src):cleanHTML(markdown(src));}
-function filtered(){const q=$('#search').value.trim().toLowerCase(),cat=$('#category').value;return docs.filter(d=>!d.indexHidden&&d.publishPublic!==false&&!d.locked&&(!cat||(d.category||d.department||'GENERAL')===cat)&&(!q||[d.id,d.title,d.category,d.department,d.author,d.body].join(' ').toLowerCase().includes(q)));}
-function renderList(){const list=filtered();$('#recordCount').textContent=list.length+' RECORDS';$('#docList').innerHTML=list.length?list.map(d=>`<button class="doc ${current===d.id?'active':''}" data-id="${esc(d.id)}"><b>${esc(d.title||d.id)}</b><small><span>${esc(d.id)} · ${esc(d.category||d.department||'GENERAL')}</span><span>${esc(d.date||'')}</span></small></button>`).join(''):'<div class="empty-list">No public records found in this archive.</div>';$('#docList').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>open(b.dataset.id));}
-function open(id){const d=docs.find(x=>x.id===id);if(!d){current=null;$('#content').innerHTML='<div class="no-doc">The requested public record could not be found.</div>';renderList();return;}current=id;const inf=[['DOCUMENT ID',d.id],['CATEGORY',d.department||d.category||'GENERAL'],['DATE',d.date||'—'],['CLASSIFICATION',d.classification||'—'],['STATUS',d.status||'—'],['VERSION',d.version||'—'],['AUTHOR',d.author||'—'],['REFERENCE NO.',d.refNo||'—'],['RELATED RECORDS',d.related||'—']];$('#content').innerHTML=`<div class="doc-head"><div class="eyebrow">${esc(d.id.toUpperCase())} / PUBLIC COPY</div><h1>${esc(d.title||d.id)}</h1><div class="sub">${esc(d.department||d.category||'GENERAL')} · ${esc(d.date||'')}</div><div class="tags"><span class="tag">${esc(d.classification||'PUBLIC RELEASE')}</span><span class="tag">${esc(d.status||'PUBLISHED')}</span><span class="tag">READ ONLY</span></div></div><div class="body-grid"><article class="article">${bodyOf(d)}</article><aside class="info"><h3>RECORD INFORMATION</h3>${inf.map(x=>`<div class="info-row"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('')}</aside></div>`;renderList();const p=new URLSearchParams(location.search);p.set('view',view);p.set('doc',id);history.replaceState(null,'','?'+p.toString());}
-async function load(){current=null;$('#docList').innerHTML='<div class="empty-list">Loading archive…</div>';$('#content').innerHTML='<div class="no-doc">Loading public records…</div>';const file=view==='scp'?'public-documents-scp.json':'public-documents-researcher.json';try{const r=await fetch(file,{cache:'no-store'});if(!r.ok)throw Error('Snapshot not found');const data=await r.json();docs=Array.isArray(data)?data:(data.documents||[]);docs=docs.filter(d=>d&&d.id&&d.title&&!d.locked&&!d.indexHidden&&d.publishPublic!==false);const cats=[...new Set(docs.map(d=>d.category||d.department||'GENERAL'))].sort();$('#category').innerHTML='<option value="">ALL CATEGORIES</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');renderList();const requested=params.get('doc')||new URLSearchParams(location.search).get('doc');if(requested&&docs.some(d=>d.id===requested))open(requested);else if(docs.length)open(docs[0].id);else $('#content').innerHTML='<div class="no-doc"><div class="eyebrow">NO PUBLIC RECORDS</div><h2>Nothing has been published here yet.</h2><p>This archive is read-only. Published records will appear after the archive administrator exports and uploads a public snapshot.</p></div>';}catch(e){docs=[];$('#recordCount').textContent='0 RECORDS';$('#docList').innerHTML='<div class="empty-list">Public snapshot unavailable.</div>';$('#content').innerHTML='<div class="no-doc"><div class="eyebrow">ARCHIVE SNAPSHOT NOT FOUND</div><h2>Public records have not been uploaded yet.</h2><p>Upload <code>'+esc(file)+'</code> to the GitHub Pages repository root after exporting it from the local editor.</p></div>';}}
-$('#researcherTab').onclick=()=>setView('researcher');$('#scpTab').onclick=()=>setView('scp');$('#homeBtn').onclick=()=>location.href=view==='scp'?'index-1.html':'index.html';$('#search').oninput=renderList;$('#category').onchange=renderList;
-setView(view);
+function categoryOf(d){
+ const raw=String(d.documentType||d.docType||d.category||d.type||d.cat||'').trim();
+ if(DOC_CATEGORIES.includes(raw)) return raw;
+ const aliases={'report':'보고서','보고서':'보고서','attachment':'붙임','appendix':'붙임','붙임':'붙임','radio':'무전 통신 기록','radio-log':'무전 통신 기록','radio_log':'무전 통신 기록','무전 통신 기록':'무전 통신 기록','email':'통신 기록(이메일)','email-log':'통신 기록(이메일)','email_log':'통신 기록(이메일)','통신 기록(이메일)':'통신 기록(이메일)','narrative':'기록(서술)','prose':'기록(서술)','기록(서술)':'기록(서술)'};
+ const fmt=String(d.fmt||d.format||'').toLowerCase();
+ return aliases[raw.toLowerCase()] || aliases[fmt] || '보고서';
+}
+function cleanHTML(html){
+ const parsed=new DOMParser().parseFromString(String(html||''),'text/html');
+ const allowed=new Set(['P','BR','HR','H1','H2','H3','H4','H5','H6','STRONG','B','EM','I','U','S','DEL','UL','OL','LI','BLOCKQUOTE','PRE','CODE','TABLE','THEAD','TBODY','TR','TH','TD','DIV','SPAN','A']);
+ const dangerous=new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','FORM','INPUT','BUTTON','TEXTAREA','SELECT','META','LINK']);
+ function walk(parent){for(const node of [...parent.childNodes]){if(node.nodeType!==1)continue;if(dangerous.has(node.tagName)){node.remove();continue;}if(!allowed.has(node.tagName)){walk(node);node.replaceWith(...node.childNodes);continue;}for(const a of [...node.attributes]){const name=a.name.toLowerCase(),val=a.value;if(node.tagName==='A'&&name==='href'){if(!(/^(https?:\/\/|mailto:|#)/i.test(val)))node.removeAttribute(a.name);}else if(node.tagName==='A'&&['target','rel','title'].includes(name)){}else if(['colspan','rowspan'].includes(name)&&['TH','TD'].includes(node.tagName)){}else node.removeAttribute(a.name);}if(node.tagName==='A'&&/^https?:/i.test(node.getAttribute('href')||'')){node.setAttribute('target','_blank');node.setAttribute('rel','noopener noreferrer');}walk(node);}}
+ walk(parsed.body);return parsed.body.innerHTML;
+}
+function markdown(src){
+ let x=esc(src||'');
+ x=x.replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>').replace(/^---$/gm,'<hr>');
+ x=x.replace(/^&gt; (.*)$/gm,'<blockquote>$1</blockquote>').replace(/^\- (.*)$/gm,'<li>$1</li>');
+ x=x.replace(/(?:<li>.*<\/li>\n?)+/g,m=>'<ul>'+m+'</ul>');
+ x=x.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
+ x=x.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2">$1</a>');
+ return x.split(/\n\s*\n/).map(p=>/^<(h[1-6]|ul|blockquote|hr)/i.test(p.trim())?p:'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('\n');
+}
+function bodyOf(d){return d.bodyFormat==='html'?cleanHTML(d.body||''):cleanHTML(markdown(d.body||''));}
+function eligible(d){return d&&d.id&&d.title&&!d.indexHidden&&d.publishPublic!==false&&!d.locked&&!d.password&&!d.passwordHash;}
+function filtered(){
+ const q=$('#search').value.trim().toLowerCase(),cat=$('#category').value;
+ return docs.filter(d=>eligible(d)&&(!cat||categoryOf(d)===cat)&&(!q||[d.id,d.title,categoryOf(d),d.department,d.author,d.body,d._archiveSource].join(' ').toLowerCase().includes(q)));
+}
+function renderList(){
+ const list=filtered();$('#recordCount').textContent=list.length+'건';
+ $('#docList').innerHTML=list.length?list.map(d=>`<button class="doc ${currentKey===d._key?'active':''}" data-key="${esc(d._key)}"><b>${esc(d.title||d.id)}</b><small><span>${esc(d.id)} · ${esc(categoryOf(d))}${d._archiveSource==='SCP'?' · SCP':''}</span><span>${esc(d.date||'')}</span></small></button>`).join(''):'<div class="empty-list">이 보관함에 공개된 기록이 없습니다.</div>';
+ $('#docList').querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>open(b.dataset.key));
+}
+function open(key){
+ const d=docs.find(x=>x._key===key);if(!d){currentKey=null;$('#content').innerHTML='<div class="no-doc">요청한 공개 기록을 찾을 수 없습니다.</div>';renderList();return;}
+ currentKey=key;
+ const inf=[['문서 ID',d.id],['문서 유형',categoryOf(d)],['보관함 구분',d._archiveSource||'연구원'],['소속 부서',d.department||'—'],['작성일',d.date||'—'],['보안 인가',d.classification||d.clearance||'—'],['상태',d.status||'—'],['버전',d.version||'—'],['작성자',d.author||'—'],['참조 번호',d.refNo||'—'],['관련 기록',d.related||'—']];
+ $('#content').innerHTML=`<div class="doc-head"><div class="eyebrow">${esc(d.id.toUpperCase())} / 공개본</div><h1>${esc(d.title||d.id)}</h1><div class="sub">${esc(categoryOf(d))} · ${esc(d.date||'')}</div><div class="tags"><span class="tag">${esc(d.classification||d.clearance||'공개 배포')}</span><span class="tag">${esc(d.status||'공개됨')}</span><span class="tag">읽기 전용</span>${d._archiveSource==='SCP'?'<span class="tag">SCP</span>':''}</div></div><div class="body-grid"><article class="article">${bodyOf(d)}</article><aside class="info"><h3>기록 정보</h3>${inf.map(x=>`<div class="info-row"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('')}</aside></div>`;
+ renderList();const p=new URLSearchParams(location.search);p.set('doc',d.id);history.replaceState(null,'','?'+p.toString());
+}
+function unpack(x){return Array.isArray(x)?x:(x&&Array.isArray(x.documents)?x.documents:[]);}
+async function load(){
+ currentKey=null;$('#docList').innerHTML='<div class="empty-list">보관함을 불러오는 중…</div>';$('#content').innerHTML='<div class="no-doc">공개 기록을 불러오는 중…</div>';
+ try{
+  const DATA_MODE='researcher';
+  let staged=[];
+  if(DATA_MODE==='researcher'){
+   const r=await fetch('public-documents-researcher.json',{cache:'no-store'});if(!r.ok)throw Error('Researcher snapshot missing');
+   const data=await r.json();staged=unpack(data).filter(d=>eligible(d)&&d.originPortal!=='scp').map(d=>({...d,_archiveSource:'연구원'}));
+  }else{
+   const [rr,sr]=await Promise.all([fetch('public-documents-researcher.json',{cache:'no-store'}),fetch('public-documents-scp.json',{cache:'no-store'})]);
+   if(!rr.ok||!sr.ok)throw Error('One or more snapshots missing');
+   const [rd,sd]=await Promise.all([rr.json(),sr.json()]);
+   const rdocs=unpack(rd).filter(d=>eligible(d)&&d.originPortal!=='scp').map(d=>({...d,_archiveSource:'연구원'}));
+   const sdocs=unpack(sd).filter(eligible).map(d=>({...d,_archiveSource:'SCP'}));
+   staged=[...rdocs,...sdocs];
+  }
+  docs=staged.map((d,i)=>({...d,_key:(d._archiveSource||'R')+'::'+d.id+'::'+i}));
+  renderList();
+  const requested=new URLSearchParams(location.search).get('doc');
+  const first=requested?docs.find(d=>d.id===requested):null;
+  if(first)open(first._key);else if(docs.length)open(docs[0]._key);
+  else $('#content').innerHTML='<div class="no-doc"><div class="eyebrow">공개 기록 없음</div><h2>아직 공개된 기록이 없습니다.</h2><p>공개용 JSON 파일을 업로드하면 이곳에 표시됩니다.</p></div>';
+ }catch(e){
+  docs=[];$('#recordCount').textContent='0건';$('#docList').innerHTML='<div class="empty-list">공개 스냅샷을 사용할 수 없습니다.</div>';
+  const required= 'researcher'==='researcher'?'public-documents-researcher.json':'public-documents-researcher.json 및 public-documents-scp.json';
+  $('#content').innerHTML='<div class="no-doc"><div class="eyebrow">보관함 스냅샷을 찾을 수 없음</div><h2>공개 기록이 없습니다.</h2><p><code>'+esc(required)+'</code> 파일을 저장소 최상위 경로에 업로드하십시오.</p></div>';
+ }
+}
+$('#homeBtn').onclick=()=>location.href='index.html';
+$('#search').oninput=renderList;$('#category').onchange=renderList;
+load();
 </script>
 </body></html>
