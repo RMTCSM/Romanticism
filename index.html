@@ -505,13 +505,13 @@ function tasksView(){
  ];
  const pad=(n)=>String(n).padStart(4,'0');
  const makeDate=(n)=>{const d=new Date(Date.UTC(2026,11,1)-n*86400000);return d.toISOString().slice(0,10).replaceAll('-','.');};
- const all=closed.slice(0,30);
+ const all=closed.slice(0,21);
  // Six real list pages: FSD pages 1–3 and DoS pages 127–129.
  // The ellipsis is a hidden seventh destination (???), not a range of pages.
- for(let i=0;i<27;i++){
+ for(let i=0;i<21;i++){
   all.push(['DOD-SUR-'+pad(27-i),dodTemplates[i%dodTemplates.length],makeDate(1280+i)]);
  }
- const pageSize=10;
+ const pageSize=7;
  const pageLabels=[1,2,3,127,128,129];
  const pageIndex=pageLabels.indexOf(closedPage);
  const safeIndex=pageIndex<0?0:pageIndex;
@@ -519,7 +519,7 @@ function tasksView(){
  const visible=all.slice(safeIndex*pageSize,(safeIndex+1)*pageSize);
  const addPage=(n)=>'<button type="button" class="closed-page'+(closedPage===n?' active':'')+'" data-closed-page="'+n+'" aria-current="'+(closedPage===n?'page':'false')+'">'+n+'</button>';
  const pagination=[1,2,3].map(addPage).join('')+'<button type="button" class="closed-page closed-ellipsis" data-ellipsis-jump aria-label="비공개 페이지로 이동">…</button>'+[127,128,129].map(addPage).join('');
- return '<div class="crumb">WORKSPACE / CLOSED CASES</div><h1 class="title">업무 목록</h1><div class="meta"><span>종결 사건 파일 · 총 '+all.length.toLocaleString('ko-KR')+'건 · 6페이지</span><span>모든 업무 처리 완료</span></div><div class="closed-list">'+visible.map(c=>'<button type="button" class="closed-case" data-closed-file><span class="closed-check">✓</span><span class="closed-main"><b>'+c[1]+'</b><small>'+c[0]+' · 종결 ████. ██. ██.</small></span><span class="closed-state">종결</span></button>').join('')+'</div><nav class="closed-pagination" aria-label="업무 목록 페이지">'+pagination+'</nav><div class="closed-foot">표시된 항목은 종결 처리된 사건 파일입니다. 세부 기록은 별도 열람 권한이 필요합니다.</div><div class="backs"><a href="#home">업무 홈으로</a></div>';
+ return '<div class="crumb">WORKSPACE / CLOSED CASES</div><h1 class="title">업무 목록</h1><div class="meta"><span>종결 사건 파일 · 총 '+all.length.toLocaleString('ko-KR')+'건 · 6개 공개 페이지</span><span>모든 업무 처리 완료</span></div><div class="closed-list">'+visible.map(c=>'<button type="button" class="closed-case" data-closed-file><span class="closed-check">✓</span><span class="closed-main"><b>'+c[1]+'</b><small>'+c[0]+' · 종결 ████. ██. ██.</small></span><span class="closed-state">종결</span></button>').join('')+'</div><nav class="closed-pagination" aria-label="업무 목록 페이지">'+pagination+'</nav><div class="closed-foot">표시된 항목은 종결 처리된 사건 파일입니다. 세부 기록은 별도 열람 권한이 필요합니다.</div><div class="backs"><a href="#home">업무 홈으로</a></div>';
 }
 function integratedRecordView(){
  const p=ARCHIVE_RECORDS['scp-ir'];
@@ -744,11 +744,9 @@ function draw(){
     closedModal.addEventListener('click',e=>{if(e.target===closedModal)closeClosedModal();});
   }
   v.querySelectorAll('[data-closed-page]').forEach(el=>el.addEventListener('click',()=>{closedPage=Number(el.dataset.closedPage)||1;secretPageActive=false;incidentRecordOpen=false;draw();}));
-  v.querySelectorAll('[data-ellipsis-jump]').forEach(el=>el.addEventListener('click',()=>{
-    const now=Date.now(); ellipsisClicks=ellipsisClicks.filter(t=>now-t<=1000); ellipsisClicks.push(now);
-    if(ellipsisClicks.length>=3){secretPageActive=true;incidentRecordOpen=false;ellipsisClicks=[];draw();}
-    // First and second clicks intentionally do nothing visible: the ellipsis is not a page range.
-  }));
+  // Ellipsis activation is handled once at document level in capture phase below.
+  // This avoids losing rapid clicks when the task list is redrawn or another
+  // delegated handler consumes the click first.
   const pb = $("#pwBtn");
   if(pb){
     const p = pages[r], pw = $("#pw");
@@ -761,6 +759,28 @@ function draw(){
   drawNav();
   try { window.scrollTo(0, 0); } catch(e){}
 }
+
+// Hidden seventh page: triple-click the ellipsis within one second.
+// Capture-phase delegation survives redraws and prevents other task handlers
+// from consuming the click before the secret-page counter sees it.
+document.addEventListener("click", function(event){
+  const target = event.target && (event.target.closest ? event.target : event.target.parentElement);
+  const trigger = target && target.closest ? target.closest("[data-ellipsis-jump]") : null;
+  if(!trigger) return;
+  event.preventDefault();
+  event.stopPropagation();
+  if(event.stopImmediatePropagation) event.stopImmediatePropagation();
+  const now = Date.now();
+  ellipsisClicks = ellipsisClicks.filter(t => now - t <= 1000);
+  ellipsisClicks.push(now);
+  if(ellipsisClicks.length >= 3){
+    ellipsisClicks = [];
+    secretPageActive = true;
+    incidentRecordOpen = false;
+    incidentUnlocked = false;
+    draw();
+  }
+}, true);
 
 $("#hdrLogo").innerHTML = LOGO;
 $("#personnelModal .mark").innerHTML = LOGO;
