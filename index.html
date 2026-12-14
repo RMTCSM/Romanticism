@@ -438,7 +438,7 @@ function home(){
   '<div class="portal-layout">'+
     '<section class="portal-col portal-left">'+
       '<article class="widget attendance"><div class="widget-title"><span>근태 및 세션</span><span class="widget-icon">◷</span></div><div class="clock-time" id="liveClock">'+stamp.toLocaleTimeString('ko-KR')+'</div><div class="widget-muted" id="clockState">'+esc(clockLabel)+'</div><button type="button" class="action-btn" id="clockToggle">'+(clock&&clock.inAt?'퇴근 기록':'출근 기록')+'</button><div class="widget-foot">이 브라우저에 로컬로 기록됩니다.</div></article>'+
-      '<article class="widget quick-links"><div class="widget-title">바로가기</div><a href="documents.html"><span class="quick-ico">▤</span><span><b>문서 보관함</b><small>기록 및 열람 문서</small></span><i>›</i></a><a href="#tasks"><span class="quick-ico">≡</span><span><b>업무 목록</b><small>개인 작업 및 진행 상태</small></span><i>›</i></a><a href="#directory"><span class="quick-ico">⌖</span><span><b>부서 및 시설</b><small>재단 내부 디렉터리</small></span><i>›</i></a></article>'+
+      '<article class="widget quick-links"><div class="widget-title">바로가기</div><a href="documents.html"><span class="quick-ico">▤</span><span><b>문서 보관함</b><small>기록 및 열람 문서</small></span><i>›</i></a><a href="#tasks"><span class="quick-ico">☑</span><span><b>업무 목록</b><small>개인 작업 및 진행 상태</small></span><i>›</i></a><a href="#directory"><span class="quick-ico">⌖</span><span><b>부서 및 시설</b><small>재단 내부 디렉터리</small></span><i>›</i></a></article>'+
       '<article class="widget requests-widget"><div class="widget-title">행정 요청 <span class="count-pill">'+requests.length+'건</span></div><p class="widget-muted">업무 관련 요청을 작성해 이 브라우저의 요청 목록에 보관합니다.</p><form id="requestForm"><label for="requestType">요청 유형</label><select id="requestType"><option>휴가 신청</option><option>시설 지원</option><option>장비 요청</option><option>일정 조정</option><option>기타 행정 요청</option></select><label for="requestDetail">요청 내용</label><textarea id="requestDetail" rows="3" placeholder="요청 내용을 입력하십시오." required></textarea><button class="action-btn secondary" type="submit">요청 작성</button></form><div id="requestFeedback" class="widget-muted" aria-live="polite"></div></article>'+
     '</section>'+
     '<section class="portal-col portal-middle">'+
@@ -462,49 +462,60 @@ function directoryView(){
 }
 function tasksView(){
  const closed=[
-  ['FSD-24-118','격리 구역 소화 설비 정기 점검','2026.11.28'],
-  ['FSD-24-109','비인가 열원 감지 기록 검토','2026.11.19'],
-  ['FSD-24-096','연구동 비상 대피 동선 재확인','2026.11.07'],
-  ['FSD-24-083','시설 화재 감지 센서 오작동 조사','2026.10.26'],
-  ['FSD-24-071','저위험 격리실 방재 장비 교체','2026.10.14'],
-  ['FSD-24-064','야간 근무조 안전 절차 검토','2026.10.02'],
-  ['FSD-24-052','보관 구역 온도 이상 보고 후속 조치','2026.09.21'],
-  ['FSD-24-041','실험동 소화 약제 재고 대조','2026.09.08'],
-  ['FSD-24-033','비상 발전 설비 점검 결과 확인','2026.08.29'],
-  ['FSD-24-027','격리 구역 방재 대응 기록 취합','2026.08.16'],
-  ['FSD-24-019','부서 합동 안전 훈련 결과 검토','2026.08.03'],
-  ['FSD-24-011','시설 안전 점검 지적 사항 종결 처리','2026.07.22'],
-  ['FSD-23-284','연구 구역 화재 예방 조치 확인','2026.07.11'],
-  ['FSD-23-271','이전 분기 방재 대응 보고서 취합','2026.06.30'],
-  ['FSD-23-259','격리동 공용 전력 설비 열부하 점검','2026.06.18'],
-  ['FSD-23-246','방화 셔터 폐쇄 지연 구간 보수 확인','2026.06.05'],
-  ['FSD-23-231','고온 실험실 소화 장치 작동 이력 검토','2026.05.24'],
-  ['FSD-23-218','야간 비상 호출 체계 연락망 갱신','2026.05.12'],
-  ['FSD-23-204','저온 보관 구역 결로 및 누전 위험 조사','2026.04.29'],
-  ['FSD-23-193','격리실 방화문 내화 성능 재검증','2026.04.16'],
-  ['FSD-23-177','연구동 소화전 압력 편차 조정 결과 확인','2026.04.02'],
-  ['FSD-23-162','비상 대피 유도등 교체 작업 검수','2026.03.21'],
-  ['FSD-23-149','시설 관리 인력 분기 안전 교육 기록 정리','2026.03.08'],
-  ['FSD-23-133','격리 구역 화재 감지기 민감도 재설정','2026.02.24'],
-  ['FSD-23-121','방재 장비 봉인 번호 및 보관 현황 대조','2026.02.11'],
-  ['FSD-23-108','외부 반입 장비 발열 검사 절차 개정','2026.01.29'],
-  ['FSD-23-094','실험 폐기물 임시 보관실 안전 점검','2026.01.16'],
-  ['FSD-23-081','비상 발전기 연료 공급 기록 검토','2025.12.30'],
+  ['FSD-24-118','핵심 인원 퇴직 의사 접수 및 잔류 위험도 평가','2026.11.28'],
+  ['FSD-24-109','외부 기관 이직 제안 접촉 직원 면담 기록 검토','2026.11.19'],
+  ['FSD-24-096','장기 근속 인원 복리후생 재협상 대상자 선정','2026.11.07'],
+  ['FSD-24-083','퇴직 예정 인원 가족 의료 지원 자격 재검토','2026.10.26'],
+  ['FSD-24-071','계약 갱신 거부 의사 표시 인원 후속 면담','2026.10.14'],
+  ['FSD-24-064','직원 불만 접수 건 면담 및 잔류 방안 검토','2026.10.02'],
+  ['FSD-24-052','핵심 연구 인력 외부 채용 접촉 동향 조사','2026.09.21'],
+  ['FSD-24-041','퇴직 면담 설문 회수 및 진술 내용 대조','2026.09.08'],
+  ['FSD-24-033','장기 휴직 신청 인원 복귀 지원안 검토','2026.08.29'],
+  ['FSD-24-027','직원 주거 지원 연장 제안 대상자 심사','2026.08.16'],
+  ['FSD-24-019','가족 부양 관련 복리후생 지원 항목 갱신','2026.08.03'],
+  ['FSD-24-011','반복적 퇴직 의사 표명 인원 인사 기록 검토','2026.07.22'],
+  ['FSD-23-284','타 기관 이직 문의 접수 인원 내부 면담','2026.07.11'],
+  ['FSD-23-271','전 분기 퇴직 및 계약 해지 사유 분석 보고','2026.06.30'],
+  ['FSD-23-259','핵심 인원 대상 근무 조건 조정안 협의','2026.06.18'],
+  ['FSD-23-246','직원 복지 혜택 이용 중단 인원 후속 확인','2026.06.05'],
+  ['FSD-23-231','외부 연락 빈도 증가 인원 보안부 합동 검토','2026.05.24'],
+  ['FSD-23-218','퇴직 예정 인원 업무 인수인계 및 접근 권한 검토','2026.05.12'],
+  ['FSD-23-204','직원 가족 지원 요청 및 의료 보장 범위 재심사','2026.04.29'],
+  ['FSD-23-193','계약 자동 갱신 대상 인원 고지 이력 감사','2026.04.16'],
+  ['FSD-23-177','집단 이직 논의 관련 내부 동향 보고서 검토','2026.04.02'],
+  ['FSD-23-162','복지 제도 변경 이후 직원 만족도 조사 취합','2026.03.21'],
+  ['FSD-23-149','퇴직 면담 담당자 기록 보존 및 접근 권한 정비','2026.03.08'],
+  ['FSD-23-133','장기 근속 핵심 인원 대상 특별 지원안 검토','2026.02.24'],
+  ['FSD-23-121','퇴직자 사후 연락 및 재단 자산 반환 현황 확인','2026.02.11'],
+  ['FSD-23-108','외부 채용 제안 수신 관련 직원 신고 내용 조사','2026.01.29'],
+  ['FSD-23-094','직원 고충 접수 건 부서장 면담 결과 종결','2026.01.16'],
+  ['FSD-23-081','인력 이탈 가능성 관련 분기별 유지 대책 보고','2025.12.30']
  ];
- // The restricted instance retains all 28 standard FSD records and adds nine
- // classified cross-department close-outs. FSD remains the clear majority.
+ // Restricted view: cross-department assignments are interspersed among FSD work.
+ // Standard view remains FSD-only.
  if(RESTRICTED_MODE){
-  closed.push(
+  const crossDepartment=[
    ['MTF-ε11-024','기동특무부대 엡실론-11 격리 실패 대응 합동 평가','2026.12.01'],
-   ['MTF-τ5-031','기동특무부대 타우-5 장비 반출입 기록 대조','2026.11.27'],
-   ['MTF-ν7-018','기동특무부대 뉴-7 현장 복귀 인원 안전 확인','2026.11.21'],
    ['MED-⌘-041','의료부 변칙 노출 인원 안정화 절차 검토','2026.11.13'],
-   ['MED-⌘-038','의료부 격리 병동 비상 전력 전환 점검','2026.11.05'],
    ['O5-SEC-017','O5 평의회 지정 문서 열람 이력 감사','2026.10.20'],
-   ['ETH-委-010','윤리위원회 현장 개입 후속 조치 검토','2026.10.04'],
+   ['MTF-τ5-031','기동특무부대 타우-5 장비 반출입 기록 대조','2026.11.27'],
    ['ANT-⌘-022','항밈학과 정보 차단 구역 접근 로그 대조','2026.09.17'],
+   ['MED-⌘-038','의료부 격리 병동 비상 전력 전환 점검','2026.11.05'],
+   ['ETH-委-010','윤리위원회 현장 개입 후속 조치 검토','2026.10.04'],
+   ['MTF-ν7-018','기동특무부대 뉴-7 현장 복귀 인원 안전 확인','2026.11.21'],
    ['RES-⌘-036','연구부 공동 실험 구역 안전 승인 종결','2026.09.09']
-  ); }
+  ];
+  const mixed=[];
+  const insertAfter=[2,5,8,11,14,17,20,23,26];
+  let crossIndex=0;
+  closed.forEach((item,index)=>{
+   mixed.push(item);
+   if(insertAfter.includes(index+1) && crossIndex<crossDepartment.length){
+    mixed.push(crossDepartment[crossIndex++]);
+   }
+  });
+  closed.splice(0,closed.length,...mixed);
+ }
  const pageSize=10;
  const pageCount=Math.ceil(closed.length/pageSize);
  closedPage=Math.min(Math.max(closedPage,1),pageCount);
