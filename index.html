@@ -299,12 +299,6 @@ html.light #rtTip{background:#f6f6f6;color:var(--text)}
 </div>
 <script>
 (function(){
-function archivePage(view){
-  const isSCP = view === 'scp';
-  const publicHost = location.hostname.toLowerCase().endsWith('github.io');
-  if(publicHost) return isSCP ? 'documents-scp.html' : 'documents.html';
-  return 'documents-editor.html?view=' + (isSCP ? 'scp' : 'researcher');
-}
 const SURREAL_URL = "https://claude.ai/artifact/QY4rsrAurehrcr275XVhwD";
 const MODE = "portal";
 const RESTRICTED_MODE = new URLSearchParams(location.search).has("restricted");
@@ -398,11 +392,11 @@ function drawNav(){
   const cur = route(), q = $("#q").value.trim().toLowerCase();
   const modules = [
     ["home","업무 홈","대시보드"],
-    ["documents","문서 보관함",""],
+    ["documents","문서 보관함","기록 및 열람 문서"],
     ["tasks","업무 목록","개인 작업"],
     ["directory","부서 및 시설","전체 재단 인덱스"]
   ];
-  let h = '<div class="grp"><h4>WORKSPACE</h4>'+modules.filter(x=>!q || (x[1]+x[2]).toLowerCase().includes(q)).map(x=>'<a class="item'+(cur===x[0]?' on':'')+'" href="'+(x[0]==='documents'?archivePage('researcher'):'#'+x[0])+'"><span class="t">'+x[1]+'</span><span class="tag">'+x[2]+'</span></a>').join('')+'</div>';
+  let h = '<div class="grp"><h4>WORKSPACE</h4>'+modules.filter(x=>!q || (x[1]+x[2]).toLowerCase().includes(q)).map(x=>'<a class="item'+(cur===x[0]?' on':'')+'" href="'+(x[0]==='documents'?'documents.html':'#'+x[0])+'"><span class="t">'+x[1]+'</span><span class="tag">'+x[2]+'</span></a>').join('')+'</div>';
   if(RESTRICTED_MODE) h += '<div class="grp"><h4>RESTRICTED ACCESS</h4><a class="item'+(cur==="yoon-profile"?' on':'')+'" href="#yoon-profile"><span class="t">제한 인원 기록</span><span class="tag">상위 인가</span></a><a class="item'+(cur==="yoon-history"?' on':'')+'" href="#yoon-history"><span class="t">신원 및 소속 이력</span><span class="tag">상위 인가</span></a><a class="item'+(cur==="yoon-clearance"?' on':'')+'" href="#yoon-clearance"><span class="t">인가 및 접근 권한</span><span class="tag">상위 인가</span></a></div>';
   if(q){
     const docs = Object.values(pages).filter(p=>(p.title||'').toLowerCase().includes(q));
@@ -444,11 +438,11 @@ function home(){
   '<div class="portal-layout">'+
     '<section class="portal-col portal-left">'+
       '<article class="widget attendance"><div class="widget-title"><span>근태 및 세션</span><span class="widget-icon">◷</span></div><div class="clock-time" id="liveClock">'+stamp.toLocaleTimeString('ko-KR')+'</div><div class="widget-muted" id="clockState">'+esc(clockLabel)+'</div><button type="button" class="action-btn" id="clockToggle">'+(clock&&clock.inAt?'퇴근 기록':'출근 기록')+'</button><div class="widget-foot">이 브라우저에 로컬로 기록됩니다.</div></article>'+
-      '<article class="widget quick-links"><div class="widget-title">바로가기</div><a href="'+archivePage('researcher')+'"><span class="quick-ico">▤</span><span><b>문서 보관함</b><small>기록 및 열람 문서</small></span><i>›</i></a><a href="#tasks"><span class="quick-ico">☑</span><span><b>업무 목록</b><small>개인 작업 및 진행 상태</small></span><i>›</i></a><a href="#directory"><span class="quick-ico">⌖</span><span><b>부서 및 시설</b><small>재단 내부 디렉터리</small></span><i>›</i></a></article>'+
+      '<article class="widget quick-links"><div class="widget-title">바로가기</div><a href="documents.html"><span class="quick-ico">▤</span><span><b>문서 보관함</b><small>기록 및 열람 문서</small></span><i>›</i></a><a href="#tasks"><span class="quick-ico">☑</span><span><b>업무 목록</b><small>개인 작업 및 진행 상태</small></span><i>›</i></a><a href="#directory"><span class="quick-ico">⌖</span><span><b>부서 및 시설</b><small>재단 내부 디렉터리</small></span><i>›</i></a></article>'+
       '<article class="widget requests-widget"><div class="widget-title">행정 요청 <span class="count-pill">'+requests.length+'건</span></div><p class="widget-muted">업무 관련 요청을 작성해 이 브라우저의 요청 목록에 보관합니다.</p><form id="requestForm"><label for="requestType">요청 유형</label><select id="requestType"><option>휴가 신청</option><option>시설 지원</option><option>장비 요청</option><option>일정 조정</option><option>기타 행정 요청</option></select><label for="requestDetail">요청 내용</label><textarea id="requestDetail" rows="3" placeholder="요청 내용을 입력하십시오." required></textarea><button class="action-btn secondary" type="submit">요청 작성</button></form><div id="requestFeedback" class="widget-muted" aria-live="polite"></div></article>'+
     '</section>'+
     '<section class="portal-col portal-middle">'+
-      '<article class="widget announcement-widget"><div class="widget-title"><span>내부 공지</span><a href="'+archivePage('researcher')+'">관련 기록 보기 →</a></div><div class="notice"><span class="notice-mark">!</span><div><b>업무 포털 이용 안내</b><p>문서 열람은 각 기록에 설정된 인가 및 잠금 규칙을 따릅니다.</p><small>시스템 안내</small></div></div><div class="notice"><span class="notice-mark">▤</span><div><b>기록 열람 유의사항</b><p>업무상 필요한 범위에서 자료를 열람하고, 열람 기록은 브라우저 세션에 보존됩니다.</p><small>기록 관리</small></div></div><div class="notice"><span class="notice-mark">✓</span><div><b>개인 업무 목록</b><p>업무 목록에서 항목을 추가하고 완료 상태를 관리할 수 있습니다.</p><small>업무 도구</small></div></div></article>'+
+      '<article class="widget announcement-widget"><div class="widget-title"><span>내부 공지</span><a href="documents.html">관련 기록 보기 →</a></div><div class="notice"><span class="notice-mark">!</span><div><b>업무 포털 이용 안내</b><p>문서 열람은 각 기록에 설정된 인가 및 잠금 규칙을 따릅니다.</p><small>시스템 안내</small></div></div><div class="notice"><span class="notice-mark">▤</span><div><b>기록 열람 유의사항</b><p>업무상 필요한 범위에서 자료를 열람하고, 열람 기록은 브라우저 세션에 보존됩니다.</p><small>기록 관리</small></div></div><div class="notice"><span class="notice-mark">✓</span><div><b>개인 업무 목록</b><p>업무 목록에서 항목을 추가하고 완료 상태를 관리할 수 있습니다.</p><small>업무 도구</small></div></div></article>'+
       '<article class="widget task-widget"><div class="widget-title"><span>내 업무</span><a href="#tasks">전체 업무 →</a></div><div class="task-summary"><b>'+String(activeCases).padStart(2,'0')+'</b><span>진행 중 담당 건</span><b>'+completedAssignments+'</b><span>누적 완료</span></div><div class="widget-foot">연구팀장 재직 기간 누적 업무 실적 · 개인 할 일 목록은 별도 관리</div>'+(tasks.length?'<div class="task-preview">'+tasks.slice(0,4).map(t=>'<div class="task-preview-row"><span class="task-state '+(t.done?'complete':'')+'"></span>'+esc(t.text)+'</div>').join('')+'</div>':'<div class="empty-inline">개인 할 일 목록에 등록된 항목이 없습니다.</div>')+'<a class="text-link" href="#tasks">개인 업무 추가 및 관리 →</a></article>'+
       (RESTRICTED_MODE?'<article class="widget restricted-widget"><div class="widget-title"><span>상위 인가 기록</span><span class="restricted-label">RESTRICTED</span></div><a class="restricted-row" href="#yoon-profile">제한 인원 기록 <b>열람 →</b></a><a class="restricted-row" href="#yoon-history">신원 및 소속 이력 <b>열람 →</b></a><a class="restricted-row" href="#yoon-clearance">인가 및 접근 권한 <b>열람 →</b></a></article>':'')+
     '</section>'+
@@ -467,36 +461,35 @@ function directoryView(){
   return '<div class="crumb">WORKSPACE / FOUNDATION DIRECTORY</div><h1 class="title">부서 및 시설 인덱스</h1><div class="meta"><span>재단 내부 디렉터리</span><span>접근 제한 항목은 기존 권한 검사를 유지합니다.</span></div><div class="directory-groups">'+deptList(route(),'')+'</div>'+chips('보안 시설',SITES.map(siteChip))+chips('기동특무부대',MTF.map(mtfChip))+ '<div class="backs"><a href="#home">업무 홈으로</a></div>';
 }
 function tasksView(){
- // FSD task files concern suppressing personnel-retention 'fires' (staff leaving, outside recruitment, grievances and contract pressure), not physical firefighting.
  const closed=[
-  ['FSD-24-118','고위험 인력 이탈 징후 및 외부 접촉 경위 조사','2026.11.28'],
-  ['FSD-24-109','퇴직 의사 표명 직원의 잔류 면담 결과 검토','2026.11.19'],
-  ['FSD-24-096','GOC 이직 제안 접촉 인원 보안 면담 후속 조치','2026.11.07'],
-  ['FSD-24-083','핵심 인력 계약 자동 갱신 대상 재평가','2026.10.26'],
-  ['FSD-24-071','장기근속 복지 지원안 조정 및 수혜 대상 재분류','2026.10.14'],
-  ['FSD-24-064','퇴직 면담 후속 관찰 보고서 대조','2026.10.02'],
-  ['FSD-24-052','직원 고충 접수 이후 부서 잔류율 변동 분석','2026.09.21'],
-  ['FSD-24-041','전출 요청 인원 업무 연속성 및 대체 가능성 평가','2026.09.08'],
-  ['FSD-24-033','외부 채용 제안 수신 직원의 기밀 유지 서약 재확인','2026.08.29'],
-  ['FSD-24-027','퇴직 보류 대상자 계약 조건 변경 이력 검토','2026.08.16'],
-  ['FSD-24-019','직원 가족 지원 프로그램 연장 여부 심의','2026.08.03'],
-  ['FSD-24-011','연구 인력 이탈 방지 지침 개정 사항 종결','2026.07.22'],
-  ['FSD-23-284','부서 내 집단 퇴직 조짐 관련 인사 동향 보고','2026.07.11'],
-  ['FSD-23-271','전 분기 퇴직 신청 반려 사유 및 이의 제기 검토','2026.06.30'],
-  ['FSD-23-259','필수 인력군 지정 기준 및 인사 이동 제한 검토','2026.06.18'],
-  ['FSD-23-246','직원 복지 민원 처리 후속 면담 기록 검토','2026.06.05'],
-  ['FSD-23-231','외부 기관 접촉 직원의 정보 접근 권한 재평가','2026.05.24'],
-  ['FSD-23-218','장기 휴직·퇴직 의사 동시 발생 부서의 인력 안정화 계획','2026.05.12'],
-  ['FSD-23-204','퇴직 예정 인원 보유 기밀 및 접근 권한 회수 일정 조정','2026.04.29'],
-  ['FSD-23-193','직원 계약 갱신 거부 의사 접수 건 처리 절차 검토','2026.04.16'],
-  ['FSD-23-177','인력 유지 합의서 이행률 및 인센티브 지급 내역 감사','2026.04.02'],
-  ['FSD-23-162','대체 불가 인력의 개인 사정 및 잔류 조건 재검토','2026.03.21'],
-  ['FSD-23-149','직원 이직 가능성 평가 자료 정합성 확인','2026.03.08'],
-  ['FSD-23-133','인사 면담 대상자 사후 접촉 기록 검토','2026.02.24'],
-  ['FSD-23-121','퇴직 관련 내부 고충의 상위 부서 보고 여부 결정','2026.02.11'],
-  ['FSD-23-108','외부 이직 제안 대응 지침 및 비공개 조항 개정','2026.01.29'],
-  ['FSD-23-094','직원 복지 예산 조정 이후 이탈 위험 평가','2026.01.16'],
-  ['FSD-23-081','자동 갱신 계약 이의 신청 누락분 재검토','2025.12.30'],
+  ['FSD-24-118','격리 구역 소화 설비 정기 점검','2026.11.28'],
+  ['FSD-24-109','비인가 열원 감지 기록 검토','2026.11.19'],
+  ['FSD-24-096','연구동 비상 대피 동선 재확인','2026.11.07'],
+  ['FSD-24-083','시설 화재 감지 센서 오작동 조사','2026.10.26'],
+  ['FSD-24-071','저위험 격리실 방재 장비 교체','2026.10.14'],
+  ['FSD-24-064','야간 근무조 안전 절차 검토','2026.10.02'],
+  ['FSD-24-052','보관 구역 온도 이상 보고 후속 조치','2026.09.21'],
+  ['FSD-24-041','실험동 소화 약제 재고 대조','2026.09.08'],
+  ['FSD-24-033','비상 발전 설비 점검 결과 확인','2026.08.29'],
+  ['FSD-24-027','격리 구역 방재 대응 기록 취합','2026.08.16'],
+  ['FSD-24-019','부서 합동 안전 훈련 결과 검토','2026.08.03'],
+  ['FSD-24-011','시설 안전 점검 지적 사항 종결 처리','2026.07.22'],
+  ['FSD-23-284','연구 구역 화재 예방 조치 확인','2026.07.11'],
+  ['FSD-23-271','이전 분기 방재 대응 보고서 취합','2026.06.30'],
+  ['FSD-23-259','격리동 공용 전력 설비 열부하 점검','2026.06.18'],
+  ['FSD-23-246','방화 셔터 폐쇄 지연 구간 보수 확인','2026.06.05'],
+  ['FSD-23-231','고온 실험실 소화 장치 작동 이력 검토','2026.05.24'],
+  ['FSD-23-218','야간 비상 호출 체계 연락망 갱신','2026.05.12'],
+  ['FSD-23-204','저온 보관 구역 결로 및 누전 위험 조사','2026.04.29'],
+  ['FSD-23-193','격리실 방화문 내화 성능 재검증','2026.04.16'],
+  ['FSD-23-177','연구동 소화전 압력 편차 조정 결과 확인','2026.04.02'],
+  ['FSD-23-162','비상 대피 유도등 교체 작업 검수','2026.03.21'],
+  ['FSD-23-149','시설 관리 인력 분기 안전 교육 기록 정리','2026.03.08'],
+  ['FSD-23-133','격리 구역 화재 감지기 민감도 재설정','2026.02.24'],
+  ['FSD-23-121','방재 장비 봉인 번호 및 보관 현황 대조','2026.02.11'],
+  ['FSD-23-108','외부 반입 장비 발열 검사 절차 개정','2026.01.29'],
+  ['FSD-23-094','실험 폐기물 임시 보관실 안전 점검','2026.01.16'],
+  ['FSD-23-081','비상 발전기 연료 공급 기록 검토','2025.12.30'],
  ];
  // The restricted instance retains all 28 standard FSD records and adds nine
  // classified cross-department close-outs. FSD remains the clear majority.
@@ -645,18 +638,22 @@ function quiz(i, set){
 const gbox = $("#gbox");
 const AUTH_KEY = "auth_"+MODE, AUTH_MS = 3*60*60*1000;
 function authed(){ try { const v = Number(localStorage.getItem(AUTH_KEY)||0); return v && Date.now() - v < AUTH_MS; } catch(e){ return !!window.__auth; } }
-function setAuthed(){ try { localStorage.setItem(AUTH_KEY, String(Date.now())); } catch(e){ window.__auth = true; } }
-function showApp(){
-  $("#gate").hidden = true;
-  $("#app").hidden = false;
-  draw();
-  window.dispatchEvent(new Event("portal-authenticated"));
-  // Run the English phase directly after the authenticated dashboard is rendered.
-  // This avoids relying only on asynchronous event/observer timing in Safari.
-  if(typeof window.__triggerPortalEnglishPhase === "function"){
-    window.__triggerPortalEnglishPhase();
-  }
+function setAuthed(){
+  const stamp = String(Date.now());
+  try { localStorage.setItem(AUTH_KEY, stamp); } catch(e){ window.__auth = true; }
+  // Keep the authenticated portal session when navigating to the public document hub
+  // and returning to this terminal in the same browser tab.
+  try { sessionStorage.setItem("portalSession_" + MODE, stamp); } catch(e){}
 }
+function hasActiveSession(){
+  try {
+    const stamp = Number(sessionStorage.getItem("portalSession_" + MODE) || 0);
+    if(stamp && Date.now() - stamp < AUTH_MS) return true;
+    sessionStorage.removeItem("portalSession_" + MODE);
+  } catch(e){}
+  return false;
+}
+function showApp(){ $("#gate").hidden = true; $("#app").hidden = false; draw(); window.dispatchEvent(new Event("portal-authenticated")); }
 function loginScreen(msg){
   gbox.innerHTML = ( !RESTRICTED_MODE ? '<aside class="stolen-note" aria-label="손글씨 메모"><div class="note-head">FSD Team Lead, Yoon</div><div class="note-row"><span class="note-label">ID</span><span class="note-value">9724665771</span></div><div class="note-row"><span class="note-label">PW</span><span class="note-value">romanticism</span></div></aside>' : '' ) + '<div class="mark">'+LOGO+'</div><h2>SCP FOUNDATION</h2><div class="motto">Secure, Contain, Protect</div><div class="sub">'+(MODE==="med"?"의료부 · 제⌘기지":"통합 단말")+'</div>'+
     '<label>사번</label><input id="gid" readonly placeholder="사번">'+
@@ -806,16 +803,25 @@ document.addEventListener("click", e => {
   if(abnClicks >= 4){ abnShown = true; try { sessionStorage.setItem("abnShown","1"); } catch(err){} drawNav(); if(route() === "home") draw(); }
 }, true);
 window.addEventListener("hashchange", draw);
-// Archive return is a trusted in-site navigation: restore the authenticated home
-// without replaying the login scene. Fresh direct visits still show the original login.
-const returningFromArchive = new URLSearchParams(location.search).get("returnHome") === "1";
+// Always present the original login scene on a fresh page load.
+// The successful session is kept only for the current page visit; stale localStorage
+// authentication must never bypass the CRT-to-login sequence.
 try { localStorage.removeItem(AUTH_KEY); } catch(e) {}
-if (returningFromArchive) {
-  setAuthed();
-  history.replaceState(null, "", location.pathname + "#home");
+// Returning from the document hub in the same tab should restore the authenticated
+// terminal directly. A fresh visit (or expired session) still shows the normal login.
+if(hasActiveSession()){
+  location.hash = "home";
   showApp();
-} else {
+}else{
   loginScreen();
+}
+// Restricted instance: replay the same original login scene, but submit it automatically
+// after the hijack/boot transition has landed. The standard portal remains manual.
+if (RESTRICTED_MODE) {
+  window.setTimeout(() => {
+    const loginButton = document.getElementById("goBtn");
+    if (loginButton && !loginButton.disabled) autofill();
+  }, 650);
 }
 })();
 </script>
@@ -955,7 +961,7 @@ window.foundationHijack = function(destination){
 (()=>{
  const translations = {"통합 단말 · 부서 간 열람":"INTEGRATED TERMINAL · INTERDEPARTMENTAL ACCESS","목록":"DIRECTORY","열람자: 방화부 연구 팀장 윤정한":"VIEWER: FIRE SUPPRESSION DEPARTMENT · HEAD OF RESEARCH TEAM 1","보안 인가: Class B · Level 4":"CLEARANCE: CLASS B · LEVEL 4","직원 인사 정보":"PERSONNEL RECORD","사번":"EMPLOYEE ID","암호":"PASSWORD","취소":"CANCEL","인증 및 열람":"AUTHENTICATE & ACCESS","열람 권한 제한":"ACCESS RESTRICTED","종결 사건 파일":"CLOSED CASE FILE","해당 기록은 현재 계정의 보안 인가 등급으로 열람할 수 없습니다.":"YOUR CURRENT CLEARANCE LEVEL DOES NOT PERMIT ACCESS TO THIS RECORD.","확인":"OK","부서·문서 검색":"SEARCH DEPARTMENTS & DOCUMENTS","재단 로고":"FOUNDATION LOGO","O5 평의회":"O5 COUNCIL","행정관리":"ADMINISTRATION","윤리위원회":"ETHICS COMMITTEE","긴급위협전술대응당국":"EMERGENCY THREAT TACTICS AUTHORITY","기록정보보안행정처":"RECORDS AND INFORMATION SECURITY ADMINISTRATION","부서":"DEPARTMENTS","내부 부서":"INTERNAL DEPARTMENTS","외무부":"EXTERNAL AFFAIRS","공학기술지원부":"ENGINEERING & TECHNICAL SUPPORT","정보국":"INTELLIGENCE AGENCY","내부보안부":"INTERNAL SECURITY","물류지원부":"LOGISTICS","생산부":"PRODUCTION","의료부":"MEDICAL","과학부":"SCIENCE","보안부":"SECURITY","내부재판부":"INTERNAL TRIBUNAL","내부연구분석부":"INTERNAL RESEARCH & ANALYSIS","방화부":"FIRE SUPPRESSION DEPARTMENT","업무 홈":"WORKSPACE","대시보드":"DASHBOARD","문서 보관함":"DOCUMENT ARCHIVE","기록 및 열람 문서":"RECORDS & REFERENCE DOCUMENTS","업무 목록":"TASKS","개인 작업":"PERSONAL TASKS","부서 및 시설":"DEPARTMENTS & FACILITIES","전체 재단 인덱스":"FOUNDATION INDEX","제한 인원 기록":"RESTRICTED PERSONNEL RECORDS","상위 인가":"HIGHER CLEARANCE","신원 및 소속 이력":"IDENTITY & AFFILIATION HISTORY","인가 및 접근 권한":"CLEARANCE & ACCESS RIGHTS","문서 검색 결과":"DOCUMENT SEARCH RESULTS","부서 검색 결과":"DEPARTMENT SEARCH RESULTS","검색 결과 없음.":"NO RESULTS FOUND.","크레딧 및 시스템 정보":"CREDITS & SYSTEM INFORMATION","크레딧":"CREDITS","이전 달":"PREVIOUS MONTH","다음 달":"NEXT MONTH","근무 시작":"SHIFT STARTED","출근 기록 없음":"NO CLOCK-IN RECORD","연결":"CONNECTED","제한":"RESTRICTED","기지":"SITE","재단 내부 업무 포털에 오신 것을 환영합니다.":"WELCOME TO THE FOUNDATION INTERNAL WORK PORTAL.","내부 업무망 연결됨":"INTERNAL NETWORK CONNECTED","근태 및 세션":"ATTENDANCE & SESSION","퇴근 기록":"CLOCK OUT","출근 기록":"CLOCK IN","이 브라우저에 로컬로 기록됩니다.":"RECORDED LOCALLY IN THIS BROWSER.","바로가기":"QUICK ACCESS","행정 요청":"ADMINISTRATIVE REQUEST","업무 관련 요청을 작성해 이 브라우저의 요청 목록에 보관합니다.":"SUBMIT WORK-RELATED REQUESTS AND SAVE THEM IN THIS BROWSER.","요청 유형":"REQUEST TYPE","휴가 신청":"LEAVE REQUEST","시설 지원":"FACILITIES SUPPORT","장비 요청":"EQUIPMENT REQUEST","일정 조정":"SCHEDULE CHANGE","기타 행정 요청":"OTHER ADMINISTRATIVE REQUEST","요청 내용":"REQUEST DETAILS","요청 내용을 입력하십시오.":"ENTER YOUR REQUEST DETAILS.","요청 작성":"SUBMIT REQUEST","내부 공지":"INTERNAL NOTICES","관련 기록 보기 →":"VIEW RELATED RECORDS →","업무 포털 이용 안내":"PORTAL USAGE GUIDELINES","문서 열람은 각 기록에 설정된 인가 및 잠금 규칙을 따릅니다.":"DOCUMENT ACCESS IS GOVERNED BY THE CLEARANCE AND LOCK RULES SET FOR EACH RECORD.","시스템 안내":"SYSTEM NOTICE","기록 열람 유의사항":"RECORD ACCESS NOTICE","업무상 필요한 범위에서 자료를 열람하고, 열람 기록은 브라우저 세션에 보존됩니다.":"ACCESS MATERIALS ONLY AS REQUIRED FOR YOUR DUTIES. ACCESS LOGS ARE RETAINED FOR THIS BROWSER SESSION.","기록 관리":"RECORDS MANAGEMENT","개인 업무 목록":"PERSONAL TASK LIST","업무 목록에서 항목을 추가하고 완료 상태를 관리할 수 있습니다.":"ADD ITEMS TO YOUR TASK LIST AND TRACK THEIR COMPLETION.","업무 도구":"WORK TOOLS","내 업무":"MY WORK","전체 업무 →":"ALL TASKS →","진행 중 담당 건":"ACTIVE ASSIGNMENTS","누적 완료":"COMPLETED TO DATE","연구팀장 재직 기간 누적 업무 실적 · 개인 할 일 목록은 별도 관리":"CUMULATIVE WORK RECORD AS HEAD OF RESEARCH · PERSONAL TASKS ARE TRACKED SEPARATELY","개인 할 일 목록에 등록된 항목이 없습니다.":"NO PERSONAL TASKS HAVE BEEN ADDED.","개인 업무 추가 및 관리 →":"ADD & MANAGE PERSONAL TASKS →","열람 →":"ACCESS →","일정":"SCHEDULE","문서 검색…":"SEARCH DOCUMENTS…","기록 색인을 불러오는 중…":"LOADING RECORD INDEX…","요청을 처리하지 못했습니다.":"THE REQUEST COULD NOT BE PROCESSED.","검색 결과가 없습니다.":"NO SEARCH RESULTS.","재단 내부 기록 및 열람 문서. 각 항목은 독립된 위키 문서로 관리됩니다.":"INTERNAL FOUNDATION RECORDS AND REFERENCE DOCUMENTS. EACH ENTRY IS MAINTAINED AS AN INDEPENDENT WIKI DOCUMENT.","왼쪽 색인에서 문서를 선택하거나":"SELECT A DOCUMENT FROM THE INDEX ON THE LEFT OR","새 문서 작성":"CREATE NEW DOCUMENT","새 기록을 작성하십시오.":"TO CREATE A NEW RECORD.","문서는 개별 Markdown 파일로 저장됩니다.":"DOCUMENTS ARE SAVED AS INDIVIDUAL MARKDOWN FILES.","이 문서는 별도 암호가 설정되어 있습니다. 열람 권한을 확인하십시오.":"THIS DOCUMENT IS PASSWORD-PROTECTED. VERIFY YOUR ACCESS AUTHORIZATION.","제공된 힌트 없음":"NO HINT PROVIDED","문서 암호 입력":"ENTER DOCUMENT PASSWORD","인증 실패. 암호를 확인하십시오.":"AUTHENTICATION FAILED. CHECK THE PASSWORD.","문서 편집":"EDIT DOCUMENT","문서 제목":"DOCUMENT TITLE","# 제목\n\n본문을 작성하십시오.\n\n## 항목\n- 내용":"# Title\n\nWrite the document body here.\n\n## Section\n- Content","기존 암호 유지하려면 비워두기":"LEAVE BLANK TO KEEP THE EXISTING PASSWORD","잠금 사용 시 입력":"ENTER WHEN ENABLING THE LOCK","암호를 떠올릴 수 있는 힌트":"PASSWORD HINT","이 문서를 삭제할까요?":"DELETE THIS DOCUMENT?","내보내기는 로컬 위키 서버에서만 가능합니다.":"EXPORT IS ONLY AVAILABLE THROUGH THE LOCAL WIKI SERVER.","ARCHIVE INDEX":"ARCHIVE INDEX","DOCUMENT INDEX":"DOCUMENT INDEX","ADD DOCUMENT":"ADD DOCUMENT","NEW DOCUMENT":"NEW DOCUMENT","EXPORT FOR PUBLISHING":"EXPORT FOR PUBLISHING","알파":"ALPHA","베타":"BETA","감마":"GAMMA","델타":"DELTA","엡실론":"EPSILON","제타":"ZETA","에타":"ETA","세타":"THETA","요타":"IOTA","카파":"KAPPA","람다":"LAMBDA","오미크론":"OMICRON","파이":"PI","시그마":"SIGMA","타우":"TAU","프시":"PSI","오메가":"OMEGA","스티그마":"STIGMA","알파-1 붉은 오른손":"Alpha-1 “Red Right Hand”","알파-4 조랑말 속달우편":"Alpha-4 “Pony Express”","알파-9 최후 희망":"Alpha-9 “Last Hope”","베타-4 조난자들":"Beta-4 “Castaways”","감마-5 훈제 청어":"Gamma-5 “Red Herrings”","감마-6 심해 섭식자":"Gamma-6 “Deep Feeders”","엡실론-11 구미호":"Epsilon-11 “Nine-Tailed Fox”","제타-9 뒤쥐":"Zeta-9 “Mole Rats”","카파-10 스카이넷":"Kappa-10 “Skynet”","오메가-7 판도라의 상자":"Omega-7 “Pandora’s Box”","열람자: SCP-97246 (\"Andrea\")":"VIEWER: SCP-97246 (\"ANDREA\")","보안 인가: Thaumiel · Level 5":"CLEARANCE: THAUMIEL · LEVEL 5","직원 정보 열기":"OPEN PERSONNEL RECORD","열람자: SCP-97246 (Andrea) · 보안 인가: Thaumiel · Level 5 · 직원 정보 열기":"VIEWER: SCP-97246 (ANDREA) · CLEARANCE: THAUMIEL · LEVEL 5 · OPEN PERSONNEL RECORD","일반 업무 포털로 돌아가기":"RETURN TO STANDARD WORK PORTAL","손글씨 메모":"HANDWRITTEN NOTE","목록 닫기":"CLOSE DIRECTORY","닫기":"CLOSE","WORKSPACE":"WORKSPACE","SYSTEM":"SYSTEM","RESTRICTED ACCESS":"RESTRICTED ACCESS","재단 디렉터리":"FOUNDATION DIRECTORY","부서, 보안 시설 및 기동특무부대 인덱스를 검색합니다.":"SEARCH THE INDEX OF DEPARTMENTS, SECURE FACILITIES, AND MOBILE TASK FORCES.","디렉터리 열기":"OPEN DIRECTORY","시스템 현황":"SYSTEM STATUS","누적 검토 기록":"RECORDS REVIEWED","기밀 처리 기록":"CLASSIFIED RECORDS PROCESSED","요청 처리 완료":"REQUESTS COMPLETED","세션 상태":"SESSION STATUS","정상":"NOMINAL","업무 포털":"WORK PORTAL","업무 목록 페이지":"TASK LIST","종결 사건 파일 · 총 ":"CLOSED CASE FILES · TOTAL ","모든 업무 처리 완료":"ALL ASSIGNMENTS COMPLETED","표시된 항목은 종결 처리된 사건 파일입니다. 세부 기록은 별도 열람 권한이 필요합니다.":"THE ITEMS SHOWN ARE CLOSED CASE FILES. SEPARATE CLEARANCE IS REQUIRED TO VIEW THEIR DETAILS.","종결":"CLOSED","날짜를 선택하면 해당 날짜가 표시됩니다.":"SELECT A DATE TO VIEW IT HERE.","선택됨 · 등록된 일정은 없습니다.":"SELECTED · NO EVENTS SCHEDULED.","업무 홈으로":"BACK TO WORKSPACE","업무 단말로":"BACK TO WORKSTATION","부서 목록으로":"BACK TO DEPARTMENT INDEX","문서 목록으로":"BACK TO DOCUMENT INDEX","목록에서 문서를 선택하십시오.":"SELECT A DOCUMENT FROM THE INDEX.","왼쪽 목록에서":"FROM THE INDEX ON THE LEFT","아래 목록에서":"FROM THE LIST BELOW","일반 직원용 인사 기록입니다. 제한 신원 및 별도 변칙성 기록은 이 화면에 표시되지 않습니다.":"STANDARD PERSONNEL RECORD. RESTRICTED IDENTITY AND ANOMALOUS-TRAIT RECORDS ARE NOT DISPLAYED HERE.","삭제된 페이지":"PAGE DELETED","요청한 페이지는 삭제되었습니다.":"THE REQUESTED PAGE HAS BEEN DELETED.","삭제된 기록은 덮어쓰일 때까지 남아 있습니다. 남아 있는 동안에도 열람할 수는 없습니다.":"DELETED RECORDS REMAIN UNTIL OVERWRITTEN. THEY CANNOT BE ACCESSED WHILE THEY REMAIN.","[삭제됨] 이 부서는 삭제되었습니다":"[DELETED] THIS DEPARTMENT HAS BEEN DELETED","404 · 부서 없음":"404 · DEPARTMENT NOT FOUND","해당 부서를 찾을 수 없습니다.":"THE REQUESTED DEPARTMENT COULD NOT BE FOUND.","요청한 부서는 재단 부서 목록에 등록되어 있지 않습니다.":"THE REQUESTED DEPARTMENT IS NOT LISTED IN THE FOUNDATION DIRECTORY.","접근 거부":"ACCESS DENIED","본 단말에서 ":"THIS TERMINAL DOES NOT HAVE PERMISSION TO ACCESS "," 단말에 접근할 권한이 확인되지 않습니다.":" TERMINAL.","해당 단말은 소속 인원 및 지정 인원만 열 수 있습니다.":"THIS TERMINAL IS RESTRICTED TO ASSIGNED PERSONNEL AND AUTHORIZED USERS.","본 접근 시도는 열람·접속 기록에 보존됩니다.":"THIS ACCESS ATTEMPT WILL BE RETAINED IN THE ACCESS LOG.","단말 열기":"OPEN TERMINAL","단말로 연결 중……":"CONNECTING TO TERMINAL…","인가 확인 중……":"VERIFYING AUTHORIZATION…","잠긴 문서":"LOCKED DOCUMENT","인가 코드":"AUTHORIZATION CODE","열람 등급: ":"ACCESS LEVEL: ","등급 이상":" OR HIGHER","인가 코드 잠금":"AUTHORIZATION-CODE LOCK","이전 상담":"PREVIOUS SESSION","다음 상담":"NEXT SESSION","상담 일자:":"SESSION DATE:","기타 / credits":"OTHER / CREDITS","문서를 찾을 수 없습니다":"DOCUMENT NOT FOUND","해당 문서는 존재하지 않거나 삭제되었습니다.":"THIS DOCUMENT DOES NOT EXIST OR HAS BEEN DELETED.","보안 시설 위치":"SECURE FACILITY LOCATIONS","보안 인가 등급":"SECURITY CLEARANCE LEVELS","기동특무부대":"MOBILE TASK FORCE","시설·부대":"FACILITIES & UNITS","보안 시설":"SECURE FACILITIES","연금학부":"ALCHEMY DEPARTMENT","변칙독립체참여과":"ANOMALOUS ENTITY ENGAGEMENT DIVISION","항밈학과":"ANTIMEMETICS DIVISION","보존기록과":"ARCHIVAL DIVISION","인공지능응용학과":"ARTIFICIAL INTELLIGENCE APPLICATIONS DIVISION","연속성부":"DEPARTMENT OF CONTINUITY","미지동물학과":"CRYPTOZOOLOGY DIVISION","퇴역부":"DECOMMISSIONING DEPARTMENT","삭제부":"DEPARTMENT OF DELETIONS","곤충학부":"DEPARTMENT OF ENTOMOLOGY","수학부":"DEPARTMENT OF MATHEMATICS","의사불통학부":"DEPARTMENT OF MISCOMMUNICATIONS","신화민속학부":"DEPARTMENT OF MYTHOLOGY AND FOLKLORISTICS","다른것부":"DEPARTMENT OF OTHER","형이초학부":"PATAPHYSICS DEPARTMENT","조달청산부":"DEPARTMENT OF PROCUREMENT AND LIQUIDATION","연옥공간부":"DEPARTMENT OF PURGATORIAL SPACES","스파이시 크러스트 피제리아":"SPICY CRUST PIZZERIA","초현실학부":"DEPARTMENT OF SURREALISTICS","전술신학부":"DEPARTMENT OF TACTICAL THEOLOGY","통신모니터링실":"TELECOMMUNICATIONS MONITORING OFFICE","시간변칙부":"TEMPORAL ANOMALIES DEPARTMENT","비현실부":"DEPARTMENT OF UNREALITY","이상성부":"DEPARTMENT OF ABNORMALITIES","행정부":"ADMINISTRATIVE DEPARTMENT","성명":"NAME","소속":"DIVISION","직위":"POSITION","연구 팀장":"HEAD OF RESEARCH TEAM 1","연구팀장":"RESEARCH TEAM LEAD","등록 번호":"REGISTRATION NUMBER","분류 등급":"OBJECT CLASS","내선번호":"EXTENSION","이메일":"EMAIL","계정 상태":"ACCOUNT STATUS","인증됨":"AUTHENTICATED","보안 인가":"SECURITY CLEARANCE","4등급":"LEVEL 4","열람 권한은 기존 문서별 인가 규칙을 따릅니다.":"ACCESS IS SUBJECT TO THE EXISTING CLEARANCE RULES FOR EACH DOCUMENT.","접근 제한 항목은 기존 권한 검사를 유지합니다.":"RESTRICTED ITEMS REMAIN SUBJECT TO EXISTING PERMISSION CHECKS.","기존 포털 모듈":"EXISTING PORTAL MODULE","기존 기록":"EXISTING RECORD","문서 출처 및 크레딧":"DOCUMENT SOURCES & CREDITS","변칙 인원 기록":"ANOMALOUS PERSONNEL RECORD","작성":"SUBMITTED","요청이 이 브라우저에 저장되었습니다.":"YOUR REQUEST HAS BEEN SAVED IN THIS BROWSER.","인증 정보 입력 중……":"ENTERING CREDENTIALS…","인증 확인 중……":"VERIFYING CREDENTIALS…","인가 코드가 일치하지 않습니다.":"AUTHORIZATION CODE DOES NOT MATCH.","사번과 암호를 직접 입력하십시오.":"ENTER YOUR EMPLOYEE ID AND PASSWORD.","인증 실패. 사번 또는 암호를 확인하십시오.":"AUTHENTICATION FAILED. CHECK YOUR EMPLOYEE ID OR PASSWORD.","현실 인식 점검 실패. 접속이 차단되었습니다. 불가지제 복용 상태를 확인한 뒤 다시 로그인하십시오.":"REALITY-PERCEPTION SCREENING FAILED. ACCESS HAS BEEN BLOCKED. VERIFY YOUR AMNESTIC DOSAGE BEFORE LOGGING IN AGAIN.","월":"MON","화":"TUE","수":"WED","목":"THU","금":"FRI","토":"SAT","일":"SUN","베타-7 미췬 모자장수":"Beta-7 “Maz Hatters”","감마-13 아시모프의 법칙인도자들":"Gamma-13 “Asimov’s Lawbringers”","델타-5 선두주자":"Delta-5 “Front Runners”","엡실론-6 시골뜨기":"Epsilon-6 “Village Idiots”","엡실론-9 불 먹는 차력사":"Epsilon-9 “Fire Eaters”","에타-4 썩 꺼져라 토트":"Eta-4 “Thoth, Go Away”","에타-5 예거봄버스":"Eta-5 “Jaeger Bombers”","에타-10 비례물시":"Eta-10 “See No Evil”","에타-11 사나운 야수들":"Eta-11 “Savage Beasts”","세타-4 정원사":"Theta-4 “Gardeners”","세타-90 각마기":"Theta-90 “Angle-Grinders”","요타-10 빌어먹을 FBI":"Iota-10 “Damn Feds”","람다-4 조류관찰자":"Lambda-4 “Birdwatchers”","람다-5 흰토끼":"Lambda-5 “White Rabbits”","람다-12 해충 구제":"Lambda-12 “Pest Control”","람다-14 별점테러범":"Lambda-14 “One-Star Reviewers”","뮤-3 상회입찰자":"Mu-3 “Highest Bidders”","뮤-4 디버거":"Mu-4 “Debuggers”","뮤-13 고스트버스터즈":"Mu-13 “Ghostbusters”","뉴-7 전속력으로":"Nu-7 “Hammer Down”","오미크론 로 드림팀":"Omicron Rho “Dream Team”","파이-1 도시 촌놈":"Pi-1 “City Slickers”","로-1 교수님들":"Rho-1 “The Professors”","로-9 기술지원":"Rho-9 “Technical Support”","로-19 키티라인":"Rho-19 “Kitty Line”","시그마-3 서지학자":"Sigma-3 “Bibliographers”","시그마-66 십육 톤":"Sigma-66 “Sixteen Tons”","타우-5 윤회":"Tau-5 “Samsara”","프시-7 주택 개조":"Psi-7 “Home Improvement”","프시-8 소음기":"Psi-8 “The Silencers”","오메가-0 아라오룬":"Omega-0 “Ara Orun”","오메가-12 아킬레스의 발뒤꿈치":"Omega-12 “Achilles’ Heels”","스티그마-9 자연발생하는 톱니, 지레, 도르래에서 진화함":"Stigma-9 “Evolved from Natural Gears, Levers, and Pulleys”","기동특무부대 알파-1 붉은 오른손":"MOBILE TASK FORCE Alpha-1 “Red Right Hand”","기동특무부대 알파-4 조랑말 속달우편":"MOBILE TASK FORCE Alpha-4 “Pony Express”","기동특무부대 알파-9 최후 희망":"MOBILE TASK FORCE Alpha-9 “Last Hope”","기동특무부대 베타-4 조난자들":"MOBILE TASK FORCE Beta-4 “Castaways”","기동특무부대 베타-7 미췬 모자장수":"MOBILE TASK FORCE Beta-7 “Maz Hatters”","기동특무부대 감마-5 훈제 청어":"MOBILE TASK FORCE Gamma-5 “Red Herrings”","기동특무부대 감마-6 심해 섭식자":"MOBILE TASK FORCE Gamma-6 “Deep Feeders”","기동특무부대 감마-13 아시모프의 법칙인도자들":"MOBILE TASK FORCE Gamma-13 “Asimov’s Lawbringers”","기동특무부대 델타-5 선두주자":"MOBILE TASK FORCE Delta-5 “Front Runners”","기동특무부대 엡실론-6 시골뜨기":"MOBILE TASK FORCE Epsilon-6 “Village Idiots”","기동특무부대 엡실론-9 불 먹는 차력사":"MOBILE TASK FORCE Epsilon-9 “Fire Eaters”","기동특무부대 엡실론-11 구미호":"MOBILE TASK FORCE Epsilon-11 “Nine-Tailed Fox”","기동특무부대 제타-9 뒤쥐":"MOBILE TASK FORCE Zeta-9 “Mole Rats”","기동특무부대 에타-4 썩 꺼져라 토트":"MOBILE TASK FORCE Eta-4 “Thoth, Go Away”","기동특무부대 에타-5 예거봄버스":"MOBILE TASK FORCE Eta-5 “Jaeger Bombers”","기동특무부대 에타-10 비례물시":"MOBILE TASK FORCE Eta-10 “See No Evil”","기동특무부대 에타-11 사나운 야수들":"MOBILE TASK FORCE Eta-11 “Savage Beasts”","기동특무부대 세타-4 정원사":"MOBILE TASK FORCE Theta-4 “Gardeners”","기동특무부대 세타-90 각마기":"MOBILE TASK FORCE Theta-90 “Angle-Grinders”","기동특무부대 요타-10 빌어먹을 FBI":"MOBILE TASK FORCE Iota-10 “Damn Feds”","기동특무부대 카파-10 스카이넷":"MOBILE TASK FORCE Kappa-10 “Skynet”","기동특무부대 람다-4 조류관찰자":"MOBILE TASK FORCE Lambda-4 “Birdwatchers”","기동특무부대 람다-5 흰토끼":"MOBILE TASK FORCE Lambda-5 “White Rabbits”","기동특무부대 람다-12 해충 구제":"MOBILE TASK FORCE Lambda-12 “Pest Control”","기동특무부대 람다-14 별점테러범":"MOBILE TASK FORCE Lambda-14 “One-Star Reviewers”","기동특무부대 뮤-3 상회입찰자":"MOBILE TASK FORCE Mu-3 “Highest Bidders”","기동특무부대 뮤-4 디버거":"MOBILE TASK FORCE Mu-4 “Debuggers”","기동특무부대 뮤-13 고스트버스터즈":"MOBILE TASK FORCE Mu-13 “Ghostbusters”","기동특무부대 뉴-7 전속력으로":"MOBILE TASK FORCE Nu-7 “Hammer Down”","기동특무부대 오미크론 로 드림팀":"MOBILE TASK FORCE Omicron Rho “Dream Team”","기동특무부대 파이-1 도시 촌놈":"MOBILE TASK FORCE Pi-1 “City Slickers”","기동특무부대 로-1 교수님들":"MOBILE TASK FORCE Rho-1 “The Professors”","기동특무부대 로-9 기술지원":"MOBILE TASK FORCE Rho-9 “Technical Support”","기동특무부대 로-19 키티라인":"MOBILE TASK FORCE Rho-19 “Kitty Line”","기동특무부대 시그마-3 서지학자":"MOBILE TASK FORCE Sigma-3 “Bibliographers”","기동특무부대 시그마-66 십육 톤":"MOBILE TASK FORCE Sigma-66 “Sixteen Tons”","기동특무부대 타우-5 윤회":"MOBILE TASK FORCE Tau-5 “Samsara”","기동특무부대 프시-7 주택 개조":"MOBILE TASK FORCE Psi-7 “Home Improvement”","기동특무부대 프시-8 소음기":"MOBILE TASK FORCE Psi-8 “The Silencers”","기동특무부대 오메가-0 아라오룬":"MOBILE TASK FORCE Omega-0 “Ara Orun”","기동특무부대 오메가-7 판도라의 상자":"MOBILE TASK FORCE Omega-7 “Pandora’s Box”","기동특무부대 오메가-12 아킬레스의 발뒤꿈치":"MOBILE TASK FORCE Omega-12 “Achilles’ Heels”","기동특무부대 스티그마-9 자연발생하는 톱니, 지레, 도르래에서 진화함":"MOBILE TASK FORCE Stigma-9 “Evolved from Natural Gears, Levers, and Pulleys”","개인 작업 및 진행 상태":"PERSONAL TASKS & STATUS","재단 내부 디렉터리":"INTERNAL FOUNDATION DIRECTORY","누적 처리 실적 기준 · 현재 세션 기록은 별도 보존":"BASED ON CUMULATIVE WORKLOAD METRICS · CURRENT SESSION RECORDS ARE STORED SEPARATELY.","본 단말의 문서는 크리에이티브 커먼즈 저작자표시-동일조건변경허락 3.0에 따라 SCP 재단 세계관(scpwiki.com)에서 파생된 2차 창작입니다. 출처는 크레딧 문서 참조.":"DOCUMENTS ON THIS TERMINAL ARE DERIVATIVE WORKS BASED ON THE SCP FOUNDATION UNIVERSE (SCPWIKI.COM), LICENSED UNDER CC BY-SA 3.0. SEE CREDITS FOR SOURCES.","본 단말의 문서는 크리에이티브 커먼즈 저작자표시-동일조건변경허락 3.0에 따라 SCP 재단 세계관(scpwiki.com)에서 파생된 2차 창작입니다. 출처는 CREDITS 문서 참조.":"DOCUMENTS ON THIS TERMINAL ARE DERIVATIVE WORKS BASED ON THE SCP FOUNDATION UNIVERSE (SCPWIKI.COM), LICENSED UNDER CC BY-SA 3.0. SEE CREDITS FOR SOURCES.","현재 시각":"CURRENT TIME","오늘":"TODAY","이번 달":"THIS MONTH","근무 일수":"DAYS ON DUTY","기록 보관":"RECORDS ARCHIVE","업무 현황":"WORK STATUS","요청 목록":"REQUEST QUEUE","요청 상태":"REQUEST STATUS","진행 중":"IN PROGRESS","완료":"COMPLETE","대기":"PENDING","긴급":"URGENT","일반":"STANDARD","높음":"HIGH","보통":"MEDIUM","낮음":"LOW","모두":"ALL","전체":"ALL","저장":"SAVE","수정":"EDIT","삭제":"DELETE","추가":"ADD","검색":"SEARCH","초기화":"RESET","선택":"SELECT","선택 안 함":"NONE SELECTED","등록":"REGISTER","확인 중":"VERIFYING","불러오는 중":"LOADING","처리 중":"PROCESSING","요청":"REQUEST","기록":"RECORD","업무":"ASSIGNMENT","인원":"PERSONNEL","시설":"FACILITIES","문서":"DOCUMENT","일자":"DATE","시간":"TIME","상태":"STATUS","이름":"NAME","내용":"DETAILS","비고":"NOTES","없음":"NONE","미지정":"UNASSIGNED","오늘의 업무":"TODAY'S ASSIGNMENTS","본 단말의 문서는 크리에이티브 커먼즈 저작자표시-동일조건변경허락 3.0에 따라 SCP 재단 세계관(scpwiki.com)에서 파생된 2차 창작입니다. ":"DOCUMENTS ON THIS TERMINAL ARE DERIVATIVE WORKS BASED ON THE SCP FOUNDATION UNIVERSE (SCPWIKI.COM), LICENSED UNDER CC BY-SA 3.0. ","출처는 ":"SOURCES: "," 문서 참조.":" SEE THE CREDITS DOCUMENT.","HIGHER CLEARANCE 기록":"HIGHER CLEARANCE RECORDS"};
  const entries=Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
- const englishDuration=700, freezeMs=420;
+ const englishDuration=500, freezeMs=420;
  const excludedSelector='.body.doc, .body.prose, .doc-body, .document-body, .wiki-content, .markdown-body, .medical-quiz, .quiz-content';
  const textOriginals=new Map();
  const lastTranslated=new WeakMap();
@@ -1075,7 +1081,6 @@ window.foundationHijack = function(destination){
    },englishDuration);
  }
  function scheduleRun(){window.setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(run)),80);}
- window.__triggerPortalEnglishPhase=run;
  window.addEventListener('portal-authenticated',scheduleRun,{once:true});
  // Fallback trigger: observe the authenticated portal becoming visible, even if the custom event is missed.
  const appNode=document.getElementById('app');

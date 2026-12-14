@@ -167,7 +167,7 @@ async function load(){
   $('#content').innerHTML='<div class="no-doc"><div class="eyebrow">보관함 스냅샷을 찾을 수 없음</div><h2>공개 기록이 없습니다.</h2><p><code>'+esc(required)+'</code> 파일을 저장소 최상위 경로에 업로드하십시오.</p></div>';
  }
 }
-$('#homeBtn').onclick=()=>location.href='index.html';
+$('#homeBtn').onclick=()=>{location.href='index.html#home';};
 $('#search').oninput=renderList;$('#category').onchange=renderList;
 load();
 </script>
