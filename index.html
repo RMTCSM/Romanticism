@@ -306,7 +306,6 @@ let closedPage = 1;
 let secretPageActive = false;
 let incidentRecordOpen = false;
 let incidentUnlocked = false;
-let ellipsisClicks = [];
 const MED_URL = "https://claude.ai/artifact/W4YaSiMUXu2FxugJRzJNJ7";
 const PORTAL_URL = "https://claude.ai/artifact/TtCyFtSXR2BeA1xdkuiA1K";
 const THEME_KEY = MODE === "portal" ? "themeP" : "theme";
@@ -610,7 +609,7 @@ function creditsView(){
 }
 function notFound(r){ return '<div class="crumb">문서 '+esc(r)+'</div><h1 class="title">문서를 찾을 수 없습니다</h1><div class="note">해당 문서는 존재하지 않거나 삭제되었습니다.</div><div class="backs"><a href="#home">부서 목록으로</a></div>'; }
 
-const CREDITS = '해당 아티팩트 내의 요소들은\n"MontagueETC"가 창작하고 "Cubic72"가 번역한 "SCP-⌘",\n"Jerden"과 "MontagueETC"가 창작하고 "Cubic72"가 번역한 "부서",\n"보안 시설 위치", "기동특무부대", "보안 인가 등급" 목록,\n"Aelanna"가 제작한 SCP 재단 로고,\n"EstrellaYoshte", "Jerden", "Cosmophilus", "Barbaking", "Nodulation", "TSATPWTCOTTTADC", "Calibold", "HammerMaiden", "Grigori Karpin", "Aethris", "Agente Shuffle", "Billith" 등이 제작한 각 부서 로고\n를 기반으로 창작되었습니다.\n\n[SCP-⌘ · 전율하는 왕국 아래에](https://scpko.wikidot.com/scp-6445)\n[Fire Suppression Department Hub](https://scpko.wikidot.com/fire-suppression-department-hub)\n[SCP-001](https://scpko.wikidot.com/scp-001)\n[Dr. Clef Proposal](https://scpko.wikidot.com/dr-clef-s-proposal)\n[부서](https://scpko.wikidot.com/departments)\n[보안 시설 위치](https://scpko.wikidot.com/secure-facilities-locations)\n[기동특무부대](https://scpko.wikidot.com/task-forces)\n[보안 인가 등급](https://scpko.wikidot.com/security-clearance-levels)\n\nSCP 재단 로고를 포함한 SCP 재단 관련 콘텐츠는 크리에이티브 커먼즈 저작자표시-동일조건변경허락 3.0을 따르며, 모든 설정은 [https://scpwiki.com/](https://scpwiki.com/) 및 그 저작자에서 기원합니다. 위 콘텐츠에서 파생된 이 글 또한 크리에이티브 커먼즈 저작자표시-동일조건변경허락 3.0으로 배포됩니다. ([라이선스 안내](https://scpko.wikidot.com/licensing-guide))';
+const CREDITS = '참고 및 원문\n[Fire Suppression Department Hub](https://scpko.wikidot.com/fire-suppression-department-hub)\n[SCP-001](https://scpko.wikidot.com/scp-001)\n[Dr. Clef Proposal](https://scpko.wikidot.com/dr-clef-s-proposal)\n\n해당 아티팩트 내의 요소들은\n"MontagueETC"가 창작하고 "Cubic72"가 번역한 "SCP-⌘",\n"Jerden"과 "MontagueETC"가 창작하고 "Cubic72"가 번역한 "부서",\n"보안 시설 위치", "기동특무부대", "보안 인가 등급" 목록,\n"Aelanna"가 제작한 SCP 재단 로고,\n"EstrellaYoshte", "Jerden", "Cosmophilus", "Barbaking", "Nodulation", "TSATPWTCOTTTADC", "Calibold", "HammerMaiden", "Grigori Karpin", "Aethris", "Agente Shuffle", "Billith" 등이 제작한 각 부서 로고\n를 기반으로 창작되었습니다.\n\n[SCP-⌘ · 전율하는 왕국 아래에](https://scpko.wikidot.com/scp-6445)\n[부서](https://scpko.wikidot.com/departments)\n[보안 시설 위치](https://scpko.wikidot.com/secure-facilities-locations)\n[기동특무부대](https://scpko.wikidot.com/task-forces)\n[보안 인가 등급](https://scpko.wikidot.com/security-clearance-levels)\n\nSCP 재단 로고를 포함한 SCP 재단 관련 콘텐츠는 크리에이티브 커먼즈 저작자표시-동일조건변경허락 3.0을 따르며, 모든 설정은 [https://scpwiki.com/](https://scpwiki.com/) 및 그 저작자에서 기원합니다. 위 콘텐츠에서 파생된 이 글 또한 크리에이티브 커먼즈 저작자표시-동일조건변경허락 3.0으로 배포됩니다. ([라이선스 안내](https://scpko.wikidot.com/licensing-guide))';;
 
 const QUIZ = [
   {q:"금일 처방받은 불가지제를 복용하였습니까?", o:["복용함.","복용하지 않음.","불가지제가 나를 복용함."], a:0},
@@ -776,9 +775,8 @@ document.addEventListener("click", function(event){
   }
 }, true);
 
-// Hidden seventh page: triple-click the ellipsis within one second.
-// Capture-phase delegation survives redraws and prevents other task handlers
-// from consuming the click before the secret-page counter sees it.
+// The ellipsis on 업무 목록 is the direct entry point to the hidden page.
+// A single click opens the restricted task index (???).
 document.addEventListener("click", function(event){
   const target = event.target && (event.target.closest ? event.target : event.target.parentElement);
   const trigger = target && target.closest ? target.closest("[data-ellipsis-jump]") : null;
@@ -786,16 +784,10 @@ document.addEventListener("click", function(event){
   event.preventDefault();
   event.stopPropagation();
   if(event.stopImmediatePropagation) event.stopImmediatePropagation();
-  const now = Date.now();
-  ellipsisClicks = ellipsisClicks.filter(t => now - t <= 1000);
-  ellipsisClicks.push(now);
-  if(ellipsisClicks.length >= 3){
-    ellipsisClicks = [];
-    secretPageActive = true;
-    incidentRecordOpen = false;
-    incidentUnlocked = false;
-    draw();
-  }
+  secretPageActive = true;
+  incidentRecordOpen = false;
+  incidentUnlocked = false;
+  draw();
 }, true);
 
 $("#hdrLogo").innerHTML = LOGO;
