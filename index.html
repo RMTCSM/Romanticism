@@ -546,7 +546,17 @@ function tasksView(){
   '전개념적 정보 노출 인원 사후 인지 평가',
   '현실 조정자 개체 관련 현상학적 관찰 기록',
   '비정형 격리 공간의 서술적 경계 및 접근 조건 검토',
-  '초현실학부 공동 연구 자료의 개념적 일관성 심사'
+  '초현실학부 공동 연구 자료의 개념적 일관성 심사',
+  '관측자 부재 상태에서 지속된 현상 재현 가능성 검증',
+  '상호 모순되는 증언의 공통 현실 기준점 추출',
+  '비유클리드 구조 내부의 이동 경로와 공간 인식 비교',
+  '개념 오염 의심 문서의 열람 순서 및 인지 영향 분석',
+  '현실 서술 불일치 구역의 임시 접근 지침 개정',
+  '불가지제 미복용 인원의 초현실 현상 노출 후속 관찰',
+  '기록 매체에 따라 달라지는 변칙 현상 묘사 차이 조사',
+  '인과 역전 의심 사건의 선후 관계 및 목격 기록 대조',
+  '초현실학부 격리 대상의 명칭 변경에 따른 인식 변화 검토',
+  '비논리적 현상 장기 관측 자료 종합 및 종결 보고'
  ];
  const pad=(n)=>String(n).padStart(4,'0');
  const makeDate=(n)=>{
@@ -599,10 +609,19 @@ function tasksView(){
  const visible=all.slice(pageStart,pageStart+pageSize);
  const pageButtons=[];
  const addPage=(n)=>pageButtons.push('<button type="button" class="closed-page'+(closedPage===n?' active':'')+'" data-closed-page="'+n+'" aria-current="'+(closedPage===n?'page':'false')+'">'+n+'</button>');
+ const addJump=(target)=>pageButtons.push('<button type="button" class="closed-page closed-ellipsis" data-closed-page="'+target+'" aria-label="'+target+'페이지로 이동">…</button>');
+ if(closedPage>1) addPage(closedPage-1);
  addPage(1); addPage(2);
- pageButtons.push('<span class="closed-ellipsis" aria-hidden="true">…</span>');
- addPage(129); addPage(130);
- return '<div class="crumb">WORKSPACE / CLOSED CASES</div><h1 class="title">업무 목록</h1><div class="meta"><span>종결 사건 파일 · 총 1,300건</span><span>모든 업무 처리 완료</span></div><div class="closed-list">'+visible.map(c=>'<button type="button" class="closed-case" data-closed-file><span class="closed-check">✓</span><span class="closed-main"><b>'+c[1]+'</b><small>'+c[0]+' · 종결 '+c[2]+'</small></span><span class="closed-state">종결</span><span class="closed-lock">▣</span></button>').join('')+'</div><nav class="closed-pagination" aria-label="업무 목록 페이지">'+pageButtons.join('')+'</nav><div class="closed-foot">표시된 항목은 종결 처리된 사건 파일입니다. 세부 기록은 별도 열람 권한이 필요합니다.</div><div class="backs"><a href="#home">업무 홈으로</a></div>';
+ if(closedPage>4) addJump(Math.max(3,closedPage-10));
+ if(closedPage>2 && closedPage<129){
+   const start=Math.max(3,closedPage-1), end=Math.min(128,closedPage+1);
+   for(let n=start;n<=end;n++) if(n!==1&&n!==2) addPage(n);
+ }
+ if(closedPage<127) addJump(Math.min(128,closedPage+10));
+ addPage(128); addPage(129); addPage(130);
+ if(closedPage<130) addPage(closedPage+1);
+ const uniqueButtons=[...new Map(pageButtons.map(x=>[x,x])).values()];
+ return '<div class="crumb">WORKSPACE / CLOSED CASES</div><h1 class="title">업무 목록</h1><div class="meta"><span>종결 사건 파일 · 총 1,300건 · 130페이지</span><span>모든 업무 처리 완료</span></div><div class="closed-list">'+visible.map(c=>'<button type="button" class="closed-case" data-closed-file><span class="closed-check">✓</span><span class="closed-main"><b>'+c[1]+'</b><small>'+c[0]+' · 종결 ████. ██. ██.</small></span><span class="closed-state">종결</span><span class="closed-lock">▣</span></button>').join('')+'</div><nav class="closed-pagination" aria-label="업무 목록 페이지">'+uniqueButtons.join('')+'</nav><div class="closed-foot">표시된 항목은 종결 처리된 사건 파일입니다. 세부 기록은 별도 열람 권한이 필요합니다.</div><div class="backs"><a href="#home">업무 홈으로</a></div>';
 }
 function yoonHome(){
   return '<div class="crumb">SCP FOUNDATION / SECURE PERSONNEL TERMINAL</div>'+ 
