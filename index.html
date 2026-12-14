@@ -760,6 +760,22 @@ function draw(){
   try { window.scrollTo(0, 0); } catch(e){}
 }
 
+// Navigation back to 업무 목록 must always restore the public task list,
+// even when the URL hash is already #tasks and the document password view is open.
+document.addEventListener("click", function(event){
+  const clicked = event.target && (event.target.closest ? event.target : event.target.parentElement);
+  const taskLink = clicked && clicked.closest ? clicked.closest('a[href="#tasks"]') : null;
+  if(!taskLink) return;
+  incidentRecordOpen = false;
+  incidentUnlocked = false;
+  secretPageActive = false;
+  closedPage = 1;
+  if(route() === "tasks"){
+    event.preventDefault();
+    draw();
+  }
+}, true);
+
 // Hidden seventh page: triple-click the ellipsis within one second.
 // Capture-phase delegation survives redraws and prevents other task handlers
 // from consuming the click before the secret-page counter sees it.
