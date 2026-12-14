@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>문서 보관함</title>
+<title>SCP FOUNDATION · 문서 보관함</title>
 <style>
 :root{--bg:#f3f5f3;--panel:#fff;--panel2:#f7f8f7;--line:#d8dfda;--text:#26332d;--muted:#718078;--accent:#7c2435;--accent-soft:#f3e9ec;--shadow:0 8px 28px #15251a0b;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Arial,"Helvetica Neue",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh}body[data-view="scp"]{--bg:#0d0b0b;--panel:#151112;--panel2:#1c1718;--line:#392c2f;--text:#e8e0df;--muted:#a09491;--accent:#a52a3f;--accent-soft:#2a1217;--shadow:0 8px 28px #0005}
@@ -11,7 +11,7 @@ a{color:var(--accent)}button,input,select{font:inherit}button{cursor:pointer;bor
 </style>
 </head>
 <body data-view="researcher">
-<header class="top"><div class="brand"><div class="seal">⌘</div><div>SCP 재단<small>문서 보관함</small></div></div><div class="top-right"><button id="homeBtn">메인 터미널</button></div></header>
+<header class="top"><div class="brand"><div class="seal">⌘</div><div>SCP FOUNDATION<small>문서 보관함</small></div></div><div class="top-right"><button id="homeBtn">메인 터미널</button></div></header>
 <div class="shell"><aside class="side"><div class="eyebrow">공개 색인 / 읽기 전용</div><h2 id="archiveTitle">문서 보관함</h2><input id="search" class="search" type="search" placeholder="공개 기록 검색…"><select id="category" class="filter">
 <option value="">전체 분류</option>
 <option value="보고서">보고서</option>
@@ -21,7 +21,7 @@ a{color:var(--accent)}button,input,select{font:inherit}button{cursor:pointer;bor
 <option value="기록(서술)">기록(서술)</option>
 </select><div class="count"><span class="pill" id="recordCount">0건</span><span class="pill">읽기 전용</span></div><div class="doc-list" id="docList"><div class="empty-list">보관함을 불러오는 중…</div></div></aside>
 <main class="main"><div class="crumb">재단 / 문서 보관함</div><div id="content"><div class="no-doc">공개 기록을 불러오는 중…</div></div></main></div>
-<div class="footer">공개 배포본 · 읽기 전용 · 이 보관함은 정적 공개 페이지입니다. 공개 JSON 파일에 포함된 자료에 별도의 접근 제한이나 보호 기능을 제공하지 않습니다.<br>공개 대상으로 선택된 기록만 표시됩니다. 숨김 및 암호 보호 기록은 공개 스냅샷에서 제외됩니다.</div>
+<div class="footer">공개 배포본 · 읽기 전용 · 이 보관함은 정적 공개 페이지입니다. 공개 JSON 파일에 포함된 자료에 별도의 접근 제한이나 보호 기능을 제공하지 않습니다.<br>공개 대상으로 선택된 기록만 표시됩니다. 암호 보호 기록은 목록에 표시되며, 암호 확인 후 본문을 열람할 수 있습니다.</div>
 <script>
 const $=s=>document.querySelector(s);
 let docs=[],currentKey=null;
@@ -48,10 +48,11 @@ function markdown(src){
  x=x.replace(/(?:<li>.*<\/li>\n?)+/g,m=>'<ul>'+m+'</ul>');
  x=x.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
  x=x.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2">$1</a>');
- return x.split(/\n\s*\n/).map(p=>/^<(h[1-6]|ul|blockquote|hr)/i.test(p.trim())?p:'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('\n');
+ x=x.replace(/(?:^\|.*\|\n?){2,}/gm,block=>{const rows=block.trim().split('\n').map(line=>line.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim()));const usable=rows.filter(r=>!r.every(c=>/^:?-{3,}:?$/.test(c)));if(!usable.length)return block;const head=usable[0],body=usable.slice(1);return '<table><thead><tr>'+head.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+body.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';});
+ return x.split(/\n\s*\n/).map(p=>/^<(h[1-6]|ul|blockquote|hr|table)/i.test(p.trim())?p:'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('\n');
 }
 function bodyOf(d){return d.bodyFormat==='html'?cleanHTML(d.body||''):cleanHTML(markdown(d.body||''));}
-function eligible(d){return d&&d.id&&d.title&&!d.indexHidden&&d.publishPublic!==false&&!d.locked&&!d.password&&!d.passwordHash;}
+function eligible(d){return d&&d.id&&d.title&&!d.indexHidden&&d.publishPublic!==false;}
 function filtered(){
  const q=$('#search').value.trim().toLowerCase(),cat=$('#category').value;
  return docs.filter(d=>eligible(d)&&(!cat||categoryOf(d)===cat)&&(!q||[d.id,d.title,categoryOf(d),d.department,d.author,d.body,d._archiveSource].join(' ').toLowerCase().includes(q)));
@@ -65,7 +66,15 @@ function open(key){
  const d=docs.find(x=>x._key===key);if(!d){currentKey=null;$('#content').innerHTML='<div class="no-doc">요청한 공개 기록을 찾을 수 없습니다.</div>';renderList();return;}
  currentKey=key;
  const inf=[['문서 ID',d.id],['문서 유형',categoryOf(d)],['보관함 구분',d._archiveSource||'연구원'],['소속 부서',d.department||'—'],['작성일',d.date||'—'],['보안 인가',d.classification||d.clearance||'—'],['상태',d.status||'—'],['버전',d.version||'—'],['작성자',d.author||'—'],['참조 번호',d.refNo||'—'],['관련 기록',d.related||'—']];
- $('#content').innerHTML=`<div class="doc-head"><div class="eyebrow">${esc(d.id.toUpperCase())} / 공개본</div><h1>${esc(d.title||d.id)}</h1><div class="sub">${esc(categoryOf(d))} · ${esc(d.date||'')}</div><div class="tags"><span class="tag">${esc(d.classification||d.clearance||'공개 배포')}</span><span class="tag">${esc(d.status||'공개됨')}</span><span class="tag">읽기 전용</span>${d._archiveSource==='SCP'?'<span class="tag">SCP</span>':''}</div></div><div class="body-grid"><article class="article">${bodyOf(d)}</article><aside class="info"><h3>기록 정보</h3>${inf.map(x=>`<div class="info-row"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('')}</aside></div>`;
+ const head=`<div class="doc-head"><div class="eyebrow">${esc(d.id.toUpperCase())} / 공개본</div><h1>${esc(d.title||d.id)}</h1><div class="sub">${esc(categoryOf(d))} · ${esc(d.date||'')}</div><div class="tags"><span class="tag">${esc(d.classification||d.clearance||'공개 배포')}</span><span class="tag">${esc(d.status||'공개됨')}</span><span class="tag">읽기 전용</span></div></div>`;
+ const info=`<aside class="info"><h3>기록 정보</h3>${inf.map(x=>`<div class="info-row"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('')}</aside>`;
+ const locked=!!(d.locked||d.password||d.passwordHash);
+ const unlocked=sessionStorage.getItem('unlocked:'+d.id)==='1';
+ if(locked&&!unlocked){$('#content').innerHTML=head+`<div class="body-grid"><article class="article"><div class="notice"><strong>열람 제한 · 4등급 이상</strong><p>문서 본문은 암호 확인 후 표시됩니다.</p><p><b>암호 힌트 (ASCII 8-bit binary)</b><br><code>${esc(d.hint||'')}</code></p><label for="docPassword">암호 입력</label><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="docPassword" type="password" autocomplete="off" style="flex:1;min-width:180px;padding:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:4px"><button id="unlockDoc">문서 열람</button></div><p id="pwError" role="status" aria-live="polite"></p></div></article>${info}</div>`;
+  $('#unlockDoc').onclick=()=>{if($('#docPassword').value===String(d.password||'')){sessionStorage.setItem('unlocked:'+d.id,'1');open(key);}else{$('#pwError').textContent='암호가 일치하지 않습니다.';}};
+  $('#docPassword').onkeydown=e=>{if(e.key==='Enter')$('#unlockDoc').click();};
+ }else{$('#content').innerHTML=head+`<div class="body-grid"><article class="article">${bodyOf(d)}</article>${info}</div>`;}
+
  renderList();const p=new URLSearchParams(location.search);p.set('doc',d.id);history.replaceState(null,'','?'+p.toString());
 }
 function unpack(x){return Array.isArray(x)?x:(x&&Array.isArray(x.documents)?x.documents:[]);}
