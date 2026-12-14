@@ -3,15 +3,75 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SCP FOUNDATION · 문서 보관함</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f5f3;--panel:#fff;--panel2:#f7f8f7;--line:#d8dfda;--text:#26332d;--muted:#718078;--accent:#7c2435;--accent-soft:#f3e9ec;--shadow:0 8px 28px #15251a0b;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Arial,"Helvetica Neue",sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh}body[data-view="scp"]{--bg:#0d0b0b;--panel:#151112;--panel2:#1c1718;--line:#392c2f;--text:#e8e0df;--muted:#a09491;--accent:#a52a3f;--accent-soft:#2a1217;--shadow:0 8px 28px #0005}
-a{color:var(--accent)}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:5px;padding:9px 12px}button:hover{border-color:var(--accent);color:var(--accent)}.top{background:var(--panel);border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:16px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;font:700 13px var(--mono);letter-spacing:.1em}.seal{width:38px;height:38px;border:2px solid var(--accent);border-radius:50%;display:grid;place-items:center;color:var(--accent);font-size:22px}.brand small{display:block;font:10px var(--mono);color:var(--muted);letter-spacing:.12em;margin-top:4px}.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.top-right .active{background:var(--accent);border-color:var(--accent);color:#fff}.shell{max-width:1440px;margin:26px auto;padding:0 20px;display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px}.side,.main{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}.side{padding:18px;height:max-content;position:sticky;top:16px}.eyebrow{font:11px var(--mono);letter-spacing:.12em;color:var(--accent)}.side h2{font-size:21px;margin:8px 0 16px}.search,.filter{width:100%;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px;border-radius:4px;margin-bottom:9px}.count{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 15px}.pill{font:10px var(--mono);border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:5px 8px}.doc-list{display:grid;gap:7px;max-height:65vh;overflow:auto}.doc{display:block;text-align:left;width:100%;padding:11px;border:1px solid var(--line);background:var(--panel2)}.doc.active{border-color:var(--accent);background:var(--accent-soft)}.doc b{display:block;line-height:1.45;font-size:13px}.doc small{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font:10px var(--mono);margin-top:6px}.empty-list{font-size:13px;color:var(--muted);line-height:1.7;padding:16px 4px}.main{min-height:620px;padding:clamp(18px,3vw,36px)}.crumb{color:var(--muted);font:10px var(--mono);letter-spacing:.12em;margin-bottom:22px}.doc-head h1{font-size:clamp(25px,3vw,36px);margin:7px 0 8px;line-height:1.2}.sub{color:var(--muted);font-size:13px;line-height:1.65}.tags{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0}.tag{font:10px var(--mono);border:1px solid var(--line);padding:5px 8px;border-radius:3px;color:var(--muted)}.body-grid{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:22px;margin-top:24px}.article{line-height:1.8;overflow-wrap:anywhere;min-width:0}.article h1,.article h2,.article h3{line-height:1.3;margin:1.5em 0 .6em}.article h1:first-child,.article h2:first-child,.article h3:first-child{margin-top:0}.article p{margin:.75em 0}.article blockquote{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 15px;margin:16px 0;color:var(--muted)}.article pre,.article code{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:4px}.article code{padding:2px 5px}.article pre{padding:13px;overflow:auto}.article pre code{border:0;padding:0}.article table{border-collapse:collapse;width:100%;margin:15px 0;font-size:13px}.article td,.article th{border:1px solid var(--line);padding:8px;text-align:left}.article th{background:var(--panel2)}.article img{max-width:100%}.info{border:1px solid var(--line);border-radius:5px;background:var(--panel2);padding:14px;height:max-content}.info h3{font:11px var(--mono);letter-spacing:.1em;margin:0 0 10px;color:var(--accent)}.info-row{padding:9px 0;border-top:1px solid var(--line);display:grid;gap:4px}.info-row span:first-child{font:9px var(--mono);letter-spacing:.08em;color:var(--muted)}.info-row b{font-size:12px;font-weight:500;overflow-wrap:anywhere}.notice{border:1px solid var(--line);background:var(--panel2);padding:13px;border-radius:5px;color:var(--muted);font-size:12px;line-height:1.6;margin:18px 0}.notice strong{color:var(--text)}.footer{max-width:1440px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font:10px var(--mono);line-height:1.7}.no-doc{padding:40px 12px;text-align:center;color:var(--muted);line-height:1.8}.hidden{display:none!important}
-@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:static}.doc-list{max-height:260px}.body-grid{grid-template-columns:1fr}.main{min-height:450px}}
+:root{--bg:#ededed;--panel:#f6f6f6;--panel2:#e3e3e7;--line:#d3d3d9;--line2:#bdbdc7;--text:#1b1b26;--muted:#585868;--dim:#8a8a98;--bur:#191970;--bur2:#2b2b9c;--burbg:#dfe0ef;--redact:#2b2b36;--hv:"Helvetica Neue",Helvetica,Arial,"Noto Sans KR",sans-serif;--fd:"Montserrat","Noto Sans KR",sans-serif;--mono:var(--fd)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--fd);font-size:15px}
+a{color:var(--bur2);text-decoration:none;border-bottom:1px dotted var(--bur2)}a:hover{color:var(--bur);border-bottom-style:solid}
+button,input,select{font:inherit;color:var(--text)}
+button{background:transparent;border:1px solid var(--line2);border-radius:4px;padding:6px 12px;cursor:pointer;font-family:var(--mono);font-size:13px}
+button:hover{border-color:var(--bur2)}
+input,select{background:#f8f8fa;border:1px solid var(--line2);border-radius:4px;padding:8px 10px;font-family:var(--mono);font-size:13px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:none;border-color:var(--bur2);box-shadow:0 0 0 2px var(--burbg)}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:34px;height:34px;color:var(--bur2);--lbg:#e3e3e7;flex:none}.mark svg{width:100%;height:100%;display:block}
+.brand b{font-size:14px;letter-spacing:.08em;font-weight:800}
+.brand small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.top button{width:auto}
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 62px)}
+.side{border-right:1px solid var(--line);background:var(--panel);padding:16px 14px;align-self:stretch}
+.side .eyebrow{font-size:11.5px;color:var(--dim);letter-spacing:.06em}
+.side h2{margin:4px 0 14px;font-size:17px;font-weight:700}
+.search,.filter{margin-bottom:10px}
+.count{display:flex;gap:8px;margin:2px 0 14px}
+.pill{font-size:11.5px;color:var(--muted);border:1px solid var(--line2);border-radius:3px;padding:1px 6px}
+.doc-list{display:grid;gap:2px;max-height:70vh;overflow:auto}
+.doc{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:4px;padding:8px 10px}
+.doc:hover{background:var(--panel2)}
+.doc.active{border-color:var(--bur);background:var(--burbg)}
+.doc b{display:block;font-size:13.5px;font-weight:500;line-height:1.5}
+.doc small{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);margin-top:3px}
+.empty-list{font-size:12.5px;color:var(--muted);padding:10px 0}
+.main{padding:28px 36px 40px;max-width:1180px;min-width:0}
+.crumb{font-size:12px;color:var(--dim);margin-bottom:8px}
+.doc-head .eyebrow{font-size:12px;color:var(--dim);margin-bottom:8px}
+.doc-head h1{font-size:24px;font-weight:700;margin:0 0 6px;line-height:1.3}
+.sub{font-size:12px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px 8px;padding:12px 0 14px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.tag{font-size:10.5px;padding:1px 6px;border-radius:3px;border:1px solid var(--line2);color:var(--muted)}
+.tag:first-child{border-color:var(--bur);color:var(--bur2)}
+.body-grid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px;align-items:start}
+.article{font-family:var(--hv);font-size:14.5px;line-height:1.95;word-break:keep-all;overflow-wrap:anywhere;min-width:0;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--bur);padding:24px 28px}
+.article p{margin:.8em 0}
+.article h1,.article h2,.article h3{font-family:var(--fd);line-height:1.4;margin:1.7em 0 .6em}
+.article h1{font-size:21px;font-weight:700;padding-bottom:.4em;border-bottom:1px solid var(--line2)}
+.article h2{font-size:17px;font-weight:700}.article h3{font-size:15px;font-weight:600}
+.article h1:first-child,.article h2:first-child{margin-top:0}
+.article hr{border:0;border-top:1px solid var(--line);margin:1.8em 0}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;line-height:1.7}
+.article th,.article td{border:1px solid var(--line);padding:7px 10px;text-align:left}.article th{background:var(--panel2);font-weight:600}
+.article code{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:3px;padding:1px 5px;font-size:12.5px;word-break:break-all}
+.article blockquote{margin:14px 0;padding:8px 14px;border-left:2px solid var(--bur);background:var(--burbg);color:var(--muted)}
+.rd{background:var(--redact);color:transparent;border-radius:2px;user-select:none}
+.info{position:sticky;top:78px;border:1px solid var(--line2);border-radius:4px;background:var(--panel2);padding:12px 14px}
+.info h3{margin:0 0 6px;font-size:11.5px;font-weight:400;color:var(--dim);letter-spacing:.06em}
+.info-row{padding:8px 0;border-top:1px solid var(--line);display:grid;gap:2px}
+.info-row span:first-child{font-size:11px;color:var(--dim)}
+.info-row b{font-size:12.5px;font-weight:500;overflow-wrap:anywhere;line-height:1.55}
+.notice{border:1px solid var(--bur);background:var(--burbg);border-radius:6px;padding:24px;font-size:13px;line-height:1.7;color:var(--muted);max-width:560px}
+.notice strong{display:block;color:var(--bur);font-size:14px;margin-bottom:6px}
+.notice code{word-break:break-all}.notice button{background:var(--bur);border-color:var(--bur);color:#fff}.notice button:hover{background:var(--bur2)}
+#pwError{color:var(--bur2);font-size:12.5px;min-height:1em}
+.no-doc{padding:50px 10px;color:var(--muted);font-size:13px}
+.footer{padding:14px 36px 26px;margin-left:270px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim);line-height:1.8}
+.hidden{display:none!important}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line)}.doc-list{max-height:220px}.main{padding:22px 16px 30px}.body-grid{grid-template-columns:1fr}.info{position:static}.footer{margin-left:0;padding:14px 16px 24px}.article{padding:18px}}
 </style>
 </head>
 <body data-view="researcher">
-<header class="top"><div class="brand"><div class="seal">⌘</div><div>SCP FOUNDATION<small>문서 보관함</small></div></div><div class="top-right"><button id="homeBtn">메인 터미널</button></div></header>
+<header class="top"><div class="brand"><div class="mark"><svg viewBox="0 0 100 100" aria-label="재단 로고"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="50" cy="50" r="17" fill="none" stroke="currentColor" stroke-width="7"/><g transform="rotate(0 50 50)"><rect x="42" y="2" width="16" height="16" fill="var(--lbg)"/><path d="M50 0 V22" stroke="currentColor" stroke-width="7"/><path d="M38 18 L50 31 L62 18 Z" fill="currentColor"/></g><g transform="rotate(120 50 50)"><rect x="42" y="2" width="16" height="16" fill="var(--lbg)"/><path d="M50 0 V22" stroke="currentColor" stroke-width="7"/><path d="M38 18 L50 31 L62 18 Z" fill="currentColor"/></g><g transform="rotate(240 50 50)"><rect x="42" y="2" width="16" height="16" fill="var(--lbg)"/><path d="M50 0 V22" stroke="currentColor" stroke-width="7"/><path d="M38 18 L50 31 L62 18 Z" fill="currentColor"/></g></svg></div><div><b>SCP FOUNDATION</b><small>문서 보관함</small></div></div><div class="top-right"><button id="homeBtn">메인 터미널</button></div></header>
 <div class="shell"><aside class="side"><div class="eyebrow">공개 색인 / 읽기 전용</div><h2 id="archiveTitle">문서 보관함</h2><input id="search" class="search" type="search" placeholder="공개 기록 검색…"><select id="category" class="filter">
 <option value="">전체 분류</option>
 <option value="보고서">보고서</option>
@@ -51,7 +111,8 @@ function markdown(src){
  x=x.replace(/(?:^\|.*\|\n?){2,}/gm,block=>{const rows=block.trim().split('\n').map(line=>line.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim()));const usable=rows.filter(r=>!r.every(c=>/^:?-{3,}:?$/.test(c)));if(!usable.length)return block;const head=usable[0],body=usable.slice(1);return '<table><thead><tr>'+head.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+body.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';});
  return x.split(/\n\s*\n/).map(p=>/^<(h[1-6]|ul|blockquote|hr|table)/i.test(p.trim())?p:'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('\n');
 }
-function bodyOf(d){return d.bodyFormat==='html'?cleanHTML(d.body||''):cleanHTML(markdown(d.body||''));}
+function rd(s){return esc(s).replace(/█+/g,'<span class="rd">$&</span>');}
+function bodyOf(d){const h=d.bodyFormat==='html'?cleanHTML(d.body||''):cleanHTML(markdown(d.body||''));return h.replace(/█+/g,'<span class="rd">$&</span>');}
 function eligible(d){return d&&d.id&&d.title&&!d.indexHidden&&d.publishPublic!==false;}
 function filtered(){
  const q=$('#search').value.trim().toLowerCase(),cat=$('#category').value;
@@ -59,14 +120,14 @@ function filtered(){
 }
 function renderList(){
  const list=filtered();$('#recordCount').textContent=list.length+'건';
- $('#docList').innerHTML=list.length?list.map(d=>`<button class="doc ${currentKey===d._key?'active':''}" data-key="${esc(d._key)}"><b>${esc(d.title||d.id)}</b><small><span>${esc(d.id)} · ${esc(categoryOf(d))}${d._archiveSource==='SCP'?' · SCP':''}</span><span>${esc(d.date||'')}</span></small></button>`).join(''):'<div class="empty-list">이 보관함에 공개된 기록이 없습니다.</div>';
+ $('#docList').innerHTML=list.length?list.map(d=>`<button class="doc ${currentKey===d._key?'active':''}" data-key="${esc(d._key)}"><b>${rd(d.title||d.id)}</b><small><span>${esc(d.id)} · ${esc(categoryOf(d))}${d._archiveSource==='SCP'?' · SCP':''}</span><span>${esc(d.date||'')}</span></small></button>`).join(''):'<div class="empty-list">이 보관함에 공개된 기록이 없습니다.</div>';
  $('#docList').querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>open(b.dataset.key));
 }
 function open(key){
  const d=docs.find(x=>x._key===key);if(!d){currentKey=null;$('#content').innerHTML='<div class="no-doc">요청한 공개 기록을 찾을 수 없습니다.</div>';renderList();return;}
  currentKey=key;
  const inf=[['문서 ID',d.id],['문서 유형',categoryOf(d)],['보관함 구분',d._archiveSource||'연구원'],['소속 부서',d.department||'—'],['작성일',d.date||'—'],['보안 인가',d.classification||d.clearance||'—'],['상태',d.status||'—'],['버전',d.version||'—'],['작성자',d.author||'—'],['참조 번호',d.refNo||'—'],['관련 기록',d.related||'—']];
- const head=`<div class="doc-head"><div class="eyebrow">${esc(d.id.toUpperCase())} / 공개본</div><h1>${esc(d.title||d.id)}</h1><div class="sub">${esc(categoryOf(d))} · ${esc(d.date||'')}</div><div class="tags"><span class="tag">${esc(d.classification||d.clearance||'공개 배포')}</span><span class="tag">${esc(d.status||'공개됨')}</span><span class="tag">읽기 전용</span></div></div>`;
+ const head=`<div class="doc-head"><div class="eyebrow">${esc(d.id.toUpperCase())} / 공개본</div><h1>${rd(d.title||d.id)}</h1><div class="sub">${esc(categoryOf(d))} · ${esc(d.date||'')}</div><div class="tags"><span class="tag">${esc(d.classification||d.clearance||'공개 배포')}</span><span class="tag">${esc(d.status||'공개됨')}</span><span class="tag">읽기 전용</span></div></div>`;
  const info=`<aside class="info"><h3>기록 정보</h3>${inf.map(x=>`<div class="info-row"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('')}</aside>`;
  const locked=!!(d.locked||d.password||d.passwordHash);
  const unlocked=sessionStorage.getItem('unlocked:'+d.id)==='1';
