@@ -462,7 +462,7 @@ function home(){
   const workloadFactor = RESTRICTED_MODE ? 1.3 : 1;
   const workload = n => Math.round(n * workloadFactor).toLocaleString('ko-KR');
   const activeCases = 8;
-  const completedAssignments = workload(1284);
+  const completedAssignments = workload(1669);
   const reviewedRecords = workload(2486);
   const classifiedRecords = workload(317);
   const processedRequests = workload(428);
@@ -497,27 +497,35 @@ function tasksView(){
  }
  const closed=[
   ['FSD-24-118','재단 미허가 정보 열람 목격자 제거 및 관련 기록 회수','2026.11.28'],
+  ['O5-DIR-24-117','O5 평의회 직통 연락망 수신 지시의 이행 확인 및 결과 회신','2026.11.26'],
   ['FSD-24-114','핵심 연구 인력 정기 면담 및 근무 지속 의사 확인','2026.11.24'],
-  ['O5-DIR-24-109','O5 평의회 직통 연락망을 통한 비공개 업무 지시 접수 및 이행 보고','2026.11.19'],
+  ['FSD-24-109','세계 오컬트 연합 접촉 직원 제거 및 관련 자료 회수','2026.11.19'],
   ['FSD-24-103','고위험 인원 보호관찰 연장 및 일상 동선 확인','2026.11.13'],
-  ['EC-24-096','윤리위원회 조사 요청 자료 취합 및 시정 조치 결과 회신','2026.11.07'],
+  ['EC-24-101','윤리위원회 요청에 따른 인원 면담 기록 대조 및 비공개 제출','2026.11.10'],
+  ['FSD-24-096','퇴직 의사 표명 핵심 인원 가족 보호 계약 재검토','2026.11.07'],
   ['FSD-24-091','장기 근무 직원 복지 면담 및 불만 사항 비공개 보고','2026.11.01'],
   ['FSD-24-083','재단 기밀 반출 우려 인원 비공개 감시 종결','2026.10.26'],
+  ['MTF-A1-24-081','MTF Alpha-1 합동 작전 구역 출입 통제 및 현장 지원','2026.10.23'],
   ['FSD-24-078','퇴직 의사 표명 직원 출퇴근 동선 미행 및 접촉자 확인','2026.10.20'],
-  ['MTF-A1-24-071','MTF Alpha-1 합동 작전 구역 출입 통제 및 현장 지원','2026.10.14'],
+  ['MTF-A9-24-074','MTF Alpha-9 합동 대응 인원 복귀 지원 및 장비 인계','2026.10.16'],
+  ['FSD-24-071','외부 이직 제안 수락 인원 접근 권한 회수 및 소재 확인','2026.10.14'],
   ['FSD-24-064','직원 집단 이탈 모의 정황 조사 및 주동자 분리 면담','2026.10.02'],
-  ['MTF-A9-24-058','MTF Alpha-9 합동 대응 인원 복귀 절차 및 시설 지원','2026.09.26'],
-  ['EC-24-052','윤리위원회 권고에 따른 보호 대상 직원 분리 조치 및 후속 확인','2026.09.21'],
+  ['FSD-24-058','최근 변칙 노출 인원 정기 상태 확인 및 상담 일정 조정','2026.09.26'],
+  ['EC-24-055','윤리위원회 시정 권고 이행 여부 확인 및 후속 보고','2026.09.23'],
+  ['FSD-24-052','세계 오컬트 연합과 접촉한 전직 직원 연계망 추적','2026.09.21'],
+  ['O5-DIR-24-049','O5 평의회 비공개 후속 지시 전달 및 완료 보고','2026.09.17'],
   ['FSD-24-046','보호 대상 직원 및 동거 가족 안전 확인 방문','2026.09.14'],
-  ['O5-DIR-24-041','O5 평의회 긴급 지시에 따른 방화부 대응 인력 재배치 및 결과 회신','2026.09.08'],
+  ['FSD-24-041','퇴직 예정 인원 대상 잔류 조건 최종 통보 및 서약 갱신','2026.09.08'],
   ['FSD-24-033','재단 내부 정보 제공자 침묵 조치 — 대상 제거 및 기록 말살','2026.08.29'],
   ['FSD-24-030','장기 보호관찰 대상자 월간 면담 및 생활 환경 점검','2026.08.23'],
   ['FSD-24-027','핵심 인원 이탈 방지를 위한 가족 관련 취약점 재평가','2026.08.16'],
-  ['MTF-A9-24-023','MTF Alpha-9 합동 작전 종료 후 현장 정리 및 회수 장비 재고 대조','2026.08.09'],
+  ['FSD-24-023','반복적인 근무지 이탈 직원 비공개 동향 관찰','2026.08.09'],
   ['FSD-24-019','직원 사적 연락망 및 외부 기관 접촉 기록 대조','2026.08.03'],
   ['FSD-24-011','퇴직 거부 인원에 대한 강제 면담 승인 요청','2026.07.22'],
-  ['MTF-A1-23-284','MTF Alpha-1 지휘부 요청에 따른 기지 보안 인력 배치 및 동선 조율','2026.07.11'],
+  ['FSD-23-284','재단 기밀 유출 목격자 제거 및 기록 말살 사후 보고','2026.07.11'],
+  ['MTF-A1-23-291','MTF Alpha-1 지휘부 요청에 따른 시설 경계 및 인력 교대 지원','2026.07.08'],
   ['FSD-23-279','직원 복지 지원 종료 대상자 사후 면담 및 잔류 여부 확인','2026.07.05'],
+  ['MTF-A9-23-276','MTF Alpha-9 작전 종료 구역 정리 및 회수 장비 인수 확인','2026.07.02'],
   ['FSD-23-271','외부 단체 이직 협상에 관여한 내부 협조자 색출','2026.06.30'],
   ['FSD-23-259','잔류 거부 핵심 연구원에 대한 신변 압박 조치 검토','2026.06.18'],
   ['FSD-23-246','직원 이탈 조장 혐의 인원 인사 기록 및 통신 내역 조사','2026.06.05'],
@@ -535,19 +543,22 @@ function tasksView(){
  ];
  const pad=(n)=>String(n).padStart(4,'0');
  const makeDate=(n)=>{const d=new Date(Date.UTC(2026,11,1)-n*86400000);return d.toISOString().slice(0,10).replaceAll('-','.');};
- const all=closed.slice(0,21);
- // Six real list pages: FSD pages 1–3 and Department of Surrealistics pages 165–167.
- // The ellipsis is a hidden seventh destination (???), not a range of pages.
- for(let i=0;i<21;i++){
-  all.push(['DOD-SUR-'+pad(27-i),dodTemplates[i%dodTemplates.length],makeDate(1280+i)]);
- }
- const pageSize=7;
- const pageLabels=[1,2,3,165,166,167];
- const pageIndex=pageLabels.indexOf(closedPage);
- const safeIndex=pageIndex<0?0:pageIndex;
- closedPage=pageLabels[safeIndex];
- const visible=all.slice(safeIndex*pageSize,(safeIndex+1)*pageSize);
- const addPage=(n)=>'<button type="button" class="closed-page'+(closedPage===n?' active':'')+'" data-closed-page="'+n+'" aria-current="'+(closedPage===n?'page':'false')+'">'+n+'</button>';
+ const surrealistics=[];
+  for(let i=0;i<21;i++){
+   surrealistics.push(['DOD-SUR-'+pad(27-i),dodTemplates[i%dodTemplates.length],makeDate(1280+i)]);
+  }
+  // Keep all original FSD assignments and insert the interdepartmental tasks between them.
+  // FSD pages use 13 entries each (13 / 13 / 12); Surrealistics pages retain 7 entries each.
+  const fsdPageSize=13;
+  const surrealisticsPageSize=7;
+  const pageLabels=[1,2,3,165,166,167];
+  const pageIndex=pageLabels.indexOf(closedPage);
+  const safeIndex=pageIndex<0?0:pageIndex;
+  closedPage=pageLabels[safeIndex];
+  const visible=safeIndex<3
+    ? closed.slice(safeIndex*fsdPageSize,Math.min((safeIndex+1)*fsdPageSize,closed.length))
+    : surrealistics.slice((safeIndex-3)*surrealisticsPageSize,(safeIndex-2)*surrealisticsPageSize);
+  const addPage=(n)=>'<button type="button" class="closed-page'+(closedPage===n?' active':'')+'" data-closed-page="'+n+'" aria-current="'+(closedPage===n?'page':'false')+'">'+n+'</button>';
  const pagination=[1,2,3].map(addPage).join('')+'<button type="button" class="closed-page closed-ellipsis" data-ellipsis-jump aria-label="비공개 페이지로 이동">…</button>'+[165,166,167].map(addPage).join('');
  return '<div class="crumb">WORKSPACE / CLOSED CASES</div><h1 class="title">업무 목록</h1><div class="meta"><span>종결 사건 파일 · 총 1,669건</span><span>모든 업무 처리 완료</span></div><div class="closed-list">'+visible.map(c=>'<button type="button" class="closed-case" data-closed-file><span class="closed-check">✓</span><span class="closed-main"><b>'+c[1]+'</b><small>'+c[0]+' · 종결 ████. ██. ██.</small></span><span class="closed-state">종결</span></button>').join('')+'</div><nav class="closed-pagination" aria-label="업무 목록 페이지">'+pagination+'</nav><div class="closed-foot">표시된 항목은 종결 처리된 사건 파일입니다. 세부 기록은 별도 열람 권한이 필요합니다.</div><div class="backs"><a href="#home">업무 홈으로</a></div>';
 }
