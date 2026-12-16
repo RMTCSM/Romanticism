@@ -430,7 +430,7 @@ function drawNav(){
     ["directory","부서 및 시설","전체 재단 인덱스"]
   ];
   let h = '<div class="grp"><h4>WORKSPACE</h4>'+modules.filter(x=>!q || (x[1]+x[2]).toLowerCase().includes(q)).map(x=>'<a class="item'+(cur===x[0]?' on':'')+'" href="'+('#'+x[0])+'"><span class="t">'+x[1]+'</span><span class="tag">'+x[2]+'</span></a>').join('')+'</div>';
-  if(RESTRICTED_MODE) h += '<div class="grp"><h4>RESTRICTED ACCESS</h4><a class="item'+(cur==="yoon-profile"?' on':'')+'" href="#yoon-profile"><span class="t">제한 인원 기록</span><span class="tag">상위 인가</span></a><a class="item'+(cur==="yoon-history"?' on':'')+'" href="#yoon-history"><span class="t">신원 및 소속 이력</span><span class="tag">상위 인가</span></a><a class="item'+(cur==="yoon-clearance"?' on':'')+'" href="#yoon-clearance"><span class="t">인가 및 접근 권한</span><span class="tag">상위 인가</span></a></div>';
+  if(RESTRICTED_MODE) h += '<div class="grp"><h4>RESTRICTED ACCESS</h4><a class="item'+(cur==="yoon-profile"?' on':'')+'" href="#yoon-profile"><span class="t">████████</span></a><a class="item'+(cur==="yoon-history"?' on':'')+'" href="#yoon-history"><span class="t">████████</span></a><a class="item'+(cur==="yoon-clearance"?' on':'')+'" href="#yoon-clearance"><span class="t">████████</span></a></div>';
   if(q){
     const docs = Object.values(pages).filter(p=>(p.title||'').toLowerCase().includes(q));
     const depts = DEPTS.filter(d=>d.name.toLowerCase().includes(q));
@@ -477,7 +477,7 @@ function home(){
     '<section class="portal-col portal-middle">'+
       '<article class="widget announcement-widget"><div class="widget-title"><span>내부 공지</span><a href="#tasks">업무 목록 보기 →</a></div><div class="notice"><span class="notice-mark">!</span><div><b>업무 포털 이용 안내</b><p>문서 열람은 각 기록에 설정된 인가 및 잠금 규칙을 따릅니다.</p><small>시스템 안내</small></div></div><div class="notice"><span class="notice-mark">▤</span><div><b>기록 열람 유의사항</b><p>업무상 필요한 범위에서 자료를 열람하고, 열람 기록은 브라우저 세션에 보존됩니다.</p><small>기록 관리</small></div></div><div class="notice"><span class="notice-mark">✓</span><div><b>업무 기록 통합 안내</b><p>종결 업무와 열람 권한이 부여된 기록은 업무 목록에서 함께 확인할 수 있습니다.</p><small>업무 도구</small></div></div></article>'+
       '<article class="widget task-widget"><div class="widget-title"><span>내 업무</span><a href="#tasks">전체 업무 →</a></div><div class="task-summary"><b>'+String(activeCases).padStart(2,'0')+'</b><span>진행 중 담당 건</span><b>'+completedAssignments+'</b><span>누적 완료</span></div><div class="widget-foot">연구팀장 재직 기간 누적 업무 실적 · 개인 할 일 목록은 별도 관리</div>'+(tasks.length?'<div class="task-preview">'+tasks.slice(0,4).map(t=>'<div class="task-preview-row"><span class="task-state '+(t.done?'complete':'')+'"></span>'+esc(t.text)+'</div>').join('')+'</div>':'<div class="empty-inline">개인 할 일 목록에 등록된 항목이 없습니다.</div>')+'<a class="text-link" href="#tasks">개인 업무 추가 및 관리 →</a></article>'+
-      (RESTRICTED_MODE?'<article class="widget restricted-widget"><div class="widget-title"><span>상위 인가 기록</span><span class="restricted-label">RESTRICTED</span></div><a class="restricted-row" href="#yoon-profile">제한 인원 기록 <b>열람 →</b></a><a class="restricted-row" href="#yoon-history">신원 및 소속 이력 <b>열람 →</b></a><a class="restricted-row" href="#yoon-clearance">인가 및 접근 권한 <b>열람 →</b></a></article>':'')+
+      (RESTRICTED_MODE?'<article class="widget restricted-widget"><div class="widget-title"><span>████████</span><span class="restricted-label">RESTRICTED</span></div><a class="restricted-row" href="#yoon-profile" >████████ <b>열람 →</b></a><a class="restricted-row" href="#yoon-history" >████████ <b>열람 →</b></a><a class="restricted-row" href="#yoon-clearance" >████████ <b>열람 →</b></a></article>':'')+
     '</section>'+
     '<section class="portal-col portal-right">'+
       '<article class="widget calendar-widget"><div class="widget-title">일정</div><div id="portalCalendar">'+calendarMarkup(0)+'</div><div id="calendarSelection" class="calendar-selection">날짜를 선택하면 해당 날짜가 표시됩니다.</div></article>'+
@@ -548,7 +548,7 @@ function tasksView(){
  const visible=all.slice(safeIndex*pageSize,(safeIndex+1)*pageSize);
  const addPage=(n)=>'<button type="button" class="closed-page'+(closedPage===n?' active':'')+'" data-closed-page="'+n+'" aria-current="'+(closedPage===n?'page':'false')+'">'+n+'</button>';
  const pagination=[1,2,3].map(addPage).join('')+'<button type="button" class="closed-page closed-ellipsis" data-ellipsis-jump aria-label="비공개 페이지로 이동">…</button>'+[127,128,129].map(addPage).join('');
- return '<div class="crumb">WORKSPACE / CLOSED CASES</div><h1 class="title">업무 목록</h1><div class="meta"><span>종결 사건 파일 · 총 1,284건 · 6개 공개 페이지</span><span>모든 업무 처리 완료</span></div><div class="closed-list">'+visible.map(c=>'<button type="button" class="closed-case" data-closed-file><span class="closed-check">✓</span><span class="closed-main"><b>'+c[1]+'</b><small>'+c[0]+' · 종결 ████. ██. ██.</small></span><span class="closed-state">종결</span></button>').join('')+'</div><nav class="closed-pagination" aria-label="업무 목록 페이지">'+pagination+'</nav><div class="closed-foot">표시된 항목은 종결 처리된 사건 파일입니다. 세부 기록은 별도 열람 권한이 필요합니다.</div><div class="backs"><a href="#home">업무 홈으로</a></div>';
+ return '<div class="crumb">WORKSPACE / CLOSED CASES</div><h1 class="title">업무 목록</h1><div class="meta"><span>종결 사건 파일 · 총 1,284건</span><span>모든 업무 처리 완료</span></div><div class="closed-list">'+visible.map(c=>'<button type="button" class="closed-case" data-closed-file><span class="closed-check">✓</span><span class="closed-main"><b>'+c[1]+'</b><small>'+c[0]+' · 종결 ████. ██. ██.</small></span><span class="closed-state">종결</span></button>').join('')+'</div><nav class="closed-pagination" aria-label="업무 목록 페이지">'+pagination+'</nav><div class="closed-foot">표시된 항목은 종결 처리된 사건 파일입니다. 세부 기록은 별도 열람 권한이 필요합니다.</div><div class="backs"><a href="#home">업무 홈으로</a></div>';
 }
 function archiveInline(src){
   let x = esc(src || "");
@@ -631,7 +631,18 @@ function yoonHome(){
     '<div class="wel"><h1>방화부 연구팀장 업무 단말</h1><div>Yoon Jeonghan · Fire Suppression Department · Research Team Lead</div></div>'+ 
     '<div class="term"><div>&gt; 인증 사용자: <span class="ok">윤정한 / 사번 9724665771</span></div><div>&gt; 표면 신원: <span class="ok">방화부 연구팀장</span></div><div>&gt; 세션: <span class="b">RESTRICTED PERSONNEL INSTANCE</span></div><div>&gt; 표준 직원 업무공간 및 기존 문서 인덱스 연결됨.</div><div>&gt; 아래 제한 기록은 별도 인가 계층에 표시됩니다.</div></div>'+ 
     '<div class="recent"><h3>EMPLOYEE WORKSPACE · EXISTING MODULES</h3><div><a href="#home">부서 및 시설 인덱스</a><span>기존 포털 모듈</span></div><div><a href="#credits">문서 출처 및 크레딧</a><span>기존 기록</span></div><div><a href="#dept-fire">Fire Suppression Department</a><span>부서 기록</span></div></div>'+ 
-    '<div class="recent"><h3>RESTRICTED IDENTITY LAYER</h3><div><a href="#yoon-profile">변칙 인원 기록</a><span>RESTRICTED</span></div><div><a href="#yoon-history">신원 및 소속 이력</a><span>RESTRICTED</span></div><div><a href="#yoon-clearance">인가 및 접근 권한</a><span>RESTRICTED</span></div></div>'+foot();
+    '<div class="recent"><h3>RESTRICTED IDENTITY LAYER</h3><div><a href="#yoon-profile" >████████</a><span>RESTRICTED</span></div><div><a href="#yoon-history" >████████</a><span>RESTRICTED</span></div><div><a href="#yoon-clearance" >████████</a><span>RESTRICTED</span></div></div>'+foot();
+}
+function restrictedIdentityGate(){
+  return '<div class="crumb">RESTRICTED ACCESS / AUTHORIZATION REQUIRED</div>'+
+    '<section class="identity-gate" style="max-width:560px;margin:28px 0;padding:28px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel)">'+
+    '<div style="font:11px var(--mono);letter-spacing:.12em;color:var(--muted);margin-bottom:14px">RECORD CONTENT · ████████</div>'+
+    '<h2 style="margin:0 0 10px">열람 제한</h2>'+
+    '<p style="color:var(--muted);margin:0 0 20px">본 기록은 별도 인가 후 열람할 수 있습니다.</p>'+
+    '<label for="identityRecordPw">인가 코드</label>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap"><input id="identityRecordPw" type="password" autocomplete="off" placeholder="인가 코드 입력" style="flex:1;min-width:180px">'+
+    '<button class="primary" id="identityRecordUnlock" type="button">인증 및 열람</button></div>'+
+    '<div id="identityRecordError" class="err" aria-live="polite"></div></section>';
 }
 function yoonProfile(){
   return `<div class="crumb">RESTRICTED PERSONNEL RECORD</div><h1 class="title">윤정한 · Yoon Jeonghan</h1><div class="meta"><span>RECORD CLASS: ANOMALOUS PERSONNEL</span><span class="lv">RESTRICTED</span></div><div class="body doc">표면 신원: 윤정한\n재단 내 직위: 방화부 연구팀장\n현 소속: Fire Suppression Department (FSD)\n현재 설정 연령: ████\n\n본 기록은 일반 직원용 인사 프로필과 분리된 제한 열람 계층에 보관됩니다. 방화부 내 표면 신원은 일반적인 인간 연구팀장으로 유지됩니다.\n\n변칙성 세부 분류 및 SCP 식별 정보: 원본 설정 자료에 등록된 항목을 연결할 것. 이 파일은 확인되지 않은 SCP 번호나 능력을 임의로 생성하지 않습니다.</div><div class="backs"><a href="#home">업무 단말로</a></div>`;
@@ -790,6 +801,7 @@ function draw(){
   if(r === "home") h = MODE === "med" ? medHome() : home();
   else if(r === "directory") h = directoryView();
   else if(r === "tasks") h = tasksView();
+  else if(RESTRICTED_MODE && ["yoon-profile","yoon-history","yoon-clearance"].includes(r) && sessionStorage.getItem("restrictedIdentityUnlocked") !== "1") h = restrictedIdentityGate();
   else if(RESTRICTED_MODE && r === "yoon-profile") h = yoonProfile();
   else if(RESTRICTED_MODE && r === "yoon-history") h = yoonHistory();
   else if(RESTRICTED_MODE && r === "yoon-clearance") h = yoonClearance();
@@ -822,6 +834,21 @@ function draw(){
     taskForm.onsubmit = e => { e.preventDefault(); const inp=$("#taskInput"), value=inp.value.trim(); if(!value)return; const a=getTasks(); a.push({text:value,done:false}); saveTasks(a); draw(); };
     v.querySelectorAll('[data-task]').forEach(el=>el.addEventListener('change',()=>{const a=getTasks(),i=Number(el.dataset.task); if(a[i]){a[i].done=el.checked;saveTasks(a);draw();}}));
     v.querySelectorAll('[data-remove]').forEach(el=>el.addEventListener('click',()=>{const a=getTasks();a.splice(Number(el.dataset.remove),1);saveTasks(a);draw();}));
+  }
+  const identityUnlockBtn = $("#identityRecordUnlock");
+  if(identityUnlockBtn){
+    const unlockIdentity = () => {
+      const entered = String($("#identityRecordPw").value || "");
+      if(entered === String(ARCHIVE_RECORDS["scp-ir"].password)){
+        sessionStorage.setItem("restrictedIdentityUnlocked","1");
+        draw();
+      } else {
+        $("#identityRecordError").textContent = "인가 코드가 일치하지 않습니다.";
+        $("#identityRecordPw").value = "";
+      }
+    };
+    identityUnlockBtn.onclick = unlockIdentity;
+    $("#identityRecordPw").onkeydown = e => { if(e.key === "Enter") unlockIdentity(); };
   }
   const recordPwBtn = $("#recordPwBtn");
   if(recordPwBtn){
