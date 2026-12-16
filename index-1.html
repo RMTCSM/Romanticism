@@ -296,7 +296,7 @@ html.light #rtTip{background:#f6f6f6;color:var(--text)}
 @media(max-width:900px){.archive-doc-grid{grid-template-columns:1fr}}
 
 </style>
-<script>try{ if(location.pathname.endsWith("/index-1.html") || new URLSearchParams(location.search).has("restricted")){document.documentElement.classList.remove("light");}else{document.documentElement.classList.add("light");}}catch(e){document.documentElement.classList.add("light");}</script>
+<script>try{ if(/(?:^|\/)index-1(?:\(\d+\))?\.html$/i.test(location.pathname) || new URLSearchParams(location.search).has("restricted")){document.documentElement.classList.remove("light");}else{document.documentElement.classList.add("light");}}catch(e){document.documentElement.classList.add("light");}</script>
 </head>
 <body>
 <section class="gate" id="gate"><div class="gbox" id="gbox"></div></section>
@@ -332,7 +332,7 @@ html.light #rtTip{background:#f6f6f6;color:var(--text)}
 (function(){
 const SURREAL_URL = "https://claude.ai/artifact/QY4rsrAurehrcr275XVhwD";
 const MODE = "portal";
-const RESTRICTED_MODE = new URLSearchParams(location.search).has("restricted");
+const RESTRICTED_MODE = /(?:^|\/)index-1(?:\(\d+\))?\.html$/i.test(location.pathname) || new URLSearchParams(location.search).has("restricted");
 let closedPage = 1;
 let secretPageActive = false;
 let incidentRecordOpen = false;
