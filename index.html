@@ -776,8 +776,8 @@ document.addEventListener("click", function(event){
   }
 }, true);
 
-// The ellipsis on 업무 목록 is the direct entry point to the hidden page.
-// A single click opens the restricted task index (???).
+// On the white/default interface, the damaged page index is reached
+// probabilistically: each click on the ellipsis has a 1-in-3 chance.
 document.addEventListener("click", function(event){
   const target = event.target && (event.target.closest ? event.target : event.target.parentElement);
   const trigger = target && target.closest ? target.closest("[data-ellipsis-jump]") : null;
@@ -785,6 +785,10 @@ document.addEventListener("click", function(event){
   event.preventDefault();
   event.stopPropagation();
   if(event.stopImmediatePropagation) event.stopImmediatePropagation();
+
+  const revealHiddenIndex = Math.random() < (1 / 3);
+  if(!revealHiddenIndex) return;
+
   secretPageActive = true;
   incidentRecordOpen = false;
   incidentUnlocked = false;
