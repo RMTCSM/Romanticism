@@ -981,9 +981,9 @@ if(RESTRICTED_MODE){
     const returnButton = document.createElement("button");
     returnButton.type = "button";
     returnButton.className = "fsd-return";
-    returnButton.innerHTML = '<span class="restricted-dot" aria-hidden="true"></span><span><b style="display:block;font-size:10px;letter-spacing:.07em">RETURN TO DEFAULT CODEX</b><span style="display:block;margin-top:3px;font:9px var(--mono);opacity:.78">MAIN WORK INTERFACE</span></span>';
-    returnButton.setAttribute("aria-label", "Return to the default Codex white interface");
-    returnButton.title = "Return to default Codex (white interface)";
+    returnButton.innerHTML = '<span class="restricted-dot" aria-hidden="true"></span><span><b style="display:block;font-size:10px;letter-spacing:.07em">RETURN TO DEFAULT INTERFACE</b><span style="display:block;margin-top:3px;font:9px var(--mono);opacity:.78">MAIN INTERFACE</span></span>';
+    returnButton.setAttribute("aria-label", "Return to MAIN INTERFACE");
+    returnButton.title = "MAIN INTERFACE";
     returnButton.onclick = () => {
       if (typeof window.foundationHijack === "function") window.foundationHijack("index.html");
       else window.location.href = "index.html";
